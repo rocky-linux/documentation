@@ -46,7 +46,7 @@ Cette fonctionnalité devrait être disponible sur toutes les versions actuellem
 
 ### Images de conteneurs classiques
 
-1. Récupérez `rootfs` du conteneur. Cela est possible de plusieurs manières :
+1. Récupérez le conteneur `rootfs`. Cela est possible de plusieurs manières :
 
     - Téléchargez l'image depuis le CDN :
         - 10: [Base x86_64](https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Container-Base.latest.x86_64.tar.xz), [Minimal x86_64](https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Container-Minimal.latest.x86_64.tar.xz), [UBI x86_64](https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Container-UBI.latest.x86_64.tar.xz), [Base aarch64](https://dl.rockylinux.org/pub/rocky/10/images/aarch64/Rocky-10-Container-Base.latest.aarch64.tar.xz), [Minimal aarch64](https://dl.rockylinux.org/pub/rocky/10/images/aarch64/Rocky-10-Container-Minimal.latest.aarch64.tar.xz), [UBI aarch64](https://dl.rockylinux.org/pub/rocky/10/images/aarch64/Rocky-10-Container-UBI.latest.aarch64.tar.xz)
@@ -56,7 +56,7 @@ Cette fonctionnalité devrait être disponible sur toutes les versions actuellem
         <podman/docker> export rockylinux:10 > rocky-10-image.tar
         ```
 
-2. (facultatif) Vous devrez extraire le fichier `.tar` du fichier `.tar.xz` si vous utilisez l'une des dernières versions de WSL
+2. (facultatif) Vous devrez extraire le fichier `.tar` du fichier `.tar.xz` si vous n'utilisez pas l'une des dernières versions de WSL
 3. Créez le répertoire dans lequel le WSL stockera ses fichiers (normalement quelque part dans le profil utilisateur)
 4. Enfin, importez l'image dans WSL ([ref.](https://docs.microsoft.com/en-us/windows/wsl/use-custom-distro#import-the-tar-file-into-wsl)) :
 
