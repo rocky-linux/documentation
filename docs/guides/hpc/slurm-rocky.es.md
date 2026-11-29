@@ -15,23 +15,23 @@ Translation in progress: <a href="https://crowdin.com/project/rockydocs/activity
 
 **Tiempo de lectura**: 31 minutos
 
-## AI usage disclosure
+## Divulgación del uso de IA
 
-To generate the playbooks for Rocky Linux 8, 9, and 10, the human author used AI. The human author manually tested these procedures to ensure that they work correctly. The author takes full responsibility for the correctness of this document. Please report any errors you encounter to the Rocky Linux documentation team.
+Para generar los playbooks para Rocky Linux 8, 9 y 10, el autor (humano) utilizó IA. El autor probó manualmente estos procedimientos para asegurarse de que funcionan correctamente. El autor asume plena responsabilidad por la exactitud de este documento. Por favor, informa de cualquier error que encuentres al equipo de documentación de Rocky Linux.
 
 ## Introducción
 
-`slurm` is an integral technology in the HPC world. It is the backbone of scientific experimentation, ranging from space exploration to weather forecasting. `slurm` enables the easy deployment of workloads across a cluster of hundreds or even thousands of nodes.
+`slurm` es una tecnología fundamental en el mundo de la HPC. Es la columna vertebral de la experimentación científica, que abarca desde la exploración espacial hasta la predicción meteorológica. `slurm` permite el despliegue sencillo de cargas de trabajo en un clúster de cientos o incluso miles de nodos.
 
-By the end of this guide, you will better understand what `slurm` is, how to deploy `slurm` on a basic controller-compute node configuration, and how to run a basic job on a compute node.
+Al finalizar esta guía, comprenderás mejor qué es `slurm`, cómo implementar `slurm` en una configuración básica de nodo controlador y nodo de cómputo, y cómo ejecutar un trabajo básico en un nodo de cómputo.
 
 ## Información general
 
-`slurm` is a cluster management and job scheduling system for Linux clusters. You can use it to run workloads on nodes, anything from memory usage checks to full aerodynamic simulations.
+`slurm` es un sistema de gestión de clústeres y planificación de tareas para clústeres Linux. Puedes utilizarlo para ejecutar cargas de trabajo en los nodos, desde comprobaciones del uso de memoria hasta simulaciones aerodinámicas completas.
 
 ## Prerequisitos
 
-- Two Rocky Linux VMs / two physical Rocky Linux nodes.
+- Dos máquinas virtuales con Rocky Linux / dos nodos físicos con Rocky Linux.
 
 - Ansible host to configure the two VMs / nodes.
 
@@ -69,7 +69,7 @@ Translation in progress...
 
 ??? note ""
 
-    ADMONITION ERROR 8
+    Ver el ejemplo original en inglés:
 
 ### Notes on the Slurm installation for Rocky Linux 8
 
@@ -111,7 +111,7 @@ Translation in progress...
 
 ??? note ""
 
-    ADMONITION ERROR 9
+    Ver el ejemplo original en inglés:
 
 ## Slurm setup con Rocky Linux 10
 
@@ -135,7 +135,7 @@ Translation in progress...
 
 ??? note ""
 
-    ADMONITION ERROR 10
+    Ver el ejemplo original en inglés:
 
 ## Conclusión
 
