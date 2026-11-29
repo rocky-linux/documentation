@@ -9,7 +9,7 @@ tags:
   - incus встановлення
 ---
 
-У цьому розділі вам потрібно буде бути користувачем root або вміти користуватися _sudo_ для отримання root-прав.
+Протягом усього цього розділу ви повинні бути користувачем root або мати можливість використовувати _sudo_ для виконання команд від імені root.
 
 ## Встановлення репозиторіїв EPEL і OpenZFS
 
@@ -78,11 +78,11 @@ dnf install zfs
 
 Для запуску великої кількості контейнерів потрібно змінити значно більше налаштувань ядра сервера, ніж зазвичай. Якщо ви від самого початку припускаєте, що використовуватимете свій сервер у робочому середовищі, вам слід внести ці зміни заздалегідь, щоб уникнути виникнення помилок на кшталт «Too many open files» («Занадто багато відкритих файлів»).
 
-На щастя, налаштувати параметри для Incus неважко за допомогою кількох змін файлів і перезавантаження.
+На щастя, налаштувати параметри для Incus неважко: достатньо внести кілька змін у файли та перезавантажити систему.
 
 ### Зміна `limits.conf`
 
-Перший файл, який ви повинні змінити, це файл `limits.conf`. Цей файл самодокументований. Ознайомтеся з поясненнями в коментарях до файлу, щоб зрозуміти, що цей файл робить. Щоб внести зміни, введіть:
+Перший файл, який ви повинні змінити, це файл `limits.conf`. Цей файл самодокументований. Ознайомтеся з поясненнями в коментарях до файлу, щоб зрозуміти, що він робить. Щоб внести зміни, введіть:
 
 ```bash
 vi /etc/security/limits.conf
@@ -91,7 +91,7 @@ vi /etc/security/limits.conf
 Весь цей файл складається з коментарів і внизу показує поточні налаштування за замовчуванням. Ви повинні додати наші спеціальні налаштування в порожнє місце над маркером файлу (#Кінець файлу). Коли ви закінчите, кінець файлу виглядатиме як показано нижче:
 
 ```text
-# Modifications made for LXD
+# Modifications made for incus
 
 *               soft    nofile           1048576
 *               hard    nofile           1048576
@@ -116,49 +116,49 @@ vi /etc/sysctl.d/90-incus-override.conf
 Розмістіть наступний вміст у цьому файлі. Зауважте, що якщо вам цікаво, що ви тут робите, вміст файлу є самодокументованим:
 
 ```bash
-## The following changes have been made for LXD ##
+## Було внесено такі зміни для incus ##
 
-# fs.inotify.max_queued_events specifies an upper limit on the number of events that can be queued to the corresponding inotify instance - (default is 16384)
+# fs.inotify.max_queued_events визначає верхню межу кількості подій, які можуть бути поставлені в чергу для відповідного екземпляра inotify (значення за замовчуванням — 16384)
 
 fs.inotify.max_queued_events = 1048576
 
-# fs.inotify.max_user_instances This specifies an upper limit on the number of inotify instances that can be created per real user ID - (default value is 128)
+# fs.inotify.max_user_instances — визначає верхню межу кількості екземплярів inotify, які можуть бути створені для одного реального ідентифікатора користувача (значення за замовчуванням — 128).
 
 fs.inotify.max_user_instances = 1048576
 
-# fs.inotify.max_user_watches specifies an upper limit on the number of watches that can be created per real user ID - (default is 8192)
+# fs.inotify.max_user_watches визначає верхню межу кількості об'єктів відстеження, які можуть бути створені для одного реального ідентифікатора користувача (за замовчуванням — 8192).
 
 fs.inotify.max_user_watches = 1048576
 
-# vm.max_map_count contains the maximum number of memory map areas a process may have. Memory map areas are used as a side-effect of calling malloc, directly by mmap and mprotect, and also when loading shared libraries - (default is 65530)
+# vm.max_map_count визначає максимальну кількість областей відображення пам'яті, які може мати процес. Області відображення пам'яті створюються як побічний ефект виклику malloc, безпосередньо через mmap і mprotect, а також під час завантаження спільних бібліотек (значення за замовчуванням — 65530).
 
 vm.max_map_count = 262144
 
-# kernel.dmesg_restrict denies container access to the messages in the kernel ring buffer. Please note that this also will deny access to non-root users on the host system - (default is 0)
+# Параметр kernel.dmesg_restrict забороняє контейнеру доступ до повідомлень у кільцевому буфері ядра. Зауважте, що це також унеможливить доступ для користувачів, які не мають прав суперкористувача (root), у хостовій системі (за замовчуванням — 0).
 
 kernel.dmesg_restrict = 1
 
-# This is the maximum number of entries in ARP table (IPv4). You should increase this if you create over 1024 containers.
+# Це максимальна кількість записів у таблиці ARP (IPv4). Вам слід збільшити це значення, якщо ви створюєте понад 1024 контейнери.
 
 net.ipv4.neigh.default.gc_thresh3 = 8192
 
-# This is the maximum number of entries in ARP table (IPv6). You should increase this if you plan to create over 1024 containers.Not needed if not using IPv6, but...
+# Це максимальна кількість записів у таблиці ARP (IPv6). Збільште це значення, якщо плануєте створити понад 1024 контейнери. Якщо IPv6 не використовується, це не потрібно, але...
 
 net.ipv6.neigh.default.gc_thresh3 = 8192
 
-# This is a limit on the size of eBPF JIT allocations which is usually set to PAGE_SIZE * 40000. Set this to 1000000000 if you are running Rocky Linux 9.x
+# Це обмежує розмір виділень пам'яті для eBPF JIT і зазвичай встановлюється на рівні PAGE_SIZE * 40000. Якщо ви використовуєте Rocky Linux 9.x, встановіть це значення на 1000000000.
 
 net.core.bpf_jit_limit = 1000000000
 
-# This is the maximum number of keys a non-root user can use, should be higher than the number of containers
+# Це максимальна кількість ключів, яку може використовувати користувач, що не має прав суперкористувача (root); вона має бути більшою за кількість контейнерів.
 
 kernel.keys.maxkeys = 2000
 
-# This is the maximum size of the keyring non-root users can use
+# Це максимальний розмір зв’язки ключів, яку можуть використовувати користувачі, що не мають прав суперкористувача (root)
 
 kernel.keys.maxbytes = 2000000
 
-# This is the maximum number of concurrent async I/O operations. You might need to increase it further if you have a lot of workloads that use the AIO subsystem (e.g. MySQL)
+# Це максимальна кількість одночасних асинхронних операцій введення-виведення. Можливо, вам доведеться збільшити це значення, якщо у вас є багато робочих навантажень, які використовують підсистему AIO (наприклад, MySQL).
 
 fs.aio-max-nr = 524288
 ```
@@ -171,7 +171,7 @@ fs.aio-max-nr = 524288
 
 Після завершення перезавантаження знову увійдіть на сервер. Вам потрібно перевірити, чи наш файл перевизначення справді виконав своє завдання.
 
-Це легко зробити. Немає необхідності перевіряти кожне налаштування, якщо ви цього не хочете, але перевірка кількох підтвердить, що налаштування було змінено. Зробіть це за допомогою команди `sysctl`:
+Немає необхідності перевіряти кожне налаштування, якщо ви цього не хочете, але перевірка кількох підтвердить, що налаштування було змінено. Зробіть це за допомогою команди `sysctl`:
 
 ```bash
 sysctl net.core.bpf_jit_limit
