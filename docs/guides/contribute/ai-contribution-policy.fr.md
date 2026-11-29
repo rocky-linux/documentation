@@ -52,6 +52,6 @@ Cette directive ne couvre pas les initiatives de grande envergure susceptibles d
 - Vous _NE DEVRIEZ PAS_ soumettre du contenu généré par IA qui est principalement dérivé du travail d'autres participants ou qui le remanie substantiellement.
 - Les modifications automatisées par l'IA _DOIVENT_ préserver l'intention originale de l'auteur, le style et la structure du texte.
 
-Les préoccupations concernant d'éventuelles violations de politique doivent être signalées comme [problème via ce lien](https://github.com/rocky-linux/documentation/issues)
+Les préoccupations concernant d'éventuelles violations de politique doivent être signalées comme [issue via ce lien](https://github.com/rocky-linux/documentation/issues)
 
 Les mots-clés `MAY`, `MUST`, `MUST NOT` et `SHOULD` dans ce document ou dans le document original doivent être interprétés conformément à la description du lien suivant : <https://datatracker.ietf.org/doc/html/rfc2119>[RFC 2119].
