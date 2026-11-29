@@ -11,7 +11,7 @@ tags:
   - slurm
 ---
 
-**Knowledge**: :star: :star: :star: :star:
+Translation in progress: <a href="https://crowdin.com/project/rockydocs/activity-stream">🖋 activity-stream</a> , <a href="https://crowdin.com/project/rockylinuxorg/activity-stream">rockylinux.org</a>
 
 **Tiempo de lectura**: 31 minutos
 
