@@ -1,8 +1,8 @@
 ---
-title: wip, Translation in progress...
+title: wip, translation in progress...
 author: Howard Van Der Wal
 contributors: Steven Spencer, Ganna Zhyrnova
-ai_contributors: Claude (claude-opus-4-5-20251101), gemini
+ai_contributors: Claude (claude-opus-4-5-20251101), Gemini
 tested with: 10, 9, 8
 tags:
   - despliegue
@@ -25,7 +25,7 @@ To generate the playbooks for Rocky Linux 8, 9, and 10, the human author used AI
 
 By the end of this guide, you will better understand what `slurm` is, how to deploy `slurm` on a basic controller-compute node configuration, and how to run a basic job on a compute node.
 
-## Información General
+## Información general
 
 `slurm` is a cluster management and job scheduling system for Linux clusters. You can use it to run workloads on nodes, anything from memory usage checks to full aerodynamic simulations.
 
