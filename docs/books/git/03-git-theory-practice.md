@@ -35,7 +35,7 @@ There are three regions in the local computer:
 
 There is a region on the remote server:
 
-* **Remote repository** - Refers to platforms that host code, such as Github, Gitlab, Gitee, etc.
+* **Remote repository** - Refers to platforms that host code, such as GitHub, GitLab, Gitee, etc.
 
 You can easily understand the basic operations of Git through the following flowchart:
 
@@ -55,7 +55,7 @@ end
 a --->|"fetch/clone"| b
 b --->|"push"| a
 c --->|"commit"| b
-d ----> |"add"| c
+d ---> |"add"| c
 a ---> |"pull"| d
 
 style b fill:#4ecdc4
@@ -96,11 +96,11 @@ d--h-           2025/2/28    20:22                .git
 
 Notes:
 
-* "PS >" means using Windows Power Shell to execute commands
+* "PS >" means using Windows PowerShell to execute commands
 * After the Git project directory is successfully initialized, a **.git** hidden directory will be automatically generated
 
-### Perform "Frok" operations on Github
+### Perform "Frok" operations on GitHub
 
 **Fork**: It refers to copying a copy of a project whose owner is yourself. After "Fork" is completed, you will own the ownership of this copy project. That is, under the condition of complying with the open-source license agreement, you can make any modifications without being restricted by permissions.
 
-On Github, there is a "Fork" icon in the upper right corner of each open source project, click on it to copy a copy of the project to your remote repository.
+On GitHub, there is a "Fork" icon in the upper right corner of each open source project, click on it to copy a copy of the project to your remote repository.

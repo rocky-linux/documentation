@@ -5,7 +5,7 @@ contributors:
 update: 2026-11-29
 ---
 
-## File Status
+## File status
 
 Before officially using Git related commands, it is necessary for readers to understand the file status in Git:
 
@@ -54,7 +54,7 @@ For those who are not familiar with Git, these contents may not be easy to under
 
 In the previous document, the author used E:\git-test\ as the Git project directory.
 
-In Power Shell, `new-Item` represents creating a file with blank content, partially similar to the `touch` command in GNU/Linux. Add a new file to the project directory, and the file status is "Untracked" at this time:
+In PowerShell, `new-Item` represents creating a file with blank content, partially similar to the `touch` command in GNU/Linux. Add a new file to the project directory, and the file status is "Untracked" at this time:
 
 ```
 PS > cd E:\git-test\
@@ -150,8 +150,8 @@ Notes:
 
 - Considering that most people use Windows OS, this document prioritizes using Windows OS as a demonstration. If using GNU/Linux, the specific operation is also similar
 - In Windows, you can use either a forward slash (`/`) to represent a path or a backward slash (`\`) to represent a path
-- The Windows Power Shell, like Bash, supports command alias functionality, such as the example `cat` (`Get-Content`) and `echo` (`Write-Output`) commands
-- Windows' Power Shell does not distinguish between uppercase and lowercase commands
+- The Windows PowerShell, like Bash, supports command alias functionality, such as the example `cat` (`Get-Content`) and `echo` (`Write-Output`) commands
+- Windows' PowerShell does not distinguish between uppercase and lowercase commands
 
 !!! question "Path to local repository"
 
@@ -188,7 +188,7 @@ Although two commit operations were executed, only one commit information will b
 The relevant usage is:
 
 ```
-git rm [ optinons ] FILE ...
+git rm [ options ] FILE ...
 ```
 
 Delete the file from the working area or the staging area. If it is a recursive operation, the `-r` option needs to be added. If you only want to delete the files in the staging area, use `git rm --cached FILE ...`.
@@ -197,7 +197,7 @@ Delete the file from the working area or the staging area. If it is a recursive 
 
 !!! tip "Friendly Reminder"
 
-    You should use `git mv` to rename files or directories instead of using the `mv` command in Power Shell or Bash.
+    You should use `git mv` to rename files or directories instead of using the `mv` command in PowerShell or Bash.
 
 Correct file renaming:
 
