@@ -30,12 +30,12 @@ In Git, you can use the **.gitignore** file to ignore which files or directories
 * You can also use range matching. For example:
 
     - `[a-zA-Z]` - Match any single letter character within the range
-    - `[1-9]` - Match any numeric character
+    - `[0-9]` - Match any numeric character
     - `[!a-zA-Z]` - Match a single non letter character within the range
 
 * `**` has multiple special meanings, as follows:
 
-    1. `**` followed by `/`, indicates matching all directories. For example, `**/foo` means that it can match any **foo** file or directory in any path, equivalent to `foo`; `**/Foo/bar` refers to matching the **bar** file or **bar** directory in the **foo** directory
+    1. `**` followed by `/`, indicates matching all directories. For example, `**/foo` means that it can match any **foo** file or directory in any path, equivalent to `foo`; `**/foo/bar` refers to matching the **bar** file or **bar** directory in the **foo** directory
     2. `/**` indicates matching all content. For example, `abc/**` represents recursive matching of all contents in the **abc** directory
     3. `/` followed by `**` and `/`, can match 0 or more directories. For example, `a/**/b` indicates that it can match `a/b`, `a/x/b`, `a/x/y/b`, etc
 
@@ -55,7 +55,7 @@ The priority from high to low is:
 
     * **/project-a/.gitignore** - Lowest priority
     * **/project-a/dir1/.gitignore** - Medium priority 
-    * **/project-a/dir1/images/.gitignore** - High prioritys
+    * **/project-a/dir1/images/.gitignore** - High priority
 
 3. `.git/info/exclude` file
 4. The **.gitignore** file in the user's home directory has the value of the variable `core.excludesFile`
@@ -163,7 +163,7 @@ git add -f Ignored-File-Name ...
 Additionally, it should be noted that **.gitignore** can only ignore files or directories that have not been traced by Git in the past. If the ignored file or directory has already been tracked by Git, you can execute the following command:
 
 ```
-git rm -r --cache { Ignored-File-Name | Ignored-Dir-Name}
+git rm -r --cached { Ignored-File-Name | Ignored-Dir-Name}
 
 git add { Ignored-File-Name | Ignored-Dir-Name}
 

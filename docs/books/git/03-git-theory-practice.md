@@ -99,7 +99,7 @@ Notes:
 * "PS >" means using Windows PowerShell to execute commands
 * After the Git project directory is successfully initialized, a **.git** hidden directory will be automatically generated
 
-### Perform "Frok" operations on GitHub
+### Perform "Fork" operations on GitHub
 
 **Fork**: It refers to copying a copy of a project whose owner is yourself. After "Fork" is completed, you will own the ownership of this copy project. That is, under the condition of complying with the open-source license agreement, you can make any modifications without being restricted by permissions.
 
