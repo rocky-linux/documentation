@@ -2308,7 +2308,7 @@ The list is endless, and `slurm` is massively used in HPC and data science.
 2. "Batch Scheduler / Slurm" by the Apptainer Team [https://apptainer.org/docs/user/main/mpi.html#batch-scheduler-slurm](https://apptainer.org/docs/user/main/mpi.html#batch-scheduler-slurm)
 3. "GPU Monitoring with Grafana" by Sean Smith [https://swsmith.cc/posts/grafana-slurm.html](https://swsmith.cc/posts/grafana-slurm.html)
 4. "munge Installation Guide" by Chris Dunlap (Dun) [https://github.com/dun/munge/wiki/Installation-Guide](https://github.com/dun/munge/wiki/Installation-Guide)
-5. "Notes on: Devel" by the Rocky Linux Team [https://wiki.rockylinux.org/rocky/repo/#notes-on-devel](https://wiki.rockylinux.org/rocky/repo/#notes-on-devel)
+5. "Notes on: Devel" by the Rocky Linux Team [https://docs.rockylinux.org/teams/rel_eng/repo/#notes-on-devel](https://docs.rockylinux.org/teams/rel_eng/repo/#notes-on-devel)
 6. "Slurm Configuration Tool" by SchedMD [https://slurm.schedmd.com/configurator.html](https://slurm.schedmd.com/configurator.html)
 7. "Slurm Documentation" by SchedMD [https://slurm.schedmd.com/documentation.html](https://slurm.schedmd.com/documentation.html)
 8. "[slurm-users] Why SlurmUser is set to slurm by default?" from the SchedMD mailing list [https://lists.schedmd.com/pipermail/slurm-users/2018-May/001443.html](https://lists.schedmd.com/pipermail/slurm-users/2018-May/001443.html)
