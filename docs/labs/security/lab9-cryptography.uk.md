@@ -900,7 +900,7 @@ usage: scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
     foobar
     ```
 
-    !!! question "Питання"
+    !!! Question "Питання"
 
      Яка різниця між варіаціями цих двох команд і за яких обставин вони матимуть однаковий результат?
 
@@ -950,7 +950,7 @@ usage: scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
     [me@localhost ~myimport]# ls -al ying_home_directory_on_serverPR/
     ```
 
-    !!! question "Питання"
+    !!! Question "Питання"
 
      Надайте коротке пояснення виводу команди `ls -alR`? Поясніть, наприклад, чому у вас є дублікати цих файлів .bash_history, .bashrc ...
 
