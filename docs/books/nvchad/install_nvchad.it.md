@@ -1,8 +1,8 @@
 ---
 title: Installare NvChad
 author: Franco Colussi
-contributors: Steven Spencer, Ganna Zhyrnova
-tested_with: 8.8, 9.2
+contributors: Steven Spencer, Franco Colussi
+tested_with: 8.7, 9.1
 tags:
   - nvchad
   - coding
