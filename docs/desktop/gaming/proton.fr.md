@@ -12,7 +12,7 @@ Depuis la conception de Proton en août 2018, 802 avis ont été publiés sur le
 
 Contrairement à Wine, Proton ne nécessite généralement aucune configuration et convient parfaitement aux débutants. Installez simplement `Steam` et activez `Proton` !
 
-## Prérequis
+## Conditions supplémentaires
 
 - Une station de travail Rocky Linux avec un environnement de bureau
 - Flatpak
