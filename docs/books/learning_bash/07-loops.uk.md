@@ -4,7 +4,7 @@ author: Antoine Le Morvan
 contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
-  - education
+  - освіта
   - сценарій bash
   - bash
 ---
@@ -176,7 +176,7 @@ done
 
 Для виходу з циклу потрібна команда `break`.
 
-!!! Примітка
+!!! Note "Примітка"
 
     Структура `select` дуже корисна для невеликих і простих меню. Щоб налаштувати більш повне відображення, потрібно використовувати команди `echo` і `read` у циклі `while`.
 
