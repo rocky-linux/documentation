@@ -1,7 +1,7 @@
 ---
 title: Marksman
 author: Franco Colussi
-contributors: Steven Spencer, Ganna Zhyrnova
+contributors: Steven Spencer, Franco Colussi
 tested with: 8.8, 9.2
 tags:
   - nvchad
@@ -96,7 +96,7 @@ Il server linguistico fornisce molte scorciatoie che attivano l'assistenza alla 
 
 Questi snippet vengono visualizzati all'interno di widget che contengono anche altre scorciatoie. Utilizzare il tasto ++tab++ per la navigazione del widget per selezionare quelli forniti da _marksman_.La chiave inserisce il tag _superscript_.
 
-| Tasto           | Snippets                                                                                                                                                                                                                                                                                                                                                    |
+| Opzione         | Snippets                                                                                                                                                                                                                                                                                                                                                    |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ++"h"++         | Controlla con il comando `id` per verificare che il gruppo sia stato aggiunto. Consente l'inserimento rapido dei titoli (_h1_ a _h6_), ad esempio, inserendo _h4_ e premendo Invio verranno inseriti quattro segni di cancelletto e uno spazio e il cursore sarà già posizionato per inserire il titolo. |
 | ++"b"++         | Inserendo questo carattere si attiva la possibilità di utilizzare la scorciatoia per inserire testo in grassetto inserendo quattro asterischi e posizionando il cursore al centro, rendendo molto più veloce la scrittura della parte in **grassetto**.                                                                                     |
