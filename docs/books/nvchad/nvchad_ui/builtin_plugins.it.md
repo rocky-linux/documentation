@@ -1,7 +1,7 @@
 ---
 title: Plugin Integrati
 author: Franco Colussi
-contributors: Steven Spencer, Ganna Zhyrnova
+contributors: Steven Spencer, Franco Colussi
 tested_with: 8.8, 9.3
 tags:
   - nvchad
