@@ -53,7 +53,7 @@ La configurazione avviene a livello del gateway, che riceve le richieste dei cli
 
 ![Captive proxy-based architecture](img/squid-architecture-proxy-captif.png)
 
-!!! Note
+!!! Note "Nota"
 
 ```
 Questa architettura richiede una configurazione specifica sul router.
@@ -82,7 +82,7 @@ Tra i vantaggi vi sono i seguenti:
 - Ottimizzazione della larghezza di banda
 - Controllo Sicurezza
 
-!!! Note
+!!! Note "Nota"
 
 ```
 L'implementazione dell'autenticazione blocca molti degli effetti dannosi dei virus sulla LAN.
@@ -130,7 +130,7 @@ I vantaggi dell'installazione di una soluzione basata sul server Squid:
 - Utilizzo di dispositivi di storage veloci per la cache
 - La RAM e la CPU devono essere dimensionate correttamente
 
-!!! Note
+!!! Note "Nota"
 
 ```
 Consentire 14 MB di RAM per ogni GB di cache del disco.
@@ -189,7 +189,7 @@ Configurare Squid su `/etc/squid/squid.conf`.
 http_port num_port
 ```
 
-!!! Note
+!!! Note "Nota"
 
 ```
 La porta è impostata di default su 3128, ma spesso viene modificato in 8080. Ricordarsi di aprire la porta corrispondente del firewall!
@@ -221,7 +221,7 @@ L' Internet Cache Protocol (ICP) consente ai server Squid vicini di scambiarsi l
 
 La direttiva `icp_port` definisce la porta che Squid utilizza per inviare e ricevere richieste ICP dai server Squid vicini.
 
-!!! Tip
+!!! Tip "Suggerimento"
 
 ```
 Impostare a 0 per disattivarlo.
@@ -283,7 +283,7 @@ Esempio:
 visible_hostname proxysquid
 ```
 
-!!! Note
+!!! Note "Nota"
 
 ```
 Il valore fornito può essere diverso dal nome dell'host.
@@ -450,7 +450,7 @@ Scomposizione di un record di log:
 | Peer Code            | Codice di risposta interproxy                                            |
 | File type            | Tipo di mime della richiesta di destinazione                             |
 
-### Controllo Sicurezza
+### Sicurezza
 
 Il firewall deve essere aperto per la porta di ascolto:
 
