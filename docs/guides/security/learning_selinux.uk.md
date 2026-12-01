@@ -143,7 +143,7 @@ httpd_can_sendmail (off , off)  Allow httpd to send mail
 setsebool [-PV] boolean on|off
 ```
 
-Наприклад:
+Приклад:
 
 ```bash
 sudo setsebool -P httpd_can_sendmail on
@@ -196,7 +196,7 @@ SELinux має три режими роботи:
 getenforce
 ```
 
-Наприклад:
+Приклад:
 
 ```bash
 $ getenforce
@@ -209,7 +209,7 @@ Enforcing
 sestatus
 ```
 
-Наприклад:
+Приклад:
 
 ```bash
 $ sestatus
@@ -301,7 +301,7 @@ lsof -Z # for open files
 matchpathcon directory
 ```
 
-Наприклад:
+Приклад:
 
 ```bash
 sudo matchpathcon /root
@@ -317,7 +317,7 @@ sudo matchpathcon /
 chcon [-vR] [-u USER] [–r ROLE] [-t TYPE] file
 ```
 
-Наприклад:
+Приклад:
 
 ```bash
 sudo chcon -vR -t httpd_sys_content_t /data/websites/
@@ -335,7 +335,7 @@ sudo chcon -vR -t httpd_sys_content_t /data/websites/
 restorecon [-vR] directory
 ```
 
-Наприклад:
+Приклад:
 
 ```bash
 sudo restorecon -vR /home/
@@ -356,7 +356,7 @@ semanage fcontext -a options file
 
     Якщо ви виконуєте перемикання контексту для папки, яка не є стандартною для системи, гарною практикою є створення правила, а потім застосування контексту, як у прикладі нижче!
 
-Наприклад:
+Приклад:
 
 ```bash
 sudo semanage fcontext -a -t httpd_sys_content_t "/data/websites(/.*)?"
@@ -390,7 +390,7 @@ sudo cat /var/log/audit/audit.log | grep AVC | grep denied | tail -1 | audit2why
 audit2allow [-mM]
 ```
 
-Наприклад:
+Приклад:
 
 ```bash
 sudo cat /var/log/audit/audit.log | grep AVC | grep denied | tail -1 | audit2allow -M mylocalmodule
