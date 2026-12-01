@@ -1,7 +1,7 @@
 ---
 title: 2 ZFS 설정
 author: Steven Spencer
-contributors: Ezequiel Bruni
+contributors: Ezequiel Bruni, Ganna Zhyrnova
 tested_with: 8.5, 8.6, 9.0
 tags:
   - lxd
@@ -19,7 +19,7 @@ tags:
 
 먼저 다음 명령을 입력합니다:
 
-```
+```bash
 /sbin/modprobe zfs
 ```
 
@@ -27,13 +27,13 @@ tags:
 
 다음으로 시스템의 디스크를 조사하고 운영 체제가 있는 위치와 ZFS 풀로 사용 가능한 것을 알아내어 _lsblk_ 명령을 사용합니다: _lsblk_를 사용하여 이 작업을 수행합니다.
 
-```
+```bash
 lsblk
 ```
 
 이 명령은 다음과 같은 결과를 반환할 것입니다(시스템마다 결과가 다릅니다!):
 
-```
+```bash
 AME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
 loop0    7:0    0  32.3M  1 loop /var/lib/snapd/snap/snapd/11588
 loop1    7:1    0  55.5M  1 loop /var/lib/snapd/snap/core18/1997
@@ -55,7 +55,7 @@ sdc      8:32   0 149.1G  0 disk
 
 이 문서의 범위를 벗어나지만, 제품 환경에서 고려해야 할 사항입니다. 더 나은 성능과 장애 조치 기능을 제공합니다. 일단, 확인한 단일 장치에 풀을 생성하세요:
 
-```
+```bash
 zpool create storage /dev/sdb
 ```
 
