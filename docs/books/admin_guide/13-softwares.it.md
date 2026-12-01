@@ -491,7 +491,7 @@ Nota importante:
 
 ### Profili dei moduli
 
-**Profili dei moduli**: un insieme di elenchi di pacchetti software raggruppati in base a specifici scenari di utilizzo. Ad esempio:
+**Profili dei moduli**: un insieme di elenchi di pacchetti software raggruppati in base a specifici scenari di utilizzo. Per esempio:
 
 ```bash
 sudo dnf module list nginx
