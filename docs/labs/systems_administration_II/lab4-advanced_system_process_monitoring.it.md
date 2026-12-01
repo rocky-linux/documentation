@@ -60,13 +60,13 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
    EOF   
    ```
 
-3. Rendere lo script eseguibile. Digitare:
+3. Rendere lo script eseguibile. Digita:
 
    ```bash
    chmod +x ~/simulate_file_usage.sh
    ```
 
-4. Avviare lo script. Digitare:
+4. Avviare lo script. Digita:
 
    ```bash
    ~/simulate_file_usage.sh &
@@ -80,13 +80,13 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
    fuser ~/testfile.txt
    ```
 
-2. Esplorare altre opzioni `fuser` usando l'opzione `-v`. Digitare:
+2. Esplorare altre opzioni `fuser` usando l'opzione `-v`. Digita:
 
    ```bash
    fuser -v ~/testfile.txt
    ```
 
-3. Il tutto è stato fatto con `testfile.txt` e `simulate_file_usage.sh`. Ora è possibile rimuovere i file. Digitare:
+3. Il tutto è stato fatto con `testfile.txt` e `simulate_file_usage.sh`. Ora è possibile rimuovere i file. Digita:
 
    ```bash
    kill %1
@@ -95,7 +95,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 #### Identificazione di un processo che accede a una porta TCP/UDP
 
-1. Utilizzare il comando `fuser` per identificare il processo di accesso alla porta TCP 22 del server. Digitare:
+1. Utilizzare il comando `fuser` per identificare il processo di accesso alla porta TCP 22 del server. Digita:
 
    ```bash
    sudo fuser 22/tcp
@@ -109,7 +109,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 #### Installazione di `perf`
 
-1. Installare l'applicazione `perf` se non è installata sul server. Digitare:
+1. Installare l'applicazione `perf` se non è installata sul server. Digita:
 
    ```bash
    sudo dnf -y install perf
@@ -156,7 +156,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
    ~/generate_cpu_load.sh 50 & 
    ```
 
-2. Eseguire nuovamente lo script, ma utilizzare `perf` per registrare le prestazioni dello script e analizzare l'utilizzo della CPU e altre metriche. Digitare:
+2. Eseguire nuovamente lo script, ma utilizzare `perf` per registrare le prestazioni dello script e analizzare l'utilizzo della CPU e altre metriche. Digita:
 
    ```bash
 
@@ -171,7 +171,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 #### Per analizzare i dati sulle prestazioni e monitorare gli eventi in tempo reale
 
-1. Usare il comando `perf report` per esaminare il report dei dati sulle prestazioni e capire i modelli di utilizzo della CPU e della memoria. Digitare:
+1. Usare il comando `perf report` per esaminare il report dei dati sulle prestazioni e capire i modelli di utilizzo della CPU e della memoria. Digita:
 
    ```bash
    sudo perf report
@@ -180,7 +180,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
    È possibile utilizzare vari tasti della tastiera per esplorare ulteriormente il rapporto.
    Digitare ++"q"++ per uscire dall'interfaccia di visualizzazione dei rapporti `perf`.
 
-2. Osservare/capire gli eventi della cache della CPU in tempo reale per 40 secondi per identificare potenziali colli di bottiglia delle prestazioni. Digitare:
+2. Osservare/capire gli eventi della cache della CPU in tempo reale per 40 secondi per identificare potenziali colli di bottiglia delle prestazioni. Digita:
 
    ```bash
    sudo perf stat -e cache-references,cache-misses sleep 40
@@ -188,7 +188,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 #### Per registrare le prestazioni complete del sistema
 
-1. Acquisizione di dati sulle prestazioni dell'intero sistema che possono essere utilizzati per ulteriori analisi. Digitare:
+1. Acquisizione di dati sulle prestazioni dell'intero sistema che possono essere utilizzati per ulteriori analisi. Digita:
 
    ```bash
    sudo perf record -a sleep 10
@@ -200,7 +200,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
    sudo perf stat -e cycles find /proc
    ```
 
-3. Fare la stessa cosa ma con lo script `generate_cpu_load.sh`. Acquisire eventi specifici come i cicli della CPU per valutare le prestazioni dello script `generate_cpu_load.sh`. Digitare:
+3. Fare la stessa cosa ma con lo script `generate_cpu_load.sh`. Acquisire eventi specifici come i cicli della CPU per valutare le prestazioni dello script `generate_cpu_load.sh`. Digita:
 
    ```bash
    sudo perf stat -e cycles ./generate_cpu_load.sh 500
@@ -251,7 +251,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 #### Per creare uno script per l'esplorazione di `strace`
 
-1. Creare un semplice script chiamato `strace_script.sh` e renderlo eseguibile. Digitare:
+1. Creare un semplice script chiamato `strace_script.sh` e renderlo eseguibile. Digita:
 
    ```bash
    cat > ~/strace_script.sh << EOF
@@ -266,7 +266,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 #### Per usare `strace` sui processi in esecuzione
 
-1. Eseguire lo script e allegare `strace`. Digitare:
+1. Eseguire lo script e allegare `strace`. Digita:
 
    ```bash
    ~/strace_script.sh &
@@ -292,7 +292,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 4. Interrompi o arresta il processo `strace` digitando ++ctrl+c++
 
-5. L'output di `strace` può essere filtrato concentrandosi su specifiche chiamate di sistema come `open` e `read` per analizzarne il comportamento. Provate a farlo per le chiamate di sistema `open` e `read`. Digitare:
+5. L'output di `strace` può essere filtrato concentrandosi su specifiche chiamate di sistema come `open` e `read` per analizzarne il comportamento. Provate a farlo per le chiamate di sistema `open` e `read`. Digita:
 
    ```bash
    sudo strace -e trace=open,read -p $MYPID
@@ -308,7 +308,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 #### Per analizzare la frequenza delle chiamate di sistema
 
-1. Riassumere il conteggio delle chiamate di sistema per identificare le chiamate di sistema più frequentemente utilizzate dal processo. Eseguire questa operazione per soli 10 secondi, aggiungendo il comando `timeout`. Digitare:
+1. Riassumere il conteggio delle chiamate di sistema per identificare le chiamate di sistema più frequentemente utilizzate dal processo. Eseguire questa operazione per soli 10 secondi, aggiungendo il comando `timeout`. Digita:
 
    ```bash
    sudo timeout 10 strace -c -p $MYPID
@@ -348,7 +348,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 #### Per lanciare ed esplorare `atop`
 
-1. Installare l'applicazione `atop` se non è installata sul server. Digitare:
+1. Installare l'applicazione `atop` se non è installata sul server. Digita:
 
    ```bash
    sudo dnf -y install atop
@@ -364,7 +364,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
    È possibile utilizzare i tasti 'm', 'd' o 'n' per passare dalla visualizzazione della memoria a quella del disco o della rete. Osservare l'utilizzo delle risorse in tempo reale.
 
-4. Monitorare le prestazioni del sistema a un intervallo personalizzato di 2 secondi, consentendo una visione più granulare dell'attività del sistema. Digitare:
+4. Monitorare le prestazioni del sistema a un intervallo personalizzato di 2 secondi, consentendo una visione più granulare dell'attività del sistema. Digita:
 
    ```bash
    sudo atop 2
@@ -372,7 +372,7 @@ Il comando `fuser` in Linux è utilizzato per identificare i processi che utiliz
 
 5. Passare da una visualizzazione all'altra delle risorse per concentrarsi su aspetti specifici delle prestazioni del sistema.
 
-6. Generare un report su file di registro per l'attività del sistema, acquisendo i dati ogni 60 secondi, per tre volte. Digitare:
+6. Generare un report su file di registro per l'attività del sistema, acquisendo i dati ogni 60 secondi, per tre volte. Digita:
 
    ```bash
    sudo atop -w /tmp/atop_log 60 3
@@ -401,7 +401,7 @@ L'applicazione `numactl` gestisce la politica NUMA, ottimizzando le prestazioni 
 
 #### Installazione di `numactl`
 
-1. Installare l'applicazione `numactl` se non è installata sul server. Digitare:
+1. Installare l'applicazione `numactl` se non è installata sul server. Digita:
 
    ```bash
    sudo dnf -y install numactl
@@ -409,7 +409,7 @@ L'applicazione `numactl` gestisce la politica NUMA, ottimizzando le prestazioni 
 
 #### Per creare uno script ad alta intensità di memoria
 
-1. Create un semplice script per simulare un carico di lavoro ad alta intensità di memoria sul vostro server. Digitare:
+1. Create un semplice script per simulare un carico di lavoro ad alta intensità di memoria sul vostro server. Digita:
 
    ```bash
    cat > ~/memory_intensive.sh << EOF
@@ -460,7 +460,7 @@ Il comando `iotop` monitora l'utilizzo dell'I/O (input/output) del disco da part
 
 #### Installazione di `iotop`
 
-1. Installare l'utilità `iotop` se non è installata. Digitare:
+1. Installare l'utilità `iotop` se non è installata. Digita:
 
    ```bash
    sudo dnf -y install iotop
@@ -468,7 +468,7 @@ Il comando `iotop` monitora l'utilizzo dell'I/O (input/output) del disco da part
 
 #### Per usare `iotop` per monitorare l'I/O del disco
 
-1. Eseguire il comando \`iotop' senza alcuna opzione per utilizzarlo nella sua modalità interattiva predefinita. Digitare:
+1. Eseguire il comando \`iotop' senza alcuna opzione per utilizzarlo nella sua modalità interattiva predefinita. Digita:
 
    ```bash
    sudo iotop
@@ -514,13 +514,13 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
 
 ### Per esplorare il filesystem `cgroup`
 
-1. Usare il comando `ls` per esplorare il contenuto e la struttura del filesystem `cgroup`. Digitare:
+1. Usare il comando `ls` per esplorare il contenuto e la struttura del filesystem `cgroup`. Digita:
 
    ```bash
    ls /sys/fs/cgroup/
    ```
 
-2. Usare di nuovo il comando `ls` per elencare le cartelle \*.slice sotto il filesystem `cgroup`. Digitare:
+2. Usare di nuovo il comando `ls` per elencare le cartelle \*.slice sotto il filesystem `cgroup`. Digita:
 
    ```bash
    ls -d /sys/fs/cgroup/*.slice
@@ -536,7 +536,7 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
    sudo mkdir -p /sys/fs/cgroup/exercise_group
    ```
 
-2. Elenca i file e le directory sotto la struttura /sys/fs/cgroup/exercise_group. Digitare:
+2. Elenca i file e le directory sotto la struttura /sys/fs/cgroup/exercise_group. Digita:
 
    ```bash
    sudo ls /sys/fs/cgroup/exercise_group/
@@ -552,7 +552,7 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
    echo 4096 | sudo tee /sys/fs/cgroup/exercise_group/memory.max
    ```
 
-2. Confermare l'impostazione del limite di memoria. Digitare:
+2. Confermare l'impostazione del limite di memoria. Digita:
 
    ```bash
    cat /sys/fs/cgroup/exercise_group/memory.max
@@ -560,7 +560,7 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
 
 #### Per creare lo script di test memory_stress
 
-1. Creare un semplice script eseguibile usando il comando `dd` per testare il limite delle risorse di memoria. Digitare:
+1. Creare un semplice script eseguibile usando il comando `dd` per testare il limite delle risorse di memoria. Digita:
 
    ```bash
    cat > ~/memory_stress.sh << EOF
@@ -572,7 +572,7 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
 
 #### Per eseguire e aggiungere processi/script alla memoria `cgroup`
 
-1. Avviare lo script `memory_stress.sh`, catturare il suo PID e aggiungere il PID a `cgroup.procs`. Digitare:
+1. Avviare lo script `memory_stress.sh`, catturare il suo PID e aggiungere il PID a `cgroup.procs`. Digita:
 
    ```bash
    ~/memory_stress.sh &
@@ -581,7 +581,7 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
 
    Utilizzare il file /sys/fs/cgroup/exercise_group/cgroup.procs per aggiungere o visualizzare i PID (Process ID) dei processi che sono membri di un determinato `cgroup`. La scrittura di un PID in questo file assegna il processo di script `memory_stress.sh` al `cgroup`.
 
-2. Il comando precedente terminerà molto rapidamente prima del completamento, perché ha superato i limiti di memoria di `cgroup`. È possibile eseguire il seguente comando `journalctl` in un altro terminale per visualizzare l'errore mentre si verifica. Digitare:
+2. Il comando precedente terminerà molto rapidamente prima del completamento, perché ha superato i limiti di memoria di `cgroup`. È possibile eseguire il seguente comando `journalctl` in un altro terminale per visualizzare l'errore mentre si verifica. Digita:
 
    ```bash
    journalctl -xe -f  | grep -i memory
@@ -601,7 +601,7 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
 
 #### Per impostare un nuovo limite di risorse della CPU
 
-1. Limitare l'uso dello script solo al 10% di un core della CPU. Digitare:
+1. Limitare l'uso dello script solo al 10% di un core della CPU. Digita:
 
    ```bash
    echo 10000 | sudo tee /sys/fs/cgroup/exercise_group/cpu.max
@@ -609,7 +609,7 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
 
    10000 rappresenta il limite di larghezza di banda della CPU. È impostato sul 10% della capacità totale di un singolo core della CPU.
 
-2. Confermare che è stato impostato il limite della CPU. Digitare:
+2. Confermare che è stato impostato il limite della CPU. Digita:
 
    ```bash
    cat /sys/fs/cgroup/exercise_group/cpu.max
@@ -617,7 +617,7 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
 
 #### Per creare lo script del test di stress della CPU
 
-1. Creare e impostare le autorizzazioni di esecuzione per uno script che genera un elevato utilizzo della CPU. Digitare:
+1. Creare e impostare le autorizzazioni di esecuzione per uno script che genera un elevato utilizzo della CPU. Digita:
 
    ```bash
    cat > ~/cpu_stress.sh << EOF
@@ -627,7 +627,7 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
    chmod +x ~/cpu_stress.sh
    ```
 
-   !!! note "Nota"
+   !!! note
 
    ```
      `yes > /dev/null` è un comando semplice che genera un elevato carico di CPU.
@@ -658,14 +658,14 @@ Questo esercizio dimostra l'interazione diretta con il filesystem `cgroup` v2.
 
 Il dispositivo di archiviazione primario può essere un obiettivo per impostare i limiti delle risorse di I/O. I dispositivi di archiviazione sui sistemi Linux hanno numeri di dispositivo maggiori e minori che possono essere utilizzati per identificarli in modo univoco.
 
-1. Per prima cosa, creare una serie di variabili ausiliarie per rilevare e memorizzare il numero di dispositivo del dispositivo di archiviazione primario sul server. Digitare:
+1. Per prima cosa, creare una serie di variabili ausiliarie per rilevare e memorizzare il numero di dispositivo del dispositivo di archiviazione primario sul server. Digita:
 
    ```bash
    primary_device=$(lsblk | grep disk | awk '{print $1}' | head -n 1)
    primary_device_num=$(ls -l /dev/$primary_device | awk '{print $5, $6}' | sed 's/,/:/')
    ```
 
-2. Visualizzare il valore della variabile `$primary_device_num`. Digitare:
+2. Visualizzare il valore della variabile `$primary_device_num`. Digita:
 
    ```bash
    echo "Primary Storage Device Number: $primary_device_num"
@@ -679,14 +679,14 @@ Il dispositivo di archiviazione primario può essere un obiettivo per impostare 
 
 #### Per impostare un nuovo limite di risorse di I/O
 
-1. Impostare le operazioni di I/O a 1 MB/s per i processi di lettura e scrittura sotto il gruppo di esercizio `cgroup`. Digitare:
+1. Impostare le operazioni di I/O a 1 MB/s per i processi di lettura e scrittura sotto il gruppo di esercizio `cgroup`. Digita:
 
    ```bash
    echo "$primary_device_num rbps=1048576 wbps=1048576" | \
    sudo tee /sys/fs/cgroup/exercise_group/io.max
    ```
 
-2. Confermare i limiti di I/O impostati. Digitare:
+2. Confermare i limiti di I/O impostati. Digita:
 
    ```bash
    cat /sys/fs/cgroup/exercise_group/io.max
@@ -694,7 +694,7 @@ Il dispositivo di archiviazione primario può essere un obiettivo per impostare 
 
 #### Per creare il processo di stress test I/O
 
-1. Avviare un processo `dd` per creare un file di grandi dimensioni chiamato `/tmp/io_stress`. Inoltre, catturare e memorizzare il PID del processo `dd` in una variabile chiamata `MYPID`. Digitare:
+1. Avviare un processo `dd` per creare un file di grandi dimensioni chiamato `/tmp/io_stress`. Inoltre, catturare e memorizzare il PID del processo `dd` in una variabile chiamata `MYPID`. Digita:
 
    ```bash
    dd if=/dev/zero of=/tmp/io_stress bs=10M count=500 oflag=dsync \
@@ -703,7 +703,7 @@ Il dispositivo di archiviazione primario può essere un obiettivo per impostare 
 
 #### Per aggiungere un processo/script al `cgroup` di I/O
 
-1. Aggiungere il PID del processo `dd` precedente al controllo `cgroup` di exercise_group. Digitare:
+1. Aggiungere il PID del processo `dd` precedente al controllo `cgroup` di exercise_group. Digita:
 
    ```bash
    echo $MYPID | sudo tee /sys/fs/cgroup/exercise_group/cgroup.procs
@@ -737,20 +737,20 @@ L'affinità della CPU associa processi o thread specifici a particolari core del
 
 ### Esplorazione dell'affinità della CPU con `taskset`
 
-1. Utilizzare `lscpu` per elencare le CPU disponibili sul sistema. Digitare:
+1. Utilizzare `lscpu` per elencare le CPU disponibili sul sistema. Digita:
 
    ```bash
    lscpu | grep "On-line"
    ```
 
-2. Creare un processo campione utilizzando l'utilità `dd` e memorizzare il suo PID in una variabile `MYPID`. Digitare:
+2. Creare un processo campione utilizzando l'utilità `dd` e memorizzare il suo PID in una variabile `MYPID`. Digita:
 
    ```bash
    dd if=/dev/zero of=/dev/null & export MYPID="$!"
    echo $MYPID
    ```
 
-3. Recupera l'affinità corrente per il processo `dd`. Digitare:
+3. Recupera l'affinità corrente per il processo `dd`. Digita:
 
    ```bash
    taskset -p $MYPID
@@ -764,7 +764,7 @@ L'affinità della CPU associa processi o thread specifici a particolari core del
 
    L'output mostra la maschera di affinità della CPU del processo con PID 1211483 (`$MYPID`), rappresentata in formato esadecimale. Nel nostro sistema campione, la maschera di affinità visualizzata è "f", che in genere significa che il processo può essere eseguito su qualsiasi core della CPU.
 
-   !!! note "Nota"
+   !!! note
 
    ```
     La maschera di affinità della CPU "f" rappresenta una configurazione in cui tutti i core della CPU sono abilitati. In notazione esadecimale, "f" corrisponde al valore binario "1111". Ogni bit nella rappresentazione binaria corrisponde a un core della CPU, con "1" che indica che il core è abilitato e disponibile per l'esecuzione del processo.
@@ -779,7 +779,7 @@ L'affinità della CPU associa processi o thread specifici a particolari core del
 
 ### Impostazione/modifica dell'affinità della CPU
 
-1. Imposta l'affinità della CPU del processo `dd` su una sola CPU (CPU 0). Digitare:
+1. Imposta l'affinità della CPU del processo `dd` su una sola CPU (CPU 0). Digita:
 
    ```bash
    taskset -p 0x1 $MYPID
@@ -800,7 +800,7 @@ L'affinità della CPU associa processi o thread specifici a particolari core del
 
    L'output indica la maschera di affinità della CPU del processo con PID `$MYPID`. La maschera di affinità è "1" in decimale, che si traduce in "1" in binario. Ciò significa che il processo è attualmente legato al core 0 della CPU.
 
-3. Ora, impostare l'affinità della CPU del processo `dd` su più CPU (CPU 0 e 1). Digitare:
+3. Ora, impostare l'affinità della CPU del processo `dd` su più CPU (CPU 0 e 1). Digita:
 
    ```bash
    taskset -p 0x3 $MYPID
@@ -837,13 +837,13 @@ Questo esercizio mostra come usare `systemd-run` per creare unità di servizio t
 
 #### Esecuzione di un comando come servizio transitorio
 
-1. Eseguire il semplice comando sleep 300 come servizio transitorio `systemd` usando `systemd-run`. Digitare:
+1. Eseguire il semplice comando sleep 300 come servizio transitorio `systemd` usando `systemd-run`. Digita:
 
    ```bash
    systemd-run --unit=mytransient.service --description="Example Service" sleep 300
    ```
 
-2. Controllare lo stato del servizio transitorio usando `systemctl status`. Digitare:
+2. Controllare lo stato del servizio transitorio usando `systemctl status`. Digita:
 
    ```bash
    systemctl status mytransient.service
@@ -851,13 +851,13 @@ Questo esercizio mostra come usare `systemd-run` per creare unità di servizio t
 
 #### Impostazione di un limite di risorse di memoria per un servizio transitorio
 
-1. Usare il parametro `--property` con `systemd-run` per limitare l'uso massimo della memoria per il processo transitorio a 200M. Digitare:
+1. Usare il parametro `--property` con `systemd-run` per limitare l'uso massimo della memoria per il processo transitorio a 200M. Digita:
 
    ```bash
    systemd-run --unit=mylimited.service --property=MemoryMax=200M sleep 300
    ```
 
-2. Cercare il processo nel file system `cgroup` corrispondente per verificare l'impostazione. Digitare:
+2. Cercare il processo nel file system `cgroup` corrispondente per verificare l'impostazione. Digita:
 
    ```bash
    sudo cat /sys/fs/cgroup/system.slice/mytransient.service/memory.max
@@ -871,20 +871,20 @@ Questo esercizio mostra come usare `systemd-run` per creare unità di servizio t
 
 #### Impostazione del limite delle risorse della CPU per un servizio transitorio
 
-1. Creare un'unità transitoria `systemd` chiamata "myrealtime.service". Eseguire `myrealtime.service` con una specifica politica di schedulazione round robin (rr) e priorità. Digitare:
+1. Creare un'unità transitoria `systemd` chiamata "myrealtime.service". Eseguire `myrealtime.service` con una specifica politica di schedulazione round robin (rr) e priorità. Digita:
 
    ```bash
    systemd-run --unit=myrealtime.service \
    --property=CPUSchedulingPolicy=rr --property=CPUSchedulingPriority=50 sleep 300
    ```
 
-2. Visualizzare lo stato di `myrealtime.service`. Inoltre, catturare/memorizzare il PID principale [sleep] in una variabile MYPID. Digitare:
+2. Visualizzare lo stato di `myrealtime.service`. Inoltre, catturare/memorizzare il PID principale [sleep] in una variabile MYPID. Digita:
 
    ```bash
    MYPID=$(systemctl status myrealtime.service   |  awk '/Main PID/ {print $3}')
    ```
 
-3. Verificare la politica di programmazione della CPU mentre il servizio è ancora in esecuzione. Digitare:
+3. Verificare la politica di programmazione della CPU mentre il servizio è ancora in esecuzione. Digita:
 
    ```bash
    chrt  -p $MYPID
@@ -894,7 +894,7 @@ Questo esercizio mostra come usare `systemd-run` per creare unità di servizio t
 
 ### Creazione di una unità timer transitoria
 
-1. Creare una semplice unità timer che esegua un semplice comando di eco. L'opzione `--on-active=2m` imposta l'attivazione del timer 2 minuti dopo l'attivazione dell'unità timer. Digitare:
+1. Creare una semplice unità timer che esegua un semplice comando di eco. L'opzione `--on-active=2m` imposta l'attivazione del timer 2 minuti dopo l'attivazione dell'unità timer. Digita:
 
    ```bash
    systemd-run --on-active=2m --unit=mytimer.timer \
@@ -903,7 +903,7 @@ Questo esercizio mostra come usare `systemd-run` per creare unità di servizio t
 
    Il timer inizia il conto alla rovescia dal momento in cui l'unità viene attivata e, dopo 2 minuti, attiva l'azione specificata.
 
-2. Visualizza i dettagli/stato dell'unità timer appena creata. Digitare:
+2. Visualizza i dettagli/stato dell'unità timer appena creata. Digita:
 
    ```bash
    systemctl status mytimer.timer
@@ -911,7 +911,7 @@ Questo esercizio mostra come usare `systemd-run` per creare unità di servizio t
 
 #### Arresto e pulizia delle unità transitorie di `systemd`
 
-1. Digitare i seguenti comandi per assicurarsi che i vari servizi/processi transitori avviati per questa esercitazione siano correttamente arrestati e rimossi dal sistema. Digitare:
+1. Digitare i seguenti comandi per assicurarsi che i vari servizi/processi transitori avviati per questa esercitazione siano correttamente arrestati e rimossi dal sistema. Digita:
 
    ```bash
    systemctl stop mytransient.service
@@ -928,7 +928,7 @@ Questo esercizio dimostra l'uso di `schedtool` per comprendere e manipolare la s
 
 #### Installazione di `schedtool`
 
-1. Installare l'applicazione `schedtool` se non è installata sul server. Digitare:
+1. Installare l'applicazione `schedtool` se non è installata sul server. Digita:
 
    ```bash
    sudo dnf -y install schedtool
@@ -936,7 +936,7 @@ Questo esercizio dimostra l'uso di `schedtool` per comprendere e manipolare la s
 
 #### Creazione di uno script di processo simulato
 
-1. Creare uno script che generi il carico della CPU a scopo di test. Digitare:
+1. Creare uno script che generi il carico della CPU a scopo di test. Digita:
 
    ```bash
    cat > ~/cpu_load_generator.sh << EOF
@@ -950,13 +950,13 @@ Questo esercizio dimostra l'uso di `schedtool` per comprendere e manipolare la s
    chmod +x ~/cpu_load_generator.sh
    ```
 
-2. Avviare lo script in background. Digitare:
+2. Avviare lo script in background. Digita:
 
    ```bash
    ~/cpu_load_generator.sh & echo $!
    ```
 
-3. Acquisire il PID del processo principale `openssl` avviato all'interno dello script `cpu_load_generator.sh`. Memorizzare il PID in una variabile denominata `$MYPID`. Digitare:
+3. Acquisire il PID del processo principale `openssl` avviato all'interno dello script `cpu_load_generator.sh`. Memorizzare il PID in una variabile denominata `$MYPID`. Digita:
 
    ```bash
    export  MYPID=$(pidof openssl) ; echo $MYPID
@@ -964,7 +964,7 @@ Questo esercizio dimostra l'uso di `schedtool` per comprendere e manipolare la s
 
 #### Utilizzo di `schedtool` per controllare la politica di schedulazione corrente
 
-1. Usare il comando `schedtool` per visualizzare le informazioni di pianificazione del processo con PID `$MYPID`. Digitare:
+1. Usare il comando `schedtool` per visualizzare le informazioni di pianificazione del processo con PID `$MYPID`. Digita:
 
    ```bash
    schedtool $MYPID
@@ -978,39 +978,39 @@ Questo esercizio dimostra l'uso di `schedtool` per comprendere e manipolare la s
 
 #### Utilizzo di `schedtool` per modificare la politica di scheduling
 
-1. Modificare la politica di schedulazione e la priorità dei processi FIFO e 10, rispettivamente. Digitare:
+1. Modificare la politica di schedulazione e la priorità dei processi FIFO e 10, rispettivamente. Digita:
 
    ```bash
    sudo schedtool -F -p 10 $!
    ```
 
-2. Visualizzare l'effetto delle modifiche. Digitare:
+2. Visualizzare l'effetto delle modifiche. Digita:
 
    ```bash
    schedtool $MYPID
    ```
 
-3. Modificare la politica di schedulazione e la priorità del processo in round robin o SCHED_RR (RR) e 50, rispettivamente. Digitare:
+3. Modificare la politica di schedulazione e la priorità del processo in round robin o SCHED_RR (RR) e 50, rispettivamente. Digita:
 
    ```bash
    sudo schedtool -R -p 50 $MYPID
    ```
 
-4. Visualizzare l'effetto delle modifiche. Digitare:
+4. View the effect of the changes. Digita:
 
    ```bash
    schedtool $MYPID
    ```
 
-5. Modificare la politica di pianificazione del processo in Idle o SCHED_IDLEPRIO (D). Digitare:
+5. Modificare la politica di pianificazione del processo in Idle o SCHED_IDLEPRIO (D). Digita:
 
    ```bash
    sudo schedtool -D $MYPID
    ```
 
-6. Visualizzare l'effetto delle modifiche.
+6. View the effect of the changes.
 
-7. Infine, ripristinare la politica di schedulazione del processo al valore predefinito originale SCHED_NORMAL (N o altro). Digitare:
+7. Infine, ripristinare la politica di schedulazione del processo al valore predefinito originale SCHED_NORMAL (N o altro). Digita:
 
    ```bash
    sudo schedtool -N $MYPID
