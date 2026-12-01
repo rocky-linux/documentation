@@ -58,12 +58,12 @@ Git Pull scarica le modifiche e le unisce al ramo corrente.
 ## Note Aggiuntive
 
 - **Usare `git fetch`**:
-  \-- Quando è necessario rivedere le modifiche prima dell'unione.
-  \-- Per evitare modifiche o conflitti indesiderati nella ramo locale.
+\-- Quando è necessario rivedere le modifiche prima dell'unione.
+\-- Per evitare modifiche o conflitti indesiderati nella ramo locale.
 
 - **Use `git pull`**:
-  \-- Quando si vuole aggiornare il ramo locale con gli ultimi commit.
-  \-- Per aggiornamenti rapidi e diretti senza dover prima rivedere le modifiche.
+\-- Quando si vuole aggiornare il ramo locale con gli ultimi commit.
+\-- Per aggiornamenti rapidi e diretti senza dover prima rivedere le modifiche.
 
 ## Conclusione
 
