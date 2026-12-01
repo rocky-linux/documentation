@@ -250,6 +250,6 @@ Hold off completing the remaining steps if problems exist with the email setup. 
 rkhunter --propupd
 ```
 
-## Conclusion
+## Conclusão
 
 `rkhunter` is one part of a hardened server strategy that can help monitor the file system and report any issues to the administrator. It is perhaps one of the easiest hardening tools to install, configure, and run.
