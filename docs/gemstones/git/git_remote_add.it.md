@@ -23,7 +23,7 @@ Utilizzeremo il repository del progetto di documentazione Rocky Linux come esemp
 ## Procedura
 
 1. Aprite un terminale e cambiate la vostra directory di lavoro nella cartella contenente il clone locale del progetto.
-   Per esempio, se si è clonato il repo github in ~/path/to/your/rl-documentation-clone, digitare
+  Per esempio, se si è clonato il repo github in ~/path/to/your/rl-documentation-clone, digitare
 
    ```bash
    cd ~/path/to/your/rl-documentation-clone
@@ -58,7 +58,7 @@ Utilizzeremo il repository del progetto di documentazione Rocky Linux come esemp
    Si dovrebbe vedere `upstream` elencato insieme al suo URL.
 
 6. Opzionalmente, prima di iniziare ad apportare modifiche al repo locale, è possibile recuperare i dati dal nuovo remote aggiunto.
-   Recuperare i rami e i commit del nuovo remoto eseguendo:
+  Recuperare i rami e i commit del nuovo remoto eseguendo:
 
    ```bash
    git fetch upstream
