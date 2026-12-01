@@ -278,7 +278,7 @@ tags:
    export MYPID=$(pgrep strace_script) ; echo $MYPID
    ```
 
-   Вихід:
+   Вихід
 
    ```bash
    4006301
@@ -316,7 +316,7 @@ tags:
 
    Наша зразкова система показує підсумковий звіт таким чином:
 
-   Вихід:
+   Вихід
 
    ```bash
    strace: Process 4006301 attached
@@ -756,7 +756,7 @@ CPU affinity прив’язує конкретні процеси або пот
    taskset -p $MYPID
    ```
 
-   Вихід:
+   Вихід
 
    ```bash
    pid 1211483's current affinity mask: f
@@ -970,7 +970,7 @@ CPU affinity прив’язує конкретні процеси або пот
    schedtool $MYPID
    ```
 
-   Вихід:
+   Вихід
 
    ```bash
    PID 2565081: PRIO   0, POLICY N: SCHED_NORMAL  , NICE   0, AFFINITY 0xf
@@ -996,7 +996,7 @@ CPU affinity прив’язує конкретні процеси або пот
      sudo schedtool -R -p 50 $MYPID
    ```
 
-4. Перегляньте ефект від змін. Впишіть:
+4. View the effect of the changes. Впишіть:
 
    ```bash
    schedtool $MYPID
@@ -1008,7 +1008,7 @@ CPU affinity прив’язує конкретні процеси або пот
    sudo schedtool -D $MYPID
    ```
 
-6. Перегляньте ефект від змін.
+6. View the effect of the changes.
 
 7. Нарешті, скиньте політику планування процесу назад до початкового стандартного SCHED_NORMAL (N або інше). Впишіть:
 
