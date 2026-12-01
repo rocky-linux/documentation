@@ -1,7 +1,7 @@
 ---
 title: Gestore Progetto
 author: Franco Colussi
-contributors: Steven Spencer, Ganna Zhyrnova
+contributors: Steven Spencer, Franco Colussi
 tested_with: 8.7, 9.1
 tags:
   - nvchad
@@ -42,7 +42,7 @@ Tutte le operazioni vengono eseguite con il tasto ++ctrl++ seguito da una letter
 
 La tabella seguente mostra tutte le operazioni disponibili
 
-| Tasto   | Operazione                                                |
+| Opzione | Operazione                                                |
 | ------- | --------------------------------------------------------- |
 | `<CR>`  | Apre il progetto sotto il cursore                         |
 | `<C-a>` | Aggiunge un progetto attraverso una procedura interattiva |
