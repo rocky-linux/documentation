@@ -8,15 +8,15 @@ En este capítulo aprenderás a gestionar archivos con Ansible.
 
 ****
 
-**Objetivos** : En este capítulo aprenderá a:
+**Objetivos**: En este capítulo aprenderá a:
 
-:heavy_check_mark: modificar el contenido de un archivo;       
-:heavy_check_mark: subir archivos a los servidores de destino;   
+:heavy_check_mark: modificar el contenido de un archivo;  
+:heavy_check_mark: subir archivos a los servidores de destino;  
 :heavy_check_mark: descargar archivos desde los servidores de destino.
 
 :checkered_flag: **ansible**, **module**, **files**
 
-**Conocimiento**: :star: :star:     
+**Conocimiento**: :star: :star:  
 **Complejidad**: :star:
 
 **Tiempo de lectura**: 20 minutos
@@ -41,7 +41,7 @@ El módulo requiere:
 
 Ejemplo de uso:
 
-```
+```bash
 - name: change value on inifile
   community.general.ini_file:
     dest: /path/to/file.ini
@@ -62,7 +62,7 @@ En este caso, la línea a modificar en un archivo se encontrará mediante una re
 
 Por ejemplo, para garantizar que la línea que comienza con `SELINUX=` en el archivo `/etc/selinux/config` contiene el valor `enforcing`:
 
-```
+```bash
 - ansible.builtin.lineinfile:
     path: /etc/selinux/config
     regexp: '^SELINUX='
@@ -79,7 +79,7 @@ Cuando hay que copiar un archivo desde el servidor Ansible a uno o más hosts, e
 
 Aquí estamos copiando el archivo `myflile.conf` de una ubicación a otra:
 
-```
+```bash
 - ansible.builtin.copy:
     src: /data/ansible/sources/myfile.conf
     dest: /etc/myfile.conf
@@ -98,7 +98,7 @@ Cuando hay que copiar un archivo de un servidor remoto a un servidor local, lo m
 
 Este módulo hace lo contrario que el módulo `copy`:
 
-```
+```bash
 - ansible.builtin.fetch:
     src: /etc/myfile.conf
     dest: /data/ansible/backup/myfile-{{ inventory_hostname }}.conf
@@ -115,7 +115,7 @@ Ansible y su módulo `template` utilizan el sistema de plantillas **Jinja2** (ht
 
 Por ejemplo:
 
-```
+```bash
 - ansible.builtin.template:
     src: /data/ansible/templates/monfichier.j2
     dest: /etc/myfile.conf
@@ -126,7 +126,7 @@ Por ejemplo:
 
 Es posible añadir un paso de validación si el servicio de destino lo permite (por ejemplo Apache con el comando `apachectl -t`):
 
-```
+```bash
 - template:
     src: /data/ansible/templates/vhost.j2
     dest: /etc/httpd/sites-available/vhost.conf
@@ -140,7 +140,7 @@ Es posible añadir un paso de validación si el servicio de destino lo permite (
 
 Para subir archivos desde un sitio web o ftp a uno o más hosts, utilice el módulo `get_url`:
 
-```
+```bash
 - get_url:
     url: http://site.com/archive.zip
     dest: /tmp/archive.zip
