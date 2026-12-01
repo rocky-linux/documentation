@@ -46,7 +46,7 @@ Cette fonctionnalité devrait être disponible sur toutes les versions actuellem
 
 ### Images de conteneurs classiques
 
-1. Récupérez `rootfs` du conteneur. Cela est possible de plusieurs manières :
+1. Récupérez le conteneur `rootfs`. Cela est possible de plusieurs manières :
 
    - Téléchargez l'image depuis le CDN :
      - 9: [Base x86_64](https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-Container-Base.latest.x86_64.tar.xz), [Minimal x86_64](https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-Container-Minimal.latest.x86_64.tar.xz), [UBI x86_64](https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-Container-UBI.latest.x86_64.tar.xz), [Base aarch64](https://dl.rockylinux.org/pub/rocky/9/images/aarch64/Rocky-9-Container-Base.latest.aarch64.tar.xz), [Minimal aarch64](https://dl.rockylinux.org/pub/rocky/9/images/aarch64/Rocky-9-Container-Minimal.latest.aarch64.tar.xz), [UBI aarch64](https://dl.rockylinux.org/pub/rocky/9/images/aarch64/Rocky-9-Container-UBI.latest.aarch64.tar.xz)
@@ -76,7 +76,7 @@ Cette fonctionnalité devrait être disponible sur toutes les versions actuellem
 
 !!! tip "WSL vs. WSL 2"
 
-    En général, WSL 2 devrait être plus rapide que WSL, bien que cela puisse varier selon le cas d'utilisation.
+    Generally speaking, WSL 2 should be faster than WSL, although this may vary depending on the use case.
 
 !!! tip "Terminal Windows"
 
