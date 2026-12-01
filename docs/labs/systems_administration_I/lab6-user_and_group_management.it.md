@@ -229,13 +229,13 @@ Modificare il file *passwd* utilizzando il formato sopra riportato.
 
 7. È ora di creare la directory home.
 
-    Copiare l'intero contenuto della directory `/etc/skel` nella directory `/home`, rinominando la nuova directory con il nome dell'utente, ovvero `/home/me`. Digitare:
+    Copiare l'intero contenuto della directory `/etc/skel` nella directory `/home`, rinominando la nuova directory con il nome dell'utente, ovvero `/home/me`. Digita:
 
     ```bash
     [root@localhost root]# cp -r /etc/skel /home/me
     ```
 
-8. L'utente root è il proprietario della directory che hai appena creato, perché è stato lui a crearla. Affinché l'utente "me mao" possa utilizzare la directory, si dovranno modificare i permessi/proprietà della cartella. Digitare:
+8. L'utente root è il proprietario della directory che hai appena creato, perché è stato lui a crearla. Affinché l'utente "me mao" possa utilizzare la directory, si dovranno modificare i permessi/proprietà della cartella. Digita:
 
     ```bash
     [root@localhost root]# chown -R me:me /home/me
@@ -265,13 +265,13 @@ Creerai anche un gruppo chiamato “**common**” e aggiungerai gli utenti **me*
 
 1. Accedere al sistema come root.
 
-2. Creare l'utente **ying** utilizzando tutte le impostazioni predefinite del comando `useradd`. Digitare:
+2. Creare l'utente **ying** utilizzando tutte le impostazioni predefinite del comando `useradd`. Digita:
 
     ```bash
     [root@localhost root]# useradd -c "Ying Yang" ying
     ```
 
-3. Utilizzare il comando `tail` per esaminare l'inserimento appena effettuato al file `/etc/passwd`. Digitare:
+3. Utilizzare il comando `tail` per esaminare l'inserimento appena effettuato al file `/etc/passwd`. Digita:
 
     ```bash
     flatpak:x:982:982:User for flatpak system helper:/:/sbin/nologin
@@ -285,7 +285,7 @@ Creerai anche un gruppo chiamato “**common**” e aggiungerai gli utenti **me*
 
      Elencare qui la nuova voce?
 
-4. L'utente **ying**  non potrà accedere al sistema finché non sarà stata creata una password per l'utente. Impostare la password di Ying su **y@i@n@g@**. Digitare:
+4. L'utente **ying**  non potrà accedere al sistema finché non sarà stata creata una password per l'utente. Impostare la password di Ying su **y@i@n@g@**. Digita:
 
     ```bash
     [root@localhost root]# passwd ying
@@ -295,14 +295,14 @@ Creerai anche un gruppo chiamato “**common**” e aggiungerai gli utenti **me*
         passwd: all authentication tokens updated successfully.
     ```
 
-5. Utilizzare l'utilità `id` per visualizzare rapidamente le informazioni relative ai nuovi utenti appena creati. Digitare:
+5. Utilizzare l'utilità `id` per visualizzare rapidamente le informazioni relative ai nuovi utenti appena creati. Digita:
 
     ```bash
     [root@localhost root]# id me
         uid=1000(me) gid=1000(me) groups=1000(me)
     ```
 
-6. Fare la stessa cosa per l'utente **ying**. Digitare:
+6. Fare la stessa cosa per l'utente **ying**. Digita:
 
     ```bash
     [root@localhost root]# id ying
@@ -323,13 +323,13 @@ Creerai anche un gruppo chiamato “**common**” e aggiungerai gli utenti **me*
    
         Qual è il comando per farlo?
 
-3. Utilizzare il comando `usermod` per aggiungere un utente esistente a un gruppo esistente. Si aggiunge l'utente **ying** al gruppo **common** appena creato nel passaggio 1. Digitare:
+3. Utilizzare il comando `usermod` per aggiungere un utente esistente a un gruppo esistente. Si aggiunge l'utente **ying** al gruppo **common** appena creato nel passaggio 1. Digita:
 
     ```bash
     [root@localhost root]# usermod -G common -a ying
     ```
 
-4. Fare le stessa cosa per l'utente **me**. Digitare:
+4. Fare le stessa cosa per l'utente **me**. Digita:
 
     ```bash
     [root@localhost root]# usermod -G common -a me
@@ -341,7 +341,7 @@ Creerai anche un gruppo chiamato “**common**” e aggiungerai gli utenti **me*
    
         Cosa è cambiato?
 
-6. Utilizzare il comando `grep` per visualizzare le modifiche apportate alla voce del gruppo **common** nel file. Digitare:
+6. Utilizzare il comando `grep` per visualizzare le modifiche apportate alla voce del gruppo **common** nel file. Digita:
 
     ```bash
     [root@localhost root]# grep common /etc/group
@@ -350,7 +350,7 @@ Creerai anche un gruppo chiamato “**common**” e aggiungerai gli utenti **me*
 
 #### Modifica del profilo di un utente
 
-1. Utilizzare il comando `usermod` per modificare il campo commento dell'utente **me**. Il nuovo commento che si aggiungerà sarà “`first last`”. Digitare:
+1. Utilizzare il comando `usermod` per modificare il campo commento dell'utente **me**. Il nuovo commento che si aggiungerà sarà “`first last`”. Digita:
 
     ```bash
     [root@localhost root]# usermod -c "first last" me
@@ -366,7 +366,7 @@ Creerai anche un gruppo chiamato “**common**” e aggiungerai gli utenti **me*
 
      Qual è la shell di login dell'utente me?
 
-2. Utilizzare nuovamente il comando `usermod` per modificare la shell di login di **me** in shell `csh` . Digitare:
+2. Utilizzare nuovamente il comando `usermod` per modificare la shell di login di **me** in shell `csh` . Digita:
 
     ```bash
     [root@localhost root]# usermod -s /bin/csh me
@@ -390,7 +390,7 @@ Le variabili di ambiente *HOME*, *LOGNAME* e *USER* saranno impostate di default
 
 #### Per diventare temporaneamente un altro utente
 
-1. Dopo aver effettuato l'accesso come utente root, passare all'utente "me". Digitare:
+1. Dopo aver effettuato l'accesso come utente root, passare all'utente "me". Digita:
 
     ```bash
     [root@localhost root]# su me
@@ -406,7 +406,7 @@ Le variabili di ambiente *HOME*, *LOGNAME* e *USER* saranno impostate di default
     [me@localhost me]$ cd
     ```
 
-3. Mentre si è temporaneamente connessi come **me**, usare `su` per effettuare il login come utente **ying**. Digitare:
+3. Mentre si è temporaneamente connessi come **me**, usare `su` per effettuare il login come utente **ying**. Digita:
 
     ```bash
     [me@localhost me]$ su  ying
@@ -424,13 +424,13 @@ Le variabili di ambiente *HOME*, *LOGNAME* e *USER* saranno impostate di default
 
 5. Uscire dall'account di **me** per tornare all'account root.
 
-    !!! question "Domanda"
+    !!! question
    
         Qual è il comando?
 
 #### Ereditare tutte le variabili ambientali del nuovo utente con `su`
 
-1. Per forzare `su` a utilizzare tutte le variabili ambientali dell'utente temporaneo. Digitare:
+1. Per forzare `su` a utilizzare tutte le variabili ambientali dell'utente temporaneo. Digita:
 
     ```bash
     [root@system1 root]# su - me
