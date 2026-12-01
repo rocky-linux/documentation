@@ -5,7 +5,7 @@ contributors: Ezequiel Bruni, Andrew Thiesen, Ganna Zhyrnova
 tested_with: "9.2"
 tags:
   - server
-  - security
+  - seguridad
   - rkhunter
 ---
 
@@ -19,7 +19,7 @@ Rootkit Hunter (`rkhunter`) is a well known tool for checking vulnerabilities, r
 
 `rkhunter` is just one possible part of a hardened server setup. Use it alone or with other tools to maximize security.
 
-## Prerequisites
+## Prerequisitos
 
 - Proficiency with a command-line editor (using `vi` in this example)
 - A comfort level with issuing commands from the command-line, viewing logs, and other general systems administrator duties
