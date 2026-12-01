@@ -1,7 +1,7 @@
 ---
 title: Comandi dump e restore
 author: tianci li
-contributors: Steven Spencer
+contributors: Spencer Steven
 tested_with: 8.10
 tags:
   - dump
@@ -9,7 +9,7 @@ tags:
   - backup
 ---
 
-## Panoramica
+## Overview
 
 `dump` esamina i file di un filesystem, determina di quali eseguire il backup e copia tali file su un disco, un nastro o un altro supporto di memorizzazione specificato. Il comando `restore` esegue la funzione inversa di `dump`.
 
