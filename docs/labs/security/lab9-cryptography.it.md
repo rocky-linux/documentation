@@ -345,7 +345,7 @@ O almeno rendere disponibile la vostra chiave pubblica in qualsiasi luogo pubbli
     [ying@serverXY ying]$ gpg --output ying-pub.gpg --export <your_key’s_user_ID>
     ```
 
-    !!! note "Nota"
+    !!! note
 
      Sostituire <your_key's_user_ID> con qualsiasi stringa che identifichi correttamente le chiavi. Nel nostro sistema campione questo valore può essere uno dei seguenti:
     
@@ -678,13 +678,13 @@ La maggior parte dei sistemi Linux ha già il server OpenSSH configurato e funzi
     [root@serverXY root]# less /etc/ssh/sshd_config
     ```
 
-    !!! note "Nota"
+    !!! note
 
      `sshd_config` è un file di configurazione piuttosto strano. A differenza di altri file di configurazione di Linux, i commenti (#) nel file `sshd_config' indicano i valori predefiniti delle opzioni. (cioè, i commenti rappresentano dei valori predefiniti già compilati.)
 
 2. Consultare la pagina man di `sshd_config`.
 
-    !!! question "Domanda"
+    !!! question
    
         Cosa fanno le seguenti opzioni?
        
@@ -705,7 +705,7 @@ Il tuo server SSH dispone già delle chiavi host che utilizza. Queste chiavi son
 
 #### Per generare le chiavi host per il vostro server
 
-1. Create una nuova directory sotto la vostra pwd. Chiamatela spare-keys. passare alla nuova directory. Digitare:
+1. Create una nuova directory sotto la vostra pwd. Chiamatela spare-keys. passare alla nuova directory. Digita:
 
     ```bash
     [root@serverXY ssh]# mkdir spare-keys && cd spare-keys
@@ -718,7 +718,7 @@ Il tuo server SSH dispone già delle chiavi host che utilizza. Queste chiavi son
     - Il file della chiave privata deve essere denominato - ssh_host_rsa_key
     - La chiave non deve utilizzare alcuna passphrase
 
-    Digitare:
+    Digita:
 
     ```bash
     [root@serverXY spare-keys]# ssh-keygen -q -t rsa -f ssh_host_rsa_key -C '' -N ''
@@ -728,13 +728,13 @@ Il tuo server SSH dispone già delle chiavi host che utilizza. Queste chiavi son
 
         Cosa bisogna fare per far sì che il demone sshd utilizzi la chiave host appena generata?
 
-3. Visualizzare l'impronta digitale della chiave creata in precedenza. Digitare:
+3. Visualizzare l'impronta digitale della chiave creata in precedenza. Digita:
 
     ```bash
     [root@serverXY spare-keys]# ssh-keygen -l -f ssh_host_rsa_key
     ```
 
-4. Visualizzate l'impronta digitale della chiave creata, ma questa volta includete la rappresentazione visiva ASCII dell'impronta digitale della chiave. Digitare:
+4. Visualizzate l'impronta digitale della chiave creata, ma questa volta includete la rappresentazione visiva ASCII dell'impronta digitale della chiave. Digita:
 
     ```bash
     [root@localhost spare-keys]# ssh-keygen -l -v -f ssh_host_rsa_key
@@ -754,7 +754,7 @@ Il tuo server SSH dispone già delle chiavi host che utilizza. Queste chiavi son
 
 5. Scrivete il comando per creare una chiave di tipo ***dsa*** "ssh_host_dsa_key" senza commenti,
 
-6. Controllare lo stato del servizio `sshd`. Digitare:
+6. Controllare lo stato del servizio `sshd`. Digita:
 
     ```bash
     [root@localhost ~]# systemctl -n 0 status sshd.service
@@ -790,7 +790,7 @@ usage: ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
 
 1. Accedere al serverXY come utente me.
 
-2. Utilizzare ssh per connettersi al serverPR. Digitare:
+2. Utilizzare ssh per connettersi al serverPR. Digita:
 
     ```bash
     [me@serverXY me]$ ssh serverPR
@@ -798,13 +798,13 @@ usage: ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
 
     Digitare la password di me quando richiesto. Se vengono visualizzati messaggi di avvertimento, digitare "yes" per continuare.
 
-3. Dopo aver effettuato il login, creare una directory chiamata - myexport e creare un file vuoto chiamato foobar nella nuova directory. Digitare:
+3. Dopo aver effettuato il login, creare una directory chiamata - myexport e creare un file vuoto chiamato foobar nella nuova directory. Digita:
 
     ```bash
     [me@serverPR me]$ mkdir ~/myexport && touch myexport/foobar
     ```
 
-4. Disconnettersi dal serverPR. Digitare:
+4. Disconnettersi dal serverPR. Digita:
 
     ```bash
     [me@serverPR me]$ exit
@@ -812,7 +812,7 @@ usage: ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
 
     Verrete riportati alla vostra shell locale sul serverXY.
 
-5. Usare `ssh` per eseguire da remoto il comando "ls" per visualizzare ricorsivamente l'elenco dei file nella directory home di me sul serverPR. Digitare:
+5. Usare `ssh` per eseguire da remoto il comando "ls" per visualizzare ricorsivamente l'elenco dei file nella directory home di me sul serverPR. Digita:
 
     ```bash
     [root@localhost ~]# ssh me@serverPR 'ls -lR /home/me/myexport'
@@ -825,7 +825,7 @@ usage: ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
 
     Digitare la password di me quando viene richiesto. Se vengono visualizzati messaggi di avvertimento, digitare "yes" per continuare.
 
-6. Mentre si è ancora connessi al serverXY, provare a riavviare da remoto il serverPR come utente `ying`. Digitare:
+6. Mentre si è ancora connessi al serverXY, provare a riavviare da remoto il serverPR come utente `ying`. Digita:
 
     ```bash
     [me@localhost ~]# ssh -l ying localhost 'reboot'
@@ -839,7 +839,7 @@ usage: ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
 
      L'utente ying è riuscito a riavviare il serverPR da remoto? Perché ying non può riavviare il serverPR da remoto?
 
-7. Dal serverXY, provare a visualizzare da remoto lo stato del servizio `sshd` in esecuzione sul serverPR come utente `ying`. Digitare:
+7. Dal serverXY, provare a visualizzare da remoto lo stato del servizio `sshd` in esecuzione sul serverPR come utente `ying`. Digita:
 
     ```bash
     [root@localhost ~]# ssh -l ying localhost 'systemctl status sshd.service'
@@ -847,7 +847,7 @@ usage: ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
     ● sshd.service - OpenSSH server daemon
     ```
 
-8. Dal serverXY, provare a riavviare da remoto il servizio `sshd` in esecuzione sul serverPR come utente `ying`. Digitare:
+8. Dal serverXY, provare a riavviare da remoto il servizio `sshd` in esecuzione sul serverPR come utente `ying`. Digita:
 
     ```bash
     [root@localhost ~]# ssh -l ying localhost 'systemctl restart sshd.service'
@@ -880,7 +880,7 @@ usage: scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
 
 2. Creare una directory sotto la propria home directory chiamata myimport e fare un cd nella directory.
 
-3. Copiare tutti i file nella directory "/home/me/myexport/" sul serverPR. (il punto "." alla fine del comando è importante). Digitare:
+3. Copiare tutti i file nella directory "/home/me/myexport/" sul serverPR. (il punto "." alla fine del comando è importante). Digita:
 
     ```bash
     [me@localhost ~myimport]# scp serverPR:/home/me/myexport  .
@@ -892,7 +892,7 @@ usage: scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
 
      Scrivere una breve spiegazione del motivo per cui il comando precedente è fallito?
 
-4. Eseguite nuovamente il comando precedente, ma questa volta aggiungendo l'opzione ricorsiva a `scp`. Digitare:
+4. Eseguite nuovamente il comando precedente, ma questa volta aggiungendo l'opzione ricorsiva a `scp`. Digita:
 
     ```bash
     [me@localhost ~myimport]# scp -r me@serverPR:/home/me/myexport  .
@@ -917,13 +917,13 @@ usage: scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
 
 5. Qual è il comando per copiare tutto il contenuto di "/home/me/.gnugp/" sul serverPR?
 
-6. Ora copiare la directory home di ying sul serverPR.  Digitare:
+6. Ora copiare la directory home di ying sul serverPR.  Digita:
 
     ```bash
     [me@localhost ~myimport]# scp -r  ying@localhost:/home/ying/  ying_home_directory_on_serverPR
     ```
 
-7. Anche in questo caso, eseguire una leggera variazione del comando precedente per copiare la directory home di ying sul serverPR.  Digitare:
+7. Anche in questo caso, eseguire una leggera variazione del comando precedente per copiare la directory home di ying sul serverPR.  Digita:
 
     ```bash
     [me@localhost ~myimport]# scp -r  ying@localhost:/home/ying  ying_home_directory_on_serverPR
@@ -944,7 +944,7 @@ usage: scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
         scp -r  ying@localhost:/home/ying  ying_home_directory_on_serverPR
         ```
 
-8. Utilizzare il comando `ls -alR` per visualizzare un elenco dei contenuti dei 2 passaggi precedenti. Digitare:
+8. Utilizzare il comando `ls -alR` per visualizzare un elenco dei contenuti dei 2 passaggi precedenti. Digita:
 
     ```bash
     [me@localhost ~myimport]# ls -al ying_home_directory_on_serverPR/
@@ -970,7 +970,7 @@ La chiave pubblica viene memorizzata in un file con lo stesso nome della chiave 
 
 1. Accedere al computer locale come utente ying.
 
-2. Eseguire il programma `ssh-keygen` per creare una chiave di tipo "dsa" con la lunghezza predefinita. Digitare:
+2. Eseguire il programma `ssh-keygen` per creare una chiave di tipo "dsa" con la lunghezza predefinita. Digita:
 
     ```bash
     [ying@serverXY ying]$ ssh-keygen -t dsa
@@ -1025,7 +1025,7 @@ In questo esercizio si configura l'autenticazione a chiave pubblica tra il propr
 
 2. passare alla directory "~/.ssh".
 
-3. Inserite i comandi sottostanti esattamente come mostrato. Verrà richiesta la password di ying sul serverPR. Digitare:
+3. Inserite i comandi sottostanti esattamente come mostrato. Verrà richiesta la password di ying sul serverPR. Digita:
 
     ```bash
     [ying@serverXY .ssh]$ cat id_dsa.pub | ssh ying@serverPR \ 
@@ -1048,7 +1048,7 @@ In questo esercizio si configura l'autenticazione a chiave pubblica tra il propr
      È possibile utilizzare l'utilità `ssh-copy-id` per configurare in modo semplice e più elegante l'autenticazione con chiave pubblica/privata tra i sistemi. `ssh-copy-id` è uno script che utilizza `ssh` per accedere a una macchina remota (presumibilmente utilizzando inizialmente una password di accesso. 
      Assembla un elenco di una o più impronte digitali (come descritto di seguito) e cerca di accedere con ciascuna chiave, per vedere se qualcuna di esse è già installata. Quindi compila un elenco di quelli che non sono riusciti ad accedere e, utilizzando `ssh`, abilita gli accessi con quelle chiavi sul sistema remoto. Per impostazione predefinita, aggiunge le chiavi aggiungendole a ~/.ssh/authorized_keys dell'utente remoto (creando il file e la directory, se necessario).
 
-4. Dopo aver aggiunto la propria chiave pubblica al file authorized_keys del sistema remoto. Tentare di accedere al serverPR come ying tramite ssh. Digitare:
+4. Dopo aver aggiunto la propria chiave pubblica al file authorized_keys del sistema remoto. Tentare di accedere al serverPR come ying tramite ssh. Digita:
 
     ```bash
     [ying@serverXY .ssh]$ ssh serverPR
@@ -1084,7 +1084,7 @@ In questo esercizio si apprenderà come configurare l'agente in modo da non dove
 
     Prendere nota del valore dell'ID di processo (PID) dell'agente nell'output.
 
-3. Eseguire il programma `ssh-add` per elencare le impronte digitali di tutte le identità [pubbliche/private] attualmente rappresentate dall'agente. Digitare:
+3. Eseguire il programma `ssh-add` per elencare le impronte digitali di tutte le identità [pubbliche/private] attualmente rappresentate dall'agente. Digita:
 
     ```bash
     [ying@localhost ~]$ ssh-add -l
@@ -1093,7 +1093,7 @@ In questo esercizio si apprenderà come configurare l'agente in modo da non dove
 
     Non dovrebbe esserci ancora nessuna identità elencata.
 
-4. Utilizzare il programma `ssh-add` senza alcuna opzione per aggiungere le chiavi all'agente lanciato in precedenza. Digitare:
+4. Utilizzare il programma `ssh-add` senza alcuna opzione per aggiungere le chiavi all'agente lanciato in precedenza. Digita:
 
     ```bash
     [ying@localhost ~]$ ssh-add
@@ -1106,7 +1106,7 @@ In questo esercizio si apprenderà come configurare l'agente in modo da non dove
     Identity added: /home/ying/.ssh/id_dsa (ying@localhost.localdomain)
     ```
 
-5. Eseguire nuovamente il comando `ssh-add` per elencare le identità di impronte digitali conosciute. Digitare:
+5. Eseguire nuovamente il comando `ssh-add` per elencare le identità di impronte digitali conosciute. Digita:
 
     ```bash
     [ying@localhost ~]$ ssh-add -l
@@ -1115,13 +1115,13 @@ In questo esercizio si apprenderà come configurare l'agente in modo da non dove
 
 6. Ora, come utente *ying*, provate a connettervi in remoto al serverPR ed eseguite un semplice comando di prova.
 
-    Supponendo che sia stato fatto tutto correttamente fino a questo punto per quanto riguarda l'impostazione e la memorizzazione delle chiavi pertinenti, NON dovrebbe essere richiesta una password o una passphrase. Digitare:
+    Supponendo che sia stato fatto tutto correttamente fino a questo punto per quanto riguarda l'impostazione e la memorizzazione delle chiavi pertinenti, NON dovrebbe essere richiesta una password o una passphrase. Digita:
 
     ```bash
     [ying@serverXY .ssh]$ ssh serverPR 'ls /tmp'
     ```
 
-7. Se si è finito e non si ha più bisogno dei servizi di `ssh-agent` o semplicemente si vuole tornare all'autenticazione basata sulle chiavi, si possono cancellare tutte le identità [private/pubbliche] dall'agente. Digitare:
+7. Se si è finito e non si ha più bisogno dei servizi di `ssh-agent` o semplicemente si vuole tornare all'autenticazione basata sulle chiavi, si possono cancellare tutte le identità [private/pubbliche] dall'agente. Digita:
 
     ```bash
     [ying@localhost ~]$ ssh-add -D
