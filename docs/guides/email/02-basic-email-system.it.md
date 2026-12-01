@@ -113,7 +113,7 @@ dns.rockylinux.me.      86400   IN      A       192.168.100.7
 ...
 ```
 
-!!! info "Informazione"
+!!! info
 
     Il nome del nostro dominio non può essere il nome host del nostro server.
 
@@ -187,7 +187,7 @@ Mysql > create user 'mailrl'@'%' identified by 'mail.rockylinux.me';
 Mysql > grant all privileges on *.* to 'mailrl'@'%' with grant option;
 ```
 
-!!! info "Informazione"
+!!! info
 
     È anche possibile installare MySQL da un repository `dnf` o da un contenitore.
 
