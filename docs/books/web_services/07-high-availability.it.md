@@ -248,7 +248,7 @@ sudo firewall-cmd --permanent --add-service=high-availability
 sudo firewall-cmd --reload
 ```
 
-!!! NOTE
+!!! NOTE "Nota"
 
 ```
 Non avviare ora i servizi, poiché non sono configurati e non funzioneranno.
@@ -260,7 +260,7 @@ Il package `pcs` fornisce gli strumenti di gestione del cluster. Il comando `pcs
 
 La configurazione del cluster può essere fatta a mano, ma il pacchetto pcs rende la gestione (creazione, configurazione e risoluzione dei problemi) di un cluster molto più semplice!
 
-!!! NOTE
+!!! NOTE "Nota"
 
 ```
 Ci sono altre alternative a pcs.
@@ -285,7 +285,7 @@ Su tutti i nodi, assegnare una password identica all'utente hacluster:
 echo “pwdhacluster” | sudo passwd --stdin hacluster
 ```
 
-!!! NOTE
+!!! NOTE "Nota"
 
 ```
 “pwdhacluster” è di esempio, sostituirla con una password più sicura.
@@ -324,7 +324,7 @@ server2: successful distribution of the file 'corosync.conf'
 Cluster has been successfully set up.
 ```
 
-!!! NOTE
+!!! NOTE "Nota"
 
 ```
 Il comando pcs cluster setup gestisce il problema del quorum per i cluster a due nodi. Un cluster di questo tipo funzionerà quindi correttamente in caso di guasto di uno dei due nodi. Se si configura Corosync manualmente o si usa un'altra shell di gestione del cluster, è necessario configurare Corosync correttamente.
@@ -528,7 +528,7 @@ sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --reload
 ```
 
-!!! WARNING
+!!! WARNING "Attenzione"
 
 ```
 Non avviare o attivare il servizio da soli. Se ne occuperà il Pacemaker.
