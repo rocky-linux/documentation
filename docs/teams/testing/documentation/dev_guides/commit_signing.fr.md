@@ -156,6 +156,6 @@ Trouvez la _paire de clés principales_ et importez-la (de préférence dans un 
 - [Github: Signing Commits](https://docs.github.com/en/enterprise-server@3.5/authentication/managing-commit-signature-verification/signing-commits)
 - [Braincoke's Log: Create a GPG Key](https://blog.braincoke.fr/security/create-a-gpg-key/)
 - [Creating the Perfect GPG Keypair](https://alexcabal.com/creating-the-perfect-gpg-keypair)
-  \= [Digital Neanderthal: Generate GPG Keys With Curve Ed25519](https://web.archive.org/web/20240512060111/https://www.digitalneanderthal.com/post/gpg/)
+\= [Digital Neanderthal: Generate GPG Keys With Curve Ed25519](https://web.archive.org/web/20240512060111/https://www.digitalneanderthal.com/post/gpg/)
 
 {% include 'teams/testing/content_bottom.md' %}
