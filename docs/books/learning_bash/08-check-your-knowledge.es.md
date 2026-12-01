@@ -1,7 +1,7 @@
 ---
 title: Bash - Comprueba tu conocimiento
 author: Antoine Le Morvan
-contributors: Steven Spencer, Pedro garcia
+contributors: Steven Spencer, Ganna Zhyrnova, Pedro Garcia
 tested_with: 8.5
 tags:
   - educación
@@ -41,7 +41,7 @@ tags:
 
 :heavy_check_mark: ¿Te parece correcta la sintaxis de la estructura condicional que se muestra a continuación? Explique por qué.
 
-```
+```bash
 if command
     command if $?=0
 else
@@ -60,7 +60,7 @@ fi
 
 :heavy_check_mark: ¿Le parece correcta la sintaxis de la estructura alternativa condicional que se muestra a continuación? Explique por qué.
 
-```
+```bash
 case $variable in
   value1)
     commands if $variable = value1
