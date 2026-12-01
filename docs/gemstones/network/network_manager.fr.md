@@ -151,7 +151,7 @@ Shell > nmcli  connection  add  type  bond-slave   ifname NIC_DEVICE_NAME2   mas
 
 Vous pouvez afficher des informations plus détaillées via `man 5 NetworkManager.conf` et `man 5 nm-settings-nmcli`.
 
-Le contenu du fichier de configuration de la carte réseau NetworkManager est un fichier clé de style init. Par exemple :
+Le contenu du fichier de configuration de la carte réseau NetworkManager est un fichier clé de style init. Par exemple :
 
 ```bash
 Shell > cat /etc/NetworkManager/system-connections/ens160.nmconnection
@@ -194,7 +194,7 @@ Les titres comme nom de **connection** peuvent contenir ces paires de clé-valeu
 
 **les noms de titres** éthernet peuvent contenir ces paires de clés communes :
 
-| nom de la clé  | Description                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| nom de la clé  | description                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | mac-address    | Adresse MAC physique.                                                                                                                                                                                                                                                                                                                                                                                                       |
 | mtu            | Unité de Transmission Maximale.                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -204,7 +204,7 @@ Les titres comme nom de **connection** peuvent contenir ces paires de clé-valeu
 
 Les titres des noms **ipv4** peuvent contenir ces paires de valeurs clés communes:
 
-| Mot-clé   | Description                                                                                                                                         |
+| Mot-clé   | description                                                                                                                                         |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | addresses | Adresses IP assignées                                                                                                                               |
 | gateway   | Passerelle (accès réseau) pour l'interface                                                                                                          |
