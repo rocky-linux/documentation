@@ -151,7 +151,7 @@ sudo su
 ```
 ````
 
-!!! Warning
+!!! Warning "Attenzione"
 
 ```
 Fare attenzione a cambiare la directory predefinita degli script di init, che dovrebbe essere `/etc/init.d/`.
