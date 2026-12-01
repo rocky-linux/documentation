@@ -281,7 +281,7 @@ Questo esercizio vi insegnerà a creare regole di filtraggio dei pacchetti legge
 
 6. Svuotare tutte le regole e riprovare il comando ping da entrambi i sistemi.
 
-    !!! question "Domanda"
+    !!! question
    
         Successo o fallimento?
 
@@ -354,7 +354,7 @@ Nei passi successivi esamineremo l'individuazione e il filtraggio del traffico d
 
 5. Chiedete a un'altra persona che NON sia il vostro partner di provare ad accedere al vostro server ftp in modo anonimo. Si può anche chiedere a qualcuno di hq.example.org di provare a connettersi al sito ftp.
 
-    !!! question "Domanda"
+    !!! question
    
         Successo o fallimento?
 
@@ -428,7 +428,7 @@ Le consuete icone per serverXY e serverPR sono state sostituite con le icone di 
 
 6. Ripetere ora il passaggio 4.
 
-    !!! question "Domanda"
+    !!! question
    
         Successo o fallimento?
 
