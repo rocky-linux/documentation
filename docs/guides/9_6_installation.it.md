@@ -78,7 +78,7 @@ Se il computer è impostato per l'avvio dal supporto che contiene il file ISO, p
    È anche possibile premere ++enter++ in qualsiasi momento per avviare immediatamente il processo.
 
 4. Viene eseguita una rapida fase di verifica dei supporti.  
-   Questa fase di verifica del supporto può evitare di avviare l'installazione per poi scoprire a metà strada che il programma di installazione deve essere interrotto a causa di un supporto di installazione difettoso.
+Questa fase di verifica del supporto può evitare di avviare l'installazione per poi scoprire a metà strada che il programma di installazione deve essere interrotto a causa di un supporto di installazione difettoso.
 
 5. Una volta completato il controllo del supporto e verificata la sua utilizzabilità, il programma di installazione passa automaticamente alla schermata successiva.
 
@@ -160,7 +160,7 @@ Nella sezione _Storage Configuration_:
 
 1. Selezionare il pulsante di opzione ++“Automatic”++.
 
-2. Fare clic su ++“done ”++ nella parte superiore dello schermo.
+2. Fare clic su ++"done"++ nella parte superiore dello schermo.
 
 3. Una volta accertato che il disco è utilizzabile, il programma di installazione torna alla schermata _Installation Summary_.
 
@@ -168,7 +168,7 @@ Nella sezione _Storage Configuration_:
 
 Il seguente importante compito della procedura di installazione, nell'area Sistema, riguarda la configurazione di rete, dove è possibile configurare o modificare le impostazioni relative alla rete del sistema.
 
-!!! Note
+!!! Note "Nota"
 
     Dopo aver fatto clic sull'opzione ++"Network & Hostname"++ , tutti i dispositivi di interfaccia di rete correttamente rilevati (come schede di rete Ethernet, wireless, ecc.) saranno elencati nel riquadro sinistro della schermata di configurazione della rete. A seconda della configurazione hardware specifica, i dispositivi Ethernet in Linux hanno nomi simili a `eth0`, `eth1`, `ens3`, `ens4`, `em1`, `em2`, `p1p1`, `enp0s3` e così via. 
     È possibile configurare ogni interfaccia utilizzando DHCP o impostando manualmente l'indirizzo IP. 
@@ -176,7 +176,7 @@ Il seguente importante compito della procedura di installazione, nell'area Siste
 
 Facendo clic sul pulsante ++"Network & Hostname"++ nella schermata principale _Installation Summary_ si apre la schermata di configurazione corrispondente. Tra le altre cose, è possibile configurare l'hostname del sistema.
 
-!!! Note
+!!! Note "Nota"
 
     È possibile modificare facilmente l'hostname del sistema in un secondo momento, dopo l'installazione del sistema operativo.
 
@@ -184,9 +184,9 @@ La seguente importante operazione di configurazione riguarda le interfacce di re
 
 1. Verificare che nel riquadro di sinistra sia elencata una scheda Ethernet (o qualsiasi altra scheda di rete)
 2. Fare clic su uno qualsiasi dei dispositivi di rete rilevati nel riquadro di sinistra per selezionarlo.  
-   Le proprietà configurabili dell'adattatore di rete selezionato appaiono nel riquadro destro della schermata.
+Le proprietà configurabili dell'adattatore di rete selezionato appaiono nel riquadro destro della schermata.
 
-!!! Note
+!!! Note "Nota"
 
     Nel nostro sistema campione, abbiamo due dispositivi Ethernet (`ens3` e `ens4`), tutti in stato di connessione. Il tipo, il nome, la quantità e lo stato dei dispositivi di rete sul vostro sistema potrebbero essere diversi da quelli del nostro sistema demo.
 
@@ -222,7 +222,7 @@ Utilizzare questa sezione per creare una password per l'account utente `root` e 
 Per creare l'utente:
 
 1. Fare clic sul campo _User Creation_ in _User Settings_ per avviare la schermata dell'attività _Create User_.  
-   Quest'area operativa consente di creare un account utente privilegiato (amministrativo) o non privilegiato (non amministrativo).
+Quest'area operativa consente di creare un account utente privilegiato (amministrativo) o non privilegiato (non amministrativo).
 
    !!! Info
 
@@ -233,17 +233,17 @@ Per creare l'utente:
 2. Completate i campi della schermata _Create User_ con le seguenti informazioni:
 
    - **Full name**:
-     `rockstar`
+    `rockstar`
    - **Username**:
-     `rockstar`
+    `rockstar`
    - **Make this user administrator**:
-     Selezionato
+    Selezionato
    - **Require a password to use this account**:
-     Selezionato
+    Selezionato
    - **Password**:
-     `04302021`
+    `04302021`
    - **Confirm password**:
-     `04302021`
+    `04302021`
 
 3. Fare clic su ++"done"++.
 
@@ -258,7 +258,7 @@ Una volta soddisfatti delle scelte effettuate per le varie operazioni di install
 L'installazione avrà inizio e l'installer mostrerà l'avanzamento dell'installazione.
 Dopo l'avvio dell'installazione, vengono eseguite varie attività in background, tra cui il partizionamento del disco, la formattazione delle partizioni o dei volumi LVM, la verifica e la risoluzione delle dipendenze software e la scrittura del sistema operativo sul disco.
 
-!!! Note
+!!! Note "Nota"
 
     Se non si desidera continuare dopo aver fatto clic sul pulsante Inizia l'installazione, si può comunque uscire dall'installazione senza perdere i dati. Per uscire dal programma di installazione, è sufficiente resettare il sistema facendo clic sul pulsante Esci, premendo Ctrl-Alt-Canc sulla tastiera o premendo l'interruttore di reset o di alimentazione.
 
@@ -281,6 +281,6 @@ Per accedere al sistema:
 2. Al prompt della password, digitate `04302021` (la password di Rockstar) e premete ++invio++ (la password non verrà riecheggiata sullo schermo, è normale).
 
 3. Eseguire il comando `whoami` dopo il login.  
-   Questo comando mostra il nome dell'utente attualmente collegato.
+Questo comando mostra il nome dell'utente attualmente collegato.
 
 ![Login Screen](images/installation_9.0_F03.png)
