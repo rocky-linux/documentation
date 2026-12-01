@@ -76,7 +76,7 @@ Diese Funktion sollte derzeit in jeder unterstützten Version von Windows 10 und
 
 !!! tip "WSL vs. WSL 2"
 
-    Generell sollte WSL 2 schneller sein als WSL, dies kann jedoch je nach Anwendungsfall variieren.
+    Generally speaking, WSL 2 should be faster than WSL, although this may vary depending on the use case.
 
 !!! tip "Windows Terminal"
 
