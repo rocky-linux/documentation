@@ -10,7 +10,7 @@ tags:
   - guide
 ---
 
-## Introduction
+## Einleitung
 
 Der moderne GNOME-Desktop, der in Rocky Linux zum Einsatz kommt, beinhaltet ein leistungsstarkes und nahtlos integriertes Tool zum Aufnehmen des Bildschirms. Dies ist keine separate Anwendung, die Sie installieren müssen, sondern ein fester Bestandteil der Desktop-Umgebung, der eine flüssige und effiziente Möglichkeit bietet, Screenshots zu erstellen und kurze Videos (Screencasts) aufzunehmen.
 
