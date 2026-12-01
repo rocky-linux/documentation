@@ -389,16 +389,16 @@ Questo file temporaneo è binario. È necessario utilizzare il comando `journalc
 
 - **priorità** - L'importanza della marcatura dei registri. Come per `rsyslog`, più alta è la priorità, meno informazioni vengono registrate e più grave è il problema. Più bassa è la priorità, più informazioni vengono registrate e più leggero è il problema. Ordinato per priorità, da bassa a alta:
 
-  | Codice numerico | priorità      | parole chiave |
-  | :-------------- | :------------ | :------------ |
-  | 7               | Debug         | `debug`       |
-  | 6               | Informational | `info`        |
-  | 5               | Notice        | `notice`      |
-  | 4               | Warning       | `warning`     |
-  | 3               | Errore        | `err`         |
-  | 2               | Critical      | `crit`        |
-  | 1               | Alert         | `alert`       |
-  | 0               | Emergency     | `emerg`       |
+  | Codice numerico | priorità             | parole chiave |
+  | :-------------- | :------------------- | :------------ |
+  | 7               | Debug                | `debug`       |
+  | 6               | Informational        | `info`        |
+  | 5               | Notice               | `notice`      |
+  | 4               | Warning "Attenzione" | `warning`     |
+  | 3               | Errore               | `err`         |
+  | 2               | Critical             | `crit`        |
+  | 1               | Alert                | `alert`       |
+  | 0               | Emergency            | `emerg`       |
 
 - **struttura** - Questa tabella mostra la struttura:
 
