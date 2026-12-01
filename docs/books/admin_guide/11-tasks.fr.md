@@ -191,7 +191,7 @@ Le fichier `crontab` est structuré selon les règles suivantes.
 1  2 3 4 5       6
 ```
 
-| Champ | Description           | Détail                      |
+| Champ | Observation           | Détail                      |
 | ----- | --------------------- | --------------------------- |
 | 1     | Minute(s)             | De 0 à 59                   |
 | 2     | Heure(s)              | De 0 à 23                   |
@@ -206,7 +206,7 @@ Le fichier `crontab` est structuré selon les règles suivantes.
 
 Pour simplifier la notation relative à la définition du temps, il est conseillé d'utiliser des symboles spécifiques.
 
-| Symboles Spéciaux | Description                                  |
+| Symboles Spéciaux | Observation                                  |
 | ----------------- | -------------------------------------------- |
 | `*`               | Indique toutes les valeurs de temps du champ |
 | `-`               | Indique une plage de temps continue          |
@@ -241,7 +241,7 @@ Lancer toutes les 10 minutes pendant les heures de travail des jours de la semai
 
 Pour l'utilisateur root `crontab` a également des paramètres de temps spéciaux :
 
-| Réglages      | Description                                                    |
+| Réglages      | Observation                                                    |
 | ------------- | -------------------------------------------------------------- |
 | @reboot       | Exécute une commande au redémarrage du système                 |
 | @hourly       | Exécute une commande toutes les heures                         |
