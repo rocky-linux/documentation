@@ -8,14 +8,14 @@ En este capítulo aprenderá a escalar su sistema de gestión de la configuraci�
 
 ****
 
-**Objetivos** : En este capítulo aprenderá a:
+**Objetivos**: En este capítulo aprenderá a:
 
-:heavy_check_mark: Organice su código para la gestión de una gran infraestructura;   
+:heavy_check_mark: Organice su código para la gestión de una gran infraestructura;  
 :heavy_check_mark: Aplicar toda o una parte de la gestión de la configuración a un grupo de nodos;
 
 :checkered_flag: **ansible**, **gestion de la configuración**, **escalado**
 
-**Conocimiento**: :star: :star: :star:       
+**Conocimiento**: :star: :star: :star:  
 **Complejidad**: :star: :star: :star: :star:
 
 **Tiempo de lectura**: 30 minutos
@@ -52,7 +52,7 @@ Todavía no lo hemos discutido aquí, pero debe saber que Ansible puede cargar a
 
 La documentación de Ansible sugiere que organicemos nuestro código tal y como se indica a continuación:
 
-```
+```bash
 inventories/
    production/
       hosts               # inventory file for production servers
@@ -82,7 +82,7 @@ El uso de las etiquetas de Ansible le permite ejecutar u omitir un conjunto de l
 
 Por ejemplo, vamos a modificar nuestra tarea de creación de usuarios:
 
-```
+```bash
 - name: add users
   user:
     name: "{{ item }}"
@@ -98,7 +98,7 @@ Por ejemplo, vamos a modificar nuestra tarea de creación de usuarios:
 
 Ahora puede reproducir sólo las tareas con la etiqueta `users` mediante la opción `--tags` de la herramienta `ansible-playbook`:
 
-```
+```bash
 ansible-playbook -i inventories/production/hosts --tags users site.yml
 ```
 
@@ -110,7 +110,7 @@ Vamos a centrarnos en una propuesta de organización de los archivos y directori
 
 Nuestro punto de partida será el archivo `site.yml`. Este archivo, es un poco como el director de orquesta del CMS, ya que sólo incluirá los roles necesarios para los nodos de destino si es necesario:
 
-```
+```bash
 ---
 - name: "Config Management for {{ target }}"
   hosts: "{{ target }}"
@@ -126,7 +126,7 @@ Por supuesto, esos roles deben ser creados bajo el directorio `roles` al mismo n
 
 Me gusta manejar mis vars globales dentro del archivo `vars/global_vars.yml`, aunque tambien podría almacenarlos dentro de un archivo ubicado en `inventories/production/group_vars/all.yml`
 
-```
+```bash
 ---
 - name: "Config Management for {{ target }}"
   hosts: "{{ target }}"
@@ -141,7 +141,7 @@ Me gusta manejar mis vars globales dentro del archivo `vars/global_vars.yml`, au
 
 Personalmente, también me gusta mantener la posibilidad de desactivar una funcionalidad. Por lo que incluyo en mis roles una condición y un valor por defecto como este:
 
-```
+```bash
 ---
 - name: "Config Management for {{ target }}"
   hosts: "{{ target }}"
@@ -160,8 +160,7 @@ Personalmente, también me gusta mantener la posibilidad de desactivar una funci
 
 No se olvide de utilizar las etiquetas:
 
-
-```
+```bash
 - name: "Config Management for {{ target }}"
   hosts: "{{ target }}"
   vars_files:
@@ -183,7 +182,7 @@ No se olvide de utilizar las etiquetas:
 
 Debería ver algo como esto:
 
-```
+```bash
 $ tree cms
 cms
 ├── inventories
@@ -218,7 +217,7 @@ cms
 
 Vamos a ejecutar el playbook y a realizar algunas pruebas:
 
-```
+```bash
 $ ansible-playbook -i inventories/production/hosts -e "target=client1" site.yml
 
 PLAY [Config Management for client1] ****************************************************************************
@@ -242,14 +241,13 @@ Como puede ver, por defecto, sólo se ejecutan las tareas del rol `functionality
 
 Activemos en el inventario la `functionality2` para nuestro nodo objetivo y volvamos a ejecutar el playbook:
 
-```
+```bash
 $ vim inventories/production/host_vars/client1.yml
 ---
 enable_functionality2: true
 ```
 
-
-```
+```bash
 $ ansible-playbook -i inventories/production/hosts -e "target=client1" site.yml
 
 PLAY [Config Management for client1] ****************************************************************************
@@ -273,7 +271,7 @@ client1                    : ok=3    changed=0    unreachable=0    failed=0    s
 
 Intentamos aplicar únicamente la tarea `functionality2`:
 
-```
+```bash
 $ ansible-playbook -i inventories/production/hosts -e "target=client1" --tags functionality2 site.yml
 
 PLAY [Config Management for client1] ****************************************************************************
@@ -292,7 +290,7 @@ client1                    : ok=2    changed=0    unreachable=0    failed=0    s
 
 Vamos a ejecutar la tarea contra todo el inventario:
 
-```
+```bash
 $ ansible-playbook -i inventories/production/hosts -e "target=plateform" site.yml
 
 PLAY [Config Management for plateform] **************************************************************************
