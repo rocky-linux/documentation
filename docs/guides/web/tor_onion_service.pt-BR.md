@@ -98,7 +98,7 @@ Within a few minutes, your onion service will propagate via the Tor network and 
 
 ![Tor Browser showing our Onion Service](../images/onion_service.png)
 
-## Conclusion
+## Conclusão
 
 Onion services are an invaluable tool if you are hosting a website privately or need to bypass your ISP's Carrier Grade NAT using only open source software.
 
