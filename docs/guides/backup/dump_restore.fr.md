@@ -9,7 +9,7 @@ tags:
   - Sauvegarde
 ---
 
-## Introduction
+## Overview
 
 `dump` examines files in a filesystem, determines which to back up, and copies those files to a specified disk, tape, or other storage medium. The `restore` command performs the inverse function of `dump`.
 
