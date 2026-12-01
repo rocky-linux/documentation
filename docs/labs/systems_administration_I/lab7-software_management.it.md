@@ -165,7 +165,7 @@ https://download.rockylinux.org/pub/rocky/8.8/
     Gli esercizi precedenti riguardavano la ricerca e l'utilizzo di pacchetti già installati sul sistema. Nei seguenti esercizi inizieremo a lavorare con pacchetti che non sono ancora stati installati. Utilizzeremo l'applicazione DNF per scaricare i pacchetti che useremo nei passaggi successivi.
    ```
 
-6. Innanzitutto, assicurarsi che l'applicazione `wget` non sia già installata sul sistema. Digitare:
+6. Innanzitutto, assicurarsi che l'applicazione `wget` non sia già installata sul sistema. Digita:
 
    ```bash
    rpm -q wget
@@ -174,19 +174,19 @@ https://download.rockylinux.org/pub/rocky/8.8/
 
    Sembra che `wget` non sia installato sul nostro sistema demo.
 
-7. A partire da Rocky Linux 8.x, il comando `dnf download` ti consentirà di ottenere l'ultimo pacchetto `rpm` per `wget`. Digitare:
+7. A partire da Rocky Linux 8.x, il comando `dnf download` ti consentirà di ottenere l'ultimo pacchetto `rpm` per `wget`. Digita:
 
    ```bash
    dnf download wget
    ```
 
-8. Utilizzare il comando `ls` per assicurarsi che il pacchetto sia stato scaricato nella directory corrente. Digitare:
+8. Utilizzare il comando `ls` per assicurarsi che il pacchetto sia stato scaricato nella directory corrente. Digita:
 
    ```bash
    ls -lh wg*
    ```
 
-9. Utilizzare il comando `rpm` per richiedere informazioni sul file wget-\*.rpm scaricato. Digitare:
+9. Utilizzare il comando `rpm` per richiedere informazioni sul file wget-\*.rpm scaricato. Digita:
 
    ```bash
    rpm -qip wget-*.rpm
@@ -216,7 +216,7 @@ https://download.rockylinux.org/pub/rocky/8.8/
     /usr/share/doc/wget/NEWS
     ```
 
-11. Visualizziamo il contenuto del file `/usr/share/doc/wget/AUTHORS` elencato come parte del pacchetto `wget`. Useremo il comando `cat`. Digitare:
+11. Visualizziamo il contenuto del file `/usr/share/doc/wget/AUTHORS` elencato come parte del pacchetto `wget`. Useremo il comando `cat`. Digita:
 
     ```bash
     cat /usr/share/doc/wget/AUTHORS
@@ -225,7 +225,7 @@ https://download.rockylinux.org/pub/rocky/8.8/
 
     `wget` non è stato [ancora] installato sul nostro sistema demo! E quindi, non possiamo visualizzare il file AUTHORS che è incluso nel pacchetto!
 
-12. Visualizzare l'elenco dei file inclusi in un altro pacchetto (curl) che è _già_ installato sul sistema. Digitare:
+12. Visualizzare l'elenco dei file inclusi in un altro pacchetto (curl) che è _già_ installato sul sistema. Digita:
 
     ```bash
     $ rpm -ql curl
@@ -235,7 +235,7 @@ https://download.rockylinux.org/pub/rocky/8.8/
     ...<>...
     ```
 
-    !!! note "Nota"
+    !!! note
 
     ```
     Si noterà che nel comando precedente non è stato necessario fare riferimento al nome completo del pacchetto `curl`. Questo perché `curl` è già installato.
@@ -281,7 +281,7 @@ https://download.rockylinux.org/pub/rocky/8.8/
 
 ### Integrità del pacchetto
 
-1. È possibile scaricare o ritrovarsi con un file danneggiato o contaminato. Per verificare l'integrità del pacchetto `wget` che avete scaricato. Digitare:
+1. È possibile scaricare o ritrovarsi con un file danneggiato o contaminato. Per verificare l'integrità del pacchetto `wget` che avete scaricato. Digita:
 
    ```bash
    rpm -K  wget-*.rpm
@@ -290,7 +290,7 @@ https://download.rockylinux.org/pub/rocky/8.8/
 
    Il messaggio "digests signatures OK" nell'output indica che il pacchetto è corretto.
 
-2. Siamo maliziosi e modifichiamo deliberatamente il pacchetto scaricato. Questo può essere fatto aggiungendo o rimuovendo qualcosa dal pacchetto originale. Qualsiasi modifica al pacchetto che non sia stata prevista dai creatori originali danneggerà il pacchetto. Modificheremo il file utilizzando il comando `echo` per aggiungere la stringa "haha" al pacchetto. Digitare:
+2. Siamo maliziosi e modifichiamo deliberatamente il pacchetto scaricato. Questo può essere fatto aggiungendo o rimuovendo qualcosa dal pacchetto originale. Qualsiasi modifica al pacchetto che non sia stata prevista dai creatori originali danneggerà il pacchetto. Modificheremo il file utilizzando il comando `echo` per aggiungere la stringa "haha" al pacchetto. Digita:
 
    ```bash
    echo haha >> wget-1.19.5-10.el8.x86_64.rpm 
@@ -305,7 +305,7 @@ https://download.rockylinux.org/pub/rocky/8.8/
 
    Ora il messaggio è molto diverso. Il messaggio "DIGESTS SIGNATURES NOT OK" avverte chiaramente che non si dovrebbe provare a utilizzare o installare il pacchetto. Non ci si dovrebbe più fidare.
 
-4. Utilizzare il comando `rm` per eliminare il file del pacchetto `wget` danneggiato e scaricare una nuova copia utilizzando `dnf`. Digitare:
+4. Utilizzare il comando `rm` per eliminare il file del pacchetto `wget` danneggiato e scaricare una nuova copia utilizzando `dnf`. Digita:
 
    ```bash
    rm wget-*.rpm  && dnf download wget
@@ -327,7 +327,7 @@ L'utilità RPM di basso livello spesso conosce le interdipendenze tra le applica
 
 In questo esercizio si proverà ad installare il pacchetto `wget` (wget-\*.rpm).
 
-1. Provare ad installare l'applicazione `wget`. Utilizzare le opzioni della riga di comando -ivh di RPM. Digitare:
+1. Provare ad installare l'applicazione `wget`. Utilizzare le opzioni della riga di comando -ivh di RPM. Digita:
 
    ```bash
    rpm -ivh wget-*.rpm
@@ -337,13 +337,13 @@ In questo esercizio si proverà ad installare il pacchetto `wget` (wget-\*.rpm).
 
    Subito - un problema di dipendenza! L'output di esempio mostra che `wget` necessita di un file di libreria denominato "libmetalink.so.3"
 
-   !!! note "Nota"
+   !!! note
 
    ```
     In base al risultato del test sopra riportato, il pacchetto wget-*.rpm richiede l'installazione del pacchetto libmetalink-*.rpm. In altre parole, libmetalink è un prerequisito per l'installazione di wget-*.rpm. È possibile installare forzatamente il pacchetto wget-*.rpm utilizzando l'opzione "nodeps" se si è assolutamente certi di ciò che si sta facendo, ma in genere questa è una pratica SCONSIGLIATA.
    ```
 
-2. RPM ci ha gentilmente fornito un indizio su ciò che manca. Ricorderete che `rpm` conosce il cosa e il come, ma non necessariamente il dove. Utilizziamo l'utilità `dnf` per cercare di capire il nome del pacchetto che fornisce la libreria mancante. Digitare:
+2. RPM ci ha gentilmente fornito un indizio su ciò che manca. Ricorderete che `rpm` conosce il cosa e il come, ma non necessariamente il dove. Utilizziamo l'utilità `dnf` per cercare di capire il nome del pacchetto che fornisce la libreria mancante. Digita:
 
    ```bash
    $ dnf whatprovides libmetalink.so.3
@@ -354,7 +354,7 @@ In questo esercizio si proverà ad installare il pacchetto `wget` (wget-\*.rpm).
    Provide    : libmetalink.so.3
    ```
 
-3. Dal risultato ottenuto, è necessario scaricare il pacchetto `libmetalink` che fornisce la libreria mancante. In particolare, desideriamo la versione a 64 bit della libreria. Richiediamo l'aiuto di un'utilità separata (`dnf`) per trovare e scaricare il pacchetto per la nostra architettura demo a 64 bit (x86_64). Digitare:
+3. Dal risultato ottenuto, è necessario scaricare il pacchetto `libmetalink` che fornisce la libreria mancante. In particolare, desideriamo la versione a 64 bit della libreria. Richiediamo l'aiuto di un'utilità separata (`dnf`) per trovare e scaricare il pacchetto per la nostra architettura demo a 64 bit (x86_64). Digita:
 
    ```bash
    dnf download --arch x86_64  libmetalink
@@ -362,19 +362,19 @@ In questo esercizio si proverà ad installare il pacchetto `wget` (wget-\*.rpm).
 
 4. Ora si dovrebbero avere almeno 2 pacchetti rpm nella directory di lavoro. Utilizzare il comando `ls` per verificarlo.
 
-5. Installare la dipendenza mancante `libmetalink`. Digitare:
+5. Installare la dipendenza mancante `libmetalink`. Digita:
 
    ```bash
    sudo rpm -ivh libmetalink-*.rpm
    ```
 
-6. Ora che la dipendenza è stata installata, possiamo tornare al nostro obiettivo iniziale, ovvero installare il pacchetto `wget`. Digitare:
+6. Ora che la dipendenza è stata installata, possiamo tornare al nostro obiettivo iniziale, ovvero installare il pacchetto `wget`. Digita:
 
    ```bash
    sudo rpm -ivh wget-*.rpm
    ```
 
-   !!! note "Nota"
+   !!! note
 
    ````
     RPM supporta le transazioni. Negli esercizi precedenti, avremmo potuto eseguire una singola transazione rpm che includesse il pacchetto originale che volevamo installare e tutti i pacchetti e le librerie da cui dipendeva. Sarebbe stato sufficiente un singolo comando come quello riportato di seguito:
@@ -384,13 +384,13 @@ In questo esercizio si proverà ad installare il pacchetto `wget` (wget-\*.rpm).
         ```
    ````
 
-7. È arrivato il momento della verità. Provare ad eseguire il programma `wget` senza alcuna opzione per verificare se è installato. Digitare:
+7. È arrivato il momento della verità. Provare ad eseguire il programma `wget` senza alcuna opzione per verificare se è installato. Digita:
 
    ```bash
    wget
    ```
 
-8. Vediamo `wget` in azione. Utilizzare `wget` per scaricare un file da Internet dalla riga di comando. Digitare:
+8. Vediamo `wget` in azione. Utilizzare `wget` per scaricare un file da Internet dalla riga di comando. Digita:
 
    ```bash
    wget  https://kernel.org
@@ -404,7 +404,7 @@ In questo esercizio si proverà ad installare il pacchetto `wget` (wget-\*.rpm).
 
 11. Utilizzare `rpm` per visualizzare l'elenco di tutti i file binari installati con il pacchetto `wget`.
 
-12. È necessario installare il pacchetto `libmetalink` per installare `wget`. Prova a eseguire o lanciare `libmetalink` dalla riga di comando. Digitare:
+12. È necessario installare il pacchetto `libmetalink` per installare `wget`. Prova a eseguire o lanciare `libmetalink` dalla riga di comando. Digita:
 
     ```bash
     libmetalink
@@ -425,7 +425,7 @@ In questo esercizio si proverà ad installare il pacchetto `wget` (wget-\*.rpm).
 Le chiavi GPG utilizzate per firmare i pacchetti utilizzati nel progetto Rocky Linux possono essere ottenute da varie fonti, quali il sito web del progetto, il sito ftp, i supporti di distribuzione, la fonte locale e così via. Nel caso in cui la chiave corretta non fosse presente nel portachiavi del sistema RL, è possibile utilizzare l'opzione `--import` di `rpm` per importare la chiave pubblica di Rocky Linux dal sistema RL locale eseguendo: `sudo  rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-rockyofficial`
 ```
 
-!!! question "Domanda"
+!!! question
 
 ```
 Quando si installano i pacchetti, qual è la differenza tra `rpm -Uvh` e `rpm -ivh`? Consultare la pagina man di `rpm`.
@@ -441,25 +441,25 @@ In questo esercizio si proverà ad utilizzare `rpm` per disinstallare alcuni pac
 
 #### Per disinstallare i pacchetti
 
-1. Disinstallare il pacchetto `libmetalink` dal sistema. Digitare:
+1. Disinstallare il pacchetto `libmetalink` dal sistema. Digita:
 
    ```bash
    sudo rpm -e libmetalink
    ```
 
-   !!! question "Domanda"
+   !!! question
 
    ```
     Spiegate perché non è stato possibile rimuovere il pacchetto?
    ```
 
-2. Il modo corretto e pulito per rimuovere i pacchetti utilizzando RPM è quello di rimuovere i pacchetti insieme alle loro dipendenze. Per rimuovere il pacchetto `libmetalink` dovremo rimuovere anche il pacchetto `wget` che dipende da esso. Digitare:
+2. Il modo corretto e pulito per rimuovere i pacchetti utilizzando RPM è quello di rimuovere i pacchetti insieme alle loro dipendenze. Per rimuovere il pacchetto `libmetalink` dovremo rimuovere anche il pacchetto `wget` che dipende da esso. Digita:
 
    ```bash
    sudo rpm -e libmetalink wget
    ```
 
-   !!! note "Nota"
+   !!! note
 
    ```
     Se si desidera disinstallare il pacchetto che dipende da libmetalink e rimuovere *forzatamente* il pacchetto dal sistema, è possibile utilizzare l'opzione `--nodeps` di rpm come segue: `$ sudo rpm  -e  --nodeps  libmetalink`.
@@ -522,7 +522,7 @@ Le opzioni comunemente utilizzate con l'utilità `dnf` sono:
 
 Assumendo che sia già stata disinstallata l'utilità `wget` da un esercizio, utilizzeremo DNF per installare il pacchetto nei seguenti passaggi. Il processo in 2-3 passaggi necessario in precedenza quando abbiamo installato `wget` tramite `rpm` è diventato ora un processo in un unico passaggio utilizzando `dnf`. `dnf` risolverà silenziosamente qualsiasi dipendenza.
 
-1. Per prima cosa, assicurarsi che `wget` e `libmetalink` siano stati disinstallati dal sistema. Digitare:
+1. Per prima cosa, assicurarsi che `wget` e `libmetalink` siano stati disinstallati dal sistema. Digita:
 
    ```bash
    sudo rpm -e wget libmetalink
@@ -530,7 +530,7 @@ Assumendo che sia già stata disinstallata l'utilità `wget` da un esercizio, ut
 
    Dopo la rimozione, se si prova a eseguire `wget` dalla CLI, viene visualizzato un messaggio simile a _wget: command not found_
 
-2. Ora usare `dnf` per installare `wget`. Digitare:
+2. Ora usare `dnf` per installare `wget`. Digita:
 
    ```bash
    sudo dnf -y install wget
@@ -547,13 +547,13 @@ Assumendo che sia già stata disinstallata l'utilità `wget` da un esercizio, ut
     L'opzione "-y" utilizzata nel comando precedente sopprime il prompt "[y/N]" che richiede di confermare l'azione che `dnf` sta per eseguire. Ciò significa che tutte le azioni di conferma (o risposte interattive) saranno "sì" (y).
    ```
 
-3. DNF offre un'opzione "Environment Group" che semplifica l'aggiunta di un nuovo set di funzionalità a un sistema. Per aggiungere la funzionalità, in genere è necessario installare alcuni pacchetti singolarmente, ma utilizzando `dnf`, è sufficiente conoscere il nome o la descrizione della funzionalità desiderata. Utilizzare `dnf` per visualizzare un elenco dei gruppi disponibili. Digitare:
+3. DNF offre un'opzione "Environment Group" che semplifica l'aggiunta di un nuovo set di funzionalità a un sistema. Per aggiungere la funzionalità, in genere è necessario installare alcuni pacchetti singolarmente, ma utilizzando `dnf`, è sufficiente conoscere il nome o la descrizione della funzionalità desiderata. Utilizzare `dnf` per visualizzare un elenco dei gruppi disponibili. Digita:
 
    ```bash
    dnf group list
    ```
 
-4. Il nostro interesse è rivolto al gruppo/funzionalità “ Development Tools”. Cerchiamo di ottenere maggiori informazioni su quel gruppo. Digitare:
+4. Il nostro interesse è rivolto al gruppo/funzionalità “ Development Tools”. Cerchiamo di ottenere maggiori informazioni su quel gruppo. Digita:
 
    ```bash
    dnf group info "Development Tools"
@@ -573,13 +573,13 @@ Assumendo che sia già stata disinstallata l'utilità `wget` da un esercizio, ut
    sudo dnf -y remove wget
    ```
 
-2. Utilizzare `dnf` per assicurarsi che il pacchetto sia stato effettivamente rimosso dal sistema. Digitare:
+2. Utilizzare `dnf` per assicurarsi che il pacchetto sia stato effettivamente rimosso dal sistema. Digita:
 
    ```bash
    sudo dnf -y remove wget
    ```
 
-3. Provare ad utilizzare/eseguire `wget`. Digitare:
+3. Provare ad utilizzare/eseguire `wget`. Digita:
 
    ```bash
    wget
@@ -589,7 +589,7 @@ Assumendo che sia già stata disinstallata l'utilità `wget` da un esercizio, ut
 
 DNF può verificare e installare l'ultima versione dei singoli pacchetti disponibili nei repository. Può anche essere utilizzato per installare versioni specifiche dei pacchetti.
 
-1. Utilizzare l'opzione list con `dnf` per visualizzare le versioni disponibili del programma `wget` sul sistema. Digitare:
+1. Utilizzare l'opzione list con `dnf` per visualizzare le versioni disponibili del programma `wget` sul sistema. Digita:
 
    ```bash
    dnf list wget
@@ -601,13 +601,13 @@ DNF può verificare e installare l'ultima versione dei singoli pacchetti disponi
    dnf check-update wget
    ```
 
-3. Ora, elencare tutte le versioni disponibili per il pacchetto kernel del sistema. Digitare:
+3. Ora, elencare tutte le versioni disponibili per il pacchetto kernel del sistema. Digita:
 
    ```bash
    sudo dnf list kernel
    ```
 
-4. Successivamente, verificare se sono disponibili pacchetti aggiornati per il pacchetto kernel installato. Digitare:
+4. Successivamente, verificare se sono disponibili pacchetti aggiornati per il pacchetto kernel installato. Digita:
 
    ```bash
    dnf check-update kernel
@@ -661,7 +661,7 @@ I seguenti esercizi saranno basati sul venerabile codice sorgente del progetto H
 
 1. Passare alla directory sul computer locale dove è stato scaricato il codice sorgente hello.
 
-2. Decomprimere (un-tar) il tarball utilizzando il programma `tar`. Digitare:
+2. Decomprimere (un-tar) il tarball utilizzando il programma `tar`. Digita:
 
    ```bash
    tar -xvzf hello-2.12.tar.gz
@@ -683,7 +683,7 @@ I seguenti esercizi saranno basati sul venerabile codice sorgente del progetto H
 
    Durante la decompressione dovrebbe essere stata creata una nuova directory denominata  hello-2.12.
 
-4. Passare a quella directory ed elencarne il suo contenuto. Digitare:
+4. Passare a quella directory ed elencarne il suo contenuto. Digita:
 
    ```bash
    cd hello-2.12 ; ls
@@ -691,7 +691,7 @@ I seguenti esercizi saranno basati sul venerabile codice sorgente del progetto H
 
 5. È sempre buona norma consultare eventuali istruzioni di installazione speciali fornite insieme al codice sorgente. Questi file hanno solitamente nomi come: INSTALL, README e così via.
 
-   Utilizzare un pager per aprire il file INSTALL e leggerlo. Digitare:
+   Utilizzare un pager per aprire il file INSTALL e leggerlo. Digita:
 
    ```bash
    less INSTALL
@@ -723,19 +723,19 @@ sudo dnf -y group install "Development Tools"
    ./configure --help
    ```
 
-   !!! question "Domanda"
+   !!! question
 
    ```
    Dall'output del comando, cosa fa l'opzione "--prefix"?
    ```
 
-3. Se si è soddisfatti delle opzioni predefinite offerte dallo script di configurazione. Digitare:
+3. Se si è soddisfatti delle opzioni predefinite offerte dallo script di configurazione. Digita:
 
    ```bash
    ./configure
    ```
 
-   !!! note "Nota"
+   !!! note
 
    ```
     Si spera che la fase di configurazione sia andata liscia e che si possa passare alla fase di compilazione.
@@ -751,7 +751,7 @@ sudo dnf -y group install "Development Tools"
 
 Nei passaggi seguenti si costruirà l'applicazione hello. È qui che tornano utili alcuni dei programmi inclusi nel gruppo Development Tools installati in precedenza utilizzando DNF.
 
-1. Utilizzare il comando make per compilare il pacchetto dopo aver eseguito lo script "configure". Digitare:
+1. Utilizzare il comando make per compilare il pacchetto dopo aver eseguito lo script "configure". Digita:
 
    ```bash
    make
@@ -775,7 +775,7 @@ Nei passaggi seguenti si costruirà l'applicazione hello. È qui che tornano uti
 
 Oltre ad altre attività di manutenzione, la fase finale dell'installazione prevede anche la copia di tutti i file binari e le librerie dell'applicazione nelle cartelle appropriate.
 
-1. Per installare l'applicazione hello, eseguire il comando make install. Digitare:
+1. Per installare l'applicazione hello, eseguire il comando make install. Digita:
 
    ```bash
    sudo make install
@@ -785,13 +785,13 @@ Oltre ad altre attività di manutenzione, la fase finale dell'installazione prev
 
 #### Esecuzione del programma hello
 
-1. Utilizzare il comando `whereis` per vedere dove si trova il programma `hello` nel sistema. Digitare:
+1. Utilizzare il comando `whereis` per vedere dove si trova il programma `hello` nel sistema. Digita:
 
    ```bash
    whereis hello
    ```
 
-2. Provare a eseguire l'applicazione `hello` per verificarne il funzionamento. Digitare:
+2. Provare a eseguire l'applicazione `hello` per verificarne il funzionamento. Digita:
 
    ```bash
    hello
@@ -799,7 +799,7 @@ Oltre ad altre attività di manutenzione, la fase finale dell'installazione prev
 
 3. Eseguire nuovamente `hello` con l'opzione `--help` per vedere le altre funzioni disponibili.
 
-4. Ora, utilizzando `sudo`, eseguire nuovamente `hello` come superutente. Digitare:
+4. Ora, utilizzando `sudo`, eseguire nuovamente `hello` come superutente. Digita:
 
    ```bash
    sudo hello
@@ -837,13 +837,13 @@ Utilizzando l'opzione "-V" del comando `rpm`.
 
 Prendiamo come esempio il programma di sincronizzazione dell'ora `chrony` per illustrare il significato dei suoi output.
 
-1. Per dimostrare come funziona la verifica del pacchetto `rpm`, apportare una modifica al file di configurazione di chrony - `/etc/chrony.conf`. (It is assumed that you have installed chrony). Aggiungiamo 2 innocui simboli di commento `##` alla fine del file. Digitare:
+1. Per dimostrare come funziona la verifica del pacchetto `rpm`, apportare una modifica al file di configurazione di chrony - `/etc/chrony.conf`. (It is assumed that you have installed chrony). Aggiungiamo 2 innocui simboli di commento `##` alla fine del file. Digita:
 
    ```bash
    echo -e "##"  | sudo tee -a /etc/chrony.conf
    ```
 
-2. Ora eseguire il comando `rpm` con l'opzione `--verify`. Digitare:
+2. Ora eseguire il comando `rpm` con l'opzione `--verify`. Digita:
 
    ```bash
    rpm -V chrony
