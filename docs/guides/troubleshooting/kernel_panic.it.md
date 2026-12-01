@@ -86,7 +86,7 @@ Riavviare e vedere se il nuovo kernel funziona.
 
 La modalità rescue corrisponde alla vecchia modalità a utente singolo.
 
-!!! Note
+!!! Note "Nota"
 
 ```
 Per accedere alla modalità rescue, è necessario fornire la password di root.
@@ -96,7 +96,7 @@ Per accedere alla modalità rescue, il modo più semplice è selezionare la riga
 
 Un altro modo è quello di modificare una qualsiasi riga del menu di grub (premendo il tasto “e”) e aggiungere `systemd.unit=rescue.target` alla fine della riga che inizia con `linux` e poi premere `ctrl+x` per avviare il sistema in modalità rescue.
 
-!!! Note
+!!! Note "Nota"
 
 ```
 A questo punto ci si trova in modalità qwerty.
@@ -130,7 +130,7 @@ dnf remove --oldinstallonly
 installonly_limit=3
 ```
 
-!!! Note
+!!! Note "Nota"
 
 ```
 È necessario conservare sempre almeno l'ultima versione del kernel e una versione di backup.
