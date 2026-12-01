@@ -23,7 +23,7 @@ Nous utiliserons le référentiel du projet de documentation Rocky Linux comme e
 ## Procédure
 
 1. Ouvrez un terminal et changez votre répertoire de travail vers le dossier contenant votre clone local du projet.
-   Par exemple, si vous avez cloné le dépôt github dans ~/path/to/your/rl-documentation-clone, tapez
+  Par exemple, si vous avez cloné le dépôt github dans ~/path/to/your/rl-documentation-clone, tapez
 
    ```bash
    cd ~/path/to/your/rl-documentation-clone
@@ -58,7 +58,7 @@ Nous utiliserons le référentiel du projet de documentation Rocky Linux comme e
    Vous devriez voir `upstream` répertorié avec son URL.
 
 6. Facultativement, avant de commencer à apporter des modifications à votre dépôt local, vous pouvez récupérer des données à partir de la branche nouvellement ajoutée.
-   Récupérez les branches et les commits de la `remote` nouvellement ajoutée en exécutant :
+  Récupérez les branches et les commits de la `remote` nouvellement ajoutée en exécutant :
 
    ```bash
    git fetch upstream
