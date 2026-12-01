@@ -1,14 +1,14 @@
 ---
-title: Annexe A - Mise en place du poste de travail
+title: Annexe A - Configuration du poste de travail
 author: Steven Spencer
 contributors: Ganna Zhyrnova
 tested_with: 9.4
 tags:
   - incus
-  - workstation
+  - poste de travail
 ---
 
-# Annexe A - Mise en place du poste de travail
+# Annexe A - Configuration du poste de travail
 
 Bien que ne faisant pas partie des chapitres relatifs à un serveur `Incus`, cette procédure aidera ceux qui souhaitent disposer d'un environnement de laboratoire ou d'un système d'exploitation et d'une application semi-permanents exécutés sur un poste de travail ou un ordinateur portable Rocky Linux.
 
@@ -65,7 +65,7 @@ sudo incus admin init
 
 Cela lancera un dialogue de questions-réponses.
 
-Voici les questions et nos réponses pour le script, avec une petite explication lorsque cela est nécessaire :
+Here are the questions and our answers for the script, with a little explanation where warranted:
 
 ```text
 Would you like to use clustering? (yes/no) [default=no]: no
@@ -76,7 +76,7 @@ Name of the new storage pool [default=default]: storage
 En option, vous pouvez accepter la valeur par défaut.
 
 ```text
-Nom du backend de stockage à utiliser (btrfs, dir, lvm, ceph) [default=btrfs]: dir
+Name of the storage backend to use (btrfs, dir, lvm, ceph) [default=btrfs]: dir
 ```
 
 Notez que le backend de stockage `dir` est plus lent que `zfs`. Si vous pouvez laisser un disque vide, vous pouvez utiliser ce périphérique (par exemple : /dev/sdb) pour le périphérique `zfs`, puis sélectionner `zfs`.
@@ -85,7 +85,7 @@ Notez que le backend de stockage `dir` est plus lent que `zfs`. Si vous pouvez l
 Would you like to connect to a MAAS server? (yes/no) [default=no]:
 ```
 
-Metal As A Service (MAAS) n'entre pas dans le cadre de ce document.
+Metal As A Service (MAAS) is outside the scope of this document.
 
 ```text
 Would you like to create a new local network bridge? (yes/no) [default=yes]:
@@ -100,7 +100,7 @@ Vous pouvez activer cette option si vous souhaitez utiliser IPv6 sur vos contene
 Would you like the Incus server to be available over the network? (yes/no) [default=no]: yes
 ```
 
-Cette opération est nécessaire pour effectuer un instantané de la station de travail. Répondez `yes` ici.
+Cette opération est nécessaire pour effectuer un instantané de la station de travail. Répondez « oui » ici.
 
 ```text
 Address to bind Incus to (not including port) [default=all]:
@@ -109,7 +109,7 @@ Trust password for new clients:
 Again:
 ```
 
-Ce mot de passe de confiance vous permettra de vous connecter ou de revenir depuis le serveur de captures instantanées. Définissez-le en l'associant à quelque chose qui a du sens dans votre environnement. Enregistrez cette entrée dans un endroit sécurisé, comme un gestionnaire de mots de passe.
+Ce mot de passe de confiance vous permettra de vous connecter ou de revenir depuis le serveur de captures instantanées. Définissez-le en l'associant à quelque chose qui a du sens dans votre environnement. Save this entry to a secure location, such as a password manager.
 
 ```text
 Would you like stale cached images to be updated automatically? (yes/no) [default=yes]
@@ -134,7 +134,7 @@ Vous devez définir à la fois la valeur de `subuid` et de `subgid` de l'utilisa
 root:1000000:1000000000
 ```
 
-Pour ce faire, éditez le fichier `/etc/subuid` et ajoutez cette ligne. Une fois terminé, votre fichier sera :
+Pour ce faire, éditez le fichier `/etc/subuid` et ajoutez cette ligne. Une fois terminé, votre fichier sera come suit :
 
 ```bash
 root:1000000:1000000000
@@ -157,7 +157,7 @@ Pour vous assurer que `incus` a démarré et que votre utilisateur dispose des p
 incus list
 ```
 
-Notez que nous n'avons pas utilisé `sudo` ici. Votre utilisateur peut tout à fait exécuter ces commandes. Vous devriez obtenir quelque chose de similaire à ce qui suit :
+Notez que nous n'avons pas utilisé `sudo` ici. Votre utilisateur peut tout à fait exécuter ces commandes. Vous verrez quelque chose comme ceci :
 
 ```bash
 +------------+---------+----------------------+------+-----------+-----------+
@@ -169,7 +169,7 @@ Si c'est le cas, tout va bien !
 
 ## À suivre
 
-À partir de ce point, vous pouvez utiliser les chapitres de notre « Incus Production Server » pour continuer. Il y a certains éléments dans la configuration d'un poste de travail auxquels vous devez prêter une moindre attention. Voici les chapitres recommandés pour vous aider à démarrer:
+À partir de ce point, vous pouvez utiliser les chapitres de notre « Incus Production Server » pour continuer. Il y a certains éléments dans la configuration d'un poste de travail auxquels vous devez prêter une moindre attention. Voici les chapitres recommandés pour vous aider à débuter :
 
 - [Chapitre 5 - Configuration et gestion des images](05-incus_images.md)
 - [Chapitre 6 - Profils](06-profiles.md)
