@@ -1,7 +1,7 @@
 ---
 title: 8 컨테이너 스냅샷
 author: Steven Spencer
-contributors: Ezequiel Bruni
+contributors: Ezequiel Bruni, Ganna Zhyrnova
 tested_with: 8.8, 9.2
 tags:
   - lxd
@@ -23,19 +23,19 @@ tags:
 
 다음 명령을 사용하여 ubuntu-test 컨테이너의 스냅샷을 가져옵니다:
 
-```
+```bash
 lxc snapshot ubuntu-test ubuntu-test-1
 ```
 
 여기서 스냅샷의 이름을 "ubuntu-test-1"로 지정했지만, 다른 이름으로도 지정할 수 있습니다. 스냅샷이 제대로 생성되었는지 확인하기 위해 컨테이너의 "lxc info" 명령을 실행하세요:
 
-```
+```bash
 lxc info ubuntu-test
 ```
 
 이미 정보 화면을 확인한 적이 있습니다. 하단으로 스크롤하면 다음과 같이 표시됩니다:
 
-```
+```bash
 Snapshots:
   ubuntu-test-1 (taken at 2021/04/29 15:57 UTC) (stateless)
 ```
@@ -44,13 +44,13 @@ Snapshots:
 
 이제 ubuntu-test 컨테이너로 이동합니다.
 
-```
+```bash
 lxc exec ubuntu-test bash
 ```
 
 그리고 _touch_ 명령으로 빈 파일을 생성하세요.
 
-```
+```bash
 touch this_file.txt
 ```
 
@@ -58,19 +58,19 @@ touch this_file.txt
 
 파일을 생성하기 전의 상태로 컨테이너를 복원하는 가장 안전한 방법은 특히 많은 변경이 있었을 경우에는 먼저 컨테이너를 중지하는 것입니다:
 
-```
+```bash
 lxc stop ubuntu-test
 ```
 
 그런 다음 복원하십시오.
 
-```
+```bash
 lxc restore ubuntu-test ubuntu-test-1
 ```
 
 그런 다음 컨테이너를 다시 시작합니다.
 
-```
+```bash
 lxc start ubuntu-test
 ```
 
@@ -78,7 +78,7 @@ lxc start ubuntu-test
 
 더 이상 스냅샷을 사용하지 않는다면, 스냅샷을 삭제할 수 있습니다:
 
-```
+```bash
 lxc delete ubuntu-test/ubuntu-test-1
 ```
 
