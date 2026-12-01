@@ -1,5 +1,5 @@
 ---
-title: Інтерфейс користувача NvChad
+title: NvChad UI
 author: Franco Colussi
 contributors: Steven Spencer, Ganna Zhyrnova
 tested: 8.6, 9.0
