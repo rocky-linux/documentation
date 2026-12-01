@@ -1,6 +1,6 @@
 ---
 title: 6 Profili
-author: Steven Spencer
+author: Spencer Steven
 contributors: Ezequiel Bruni, Ganna Zhyrnova
 tested_with: 9.4
 tags:
@@ -39,7 +39,7 @@ Si vuole cambiare l'interfaccia `macvlan`, ma prima di farlo, è necessario sape
 ip addr
 ```
 
-Cercare l'interfaccia con l'assegnazione LAN IP nella rete 192.168.1.0/24:
+Cercare l'interfaccia con l'assegnazione IP LAN nella rete 192.168.1.0/24:
 
 ```bash
 2: enp3s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
@@ -248,7 +248,7 @@ Cosa si sta cercando di fare qui?
 
 - si rinomina eth0 con un nuovo nome (“net0”)
 - si assegna il nuovo IP statico che è stato assegnato al container (192.168.1.151)
-- si attiva la nuova interfaccia "net0"
+- si apre la nuova interfaccia "net0"
 - si attende 2 secondi affinché l'interfaccia sia attiva prima di aggiungere la route predefinita
 - è necessario aggiungere la route predefinita per la propria interfaccia
 
@@ -270,13 +270,13 @@ Infine, uscire dal container e riavviarlo:
 incus restart rockylinux-test-9
 ```
 
-Attendi qualche secondo ed elenca nuovamente i contenitori:
+Aspettate qualche secondo e elencate di nuovo i contenitori:
 
 ```bash
 incus list
 ```
 
-Dovresti vedere il successo:
+Il successo dovrebbe essere visibile:
 
 ```bash
 +-------------------+---------+----------------------+------+-----------+-----------+
@@ -320,7 +320,7 @@ Elencare nuovamente i contenitori:
 +-------------------+---------+----------------------+------+-----------+-----------+
 ```
 
-Successo!
+Success!
 
 La configurazione dell'IP statico è un po' diversa, ma non difficile. È necessario modificare il file `.yaml` associato alla connessione del container (`10-incus.yaml`). Per questo IP statico si utilizzerà 192.168.1.201:
 
@@ -350,7 +350,7 @@ Riavviare il container:
 incus restart ubuntu-test
 ```
 
-Quando elencherai nuovamente i tuoi container, vedrai il tuo IP statico:
+Quando si elencano nuovamente i containeri, si vedrà il proprio IP statico:
 
 ```bash
 +-------------------+---------+----------------------+------+-----------+-----------+
@@ -365,6 +365,6 @@ Quando elencherai nuovamente i tuoi container, vedrai il tuo IP statico:
 
 ```
 
-Successo!
+Success!
 
 Negli esempi qui utilizzati, è stato scelto intenzionalmente un container difficile da configurare e due meno difficili. Molte altre versioni di Linux sono presenti nell'elenco delle immagini. Se ne hai una preferita, prova a installarla, assegnando il modello `macvlan` e impostando gli indirizzi IP.
