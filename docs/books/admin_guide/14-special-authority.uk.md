@@ -585,7 +585,7 @@ Shell > chattr -i /tmp/filei /tmp/diri
 |  файл   |                    ×                     |               ×               |               √                |               √                |        -        |
 | каталог | x <br>(Каталог і файли в каталозі) | x<br>(Файли в каталозі) | √ <br>(Файли в каталозі) | √ <br>(Файли в каталозі) |        √        |
 
-Приклади для файлу:
+Examples for files:
 
 ```bash
 Shell > touch /etc/tmpfile1
@@ -607,7 +607,7 @@ zxcv
 new line
 ```
 
-Приклади для каталогів:
+Examples for directories:
 
 ```bash
 Shell > mkdir /etc/dira
