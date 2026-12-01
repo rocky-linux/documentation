@@ -65,7 +65,7 @@ Questo primo esercizio illustra alcuni strumenti comuni per la gestione del host
 
      Cosa significa FQDN? E perché il risultato del nome host del tuo server è diverso dal suo FQDN?
 
-3. Utilizzare l'utilità `hostnamectl` per visualizzare il *hostname* corrente. Digitare:
+3. Utilizzare l'utilità `hostnamectl` per visualizzare il *hostname* corrente. Digita:
 
     ```bash
     hostnamectl
@@ -73,7 +73,7 @@ Questo primo esercizio illustra alcuni strumenti comuni per la gestione del host
 
    Sono davvero tante informazioni in più!
 
-4. Aggiungere l'opzione `--static` al comando `hostnamectl` per visualizzare il nome host statico del server. Digitare:
+4. Aggiungere l'opzione `--static` al comando `hostnamectl` per visualizzare il nome host statico del server. Digita:
 
     ```bash
     hostnamectl --static
@@ -83,19 +83,19 @@ Questo primo esercizio illustra alcuni strumenti comuni per la gestione del host
 
 6. Ora provare l'opzione `--pretty` del comando `hostnamectl` per visualizzare il nome pretty host del server.
 
-7. Impostare un nuovo nome host temporaneo per il server. Digitare:
+7. Impostare un nuovo nome host temporaneo per il server. Digita:
 
     ```bash
     hostnamectl --transient set-hostname my-temp-server1 
     ```
 
-8. Verificare la modifica temporanea del nome host. Digitare:
+8. Verificare la modifica temporanea del nome host. Digita:
 
     ```bash
     hostnamectl --transient
     ```
 
-9. Impostare un nuovo nome host statico per il server. Digitare:
+9. Impostare un nuovo nome host statico per il server. Digita:
 
     ```bash
     hostnamectl set-hostname my-static-hostname1
@@ -129,19 +129,19 @@ Questo esercizio inizia con la creazione delle interfacce di rete virtuali MACVT
 
 1. Assicurarsi di aver effettuato l'accesso al server.
 
-2. Utilizzare il programma `ip` per visualizzare le interfacce di rete esistenti sul sistema. Digitare:
+2. Utilizzare il programma `ip` per visualizzare le interfacce di rete esistenti sul sistema. Digita:
 
     ```bash
     ip link show
     ```
 
-3. Provare ad utilizzare il comando `nmcli` per elencare tutti i dispositivi di rete. Digitare:
+3. Provare ad utilizzare il comando `nmcli` per elencare tutti i dispositivi di rete. Digita:
 
     ```bash
      nmcli -f DEVICE device
     ```
 
-4. Interrogare il file system virtuale di basso livello `/sys` per enumerare manualmente *TUTTE* le interfacce di rete disponibili sul vostro server. Digitare:
+4. Interrogare il file system virtuale di basso livello `/sys` per enumerare manualmente *TUTTE* le interfacce di rete disponibili sul vostro server. Digita:
 
     ```bash
      ls -l /sys/class/net/ | grep -v 'total' | awk '{print $9}'
@@ -151,7 +151,7 @@ Questo esercizio inizia con la creazione delle interfacce di rete virtuali MACVT
 
 1. Assicurarsi di aver effettuato l'accesso al sistema come utente con privilegi amministrativi.
 
-2. È necessario interrogare e identificare i tipi di dispositivi di rete appropriati disponibili sul server per poterli associare al dispositivo `macvtap`. Digitare:
+2. È necessario interrogare e identificare i tipi di dispositivi di rete appropriati disponibili sul server per poterli associare al dispositivo `macvtap`. Digita:
 
     ```bash
      ls -l /sys/class/net/ | grep -v 'virtual\|total' | tail -n 1 | awk '{print $9}'
@@ -167,13 +167,13 @@ Questo esercizio inizia con la creazione delle interfacce di rete virtuali MACVT
     # echo $DEVICE1
     ```
 
-4. Ora, creare un'interfaccia MACVTAP denominata - `macvtap1`. La nuova interfaccia sarà associata a `$DEVICE1`. Digitare:
+4. Ora, creare un'interfaccia MACVTAP denominata - `macvtap1`. La nuova interfaccia sarà associata a `$DEVICE1`. Digita:
 
     ```bash
     ip link add link $DEVICE1 name macvtap1 type macvtap mode bridge
     ```
 
-5. Verificare la creazione dell'interfaccia `macvtap1`. Digitare:
+5. Verificare la creazione dell'interfaccia `macvtap1`. Digita:
 
     ```bash
     ip --brief link show macvtap1
@@ -181,7 +181,7 @@ Questo esercizio inizia con la creazione delle interfacce di rete virtuali MACVT
 
     Notare lo stato **DOWN** dell'interfaccia `macvtap` nell'output.
 
-6. Visualizzare le informazioni dettagliate su tutti i dispositivi di rete di *MACVTAP-type* presenti nel sistema. Digitare:
+6. Visualizzare le informazioni dettagliate su tutti i dispositivi di rete di *MACVTAP-type* presenti nel sistema. Digita:
 
     ```bash
     ip --detail link show type macvtap
@@ -191,7 +191,7 @@ Questo esercizio inizia con la creazione delle interfacce di rete virtuali MACVT
 
 #### Abilitare/Disabilitare le interfacce di rete
 
-1. Controllare lo stato dell'interfaccia di rete `macvtap1`. Digitare:
+1. Controllare lo stato dell'interfaccia di rete `macvtap1`. Digita:
 
     ```bash
     ip link show macvtap1
@@ -226,7 +226,7 @@ Un indirizzo **IP** (*Internet Protocol*) è un identificatore numerico univoco 
 
 #### Per assegnare indirizzi IPv6 alle interfacce `macvtap`
 
-1. Visualizzare gli indirizzi IP di tutte le interfacce di rete sul server. Digitare:
+1. Visualizzare gli indirizzi IP di tutte le interfacce di rete sul server. Digita:
 
     ```bash
     ip address show
@@ -244,7 +244,7 @@ Un indirizzo **IP** (*Internet Protocol*) è un identificatore numerico univoco 
     ip address show macvtap1
     ```
 
-4. Utilizzare il comando `nmcli` per visualizzare gli indirizzi IPv4 di tutte le interfacce presenti nel sistema. Digitare:
+4. Utilizzare il comando `nmcli` per visualizzare gli indirizzi IPv4 di tutte le interfacce presenti nel sistema. Digita:
 
     ```bash
     nmcli --get-values IP4.ADDRESS,GENERAL.DEVICE device show
@@ -264,7 +264,7 @@ Un indirizzo **IP** (*Internet Protocol*) è un identificatore numerico univoco 
     ip --brief -6 address show macvtap1 && ip -br -6 address show macvtap1
     ```
 
-4. Utilizzare `nmcli` per visualizzare gli indirizzi IPv6 di tutte le interfacce presenti nel sistema. Digitare:
+4. Utilizzare `nmcli` per visualizzare gli indirizzi IPv6 di tutte le interfacce presenti nel sistema. Digita:
 
     ```bash
     nmcli --get-values  IP6.ADDRESS,GENERAL.DEVICE  device show
@@ -277,7 +277,7 @@ Questa funzionalità è essenziale sia negli *ambienti domestici* che nelle comp
 
 #### Visualizzare la tabella di routing del sistema
 
-1. Visualizzare la tabella di routing corrente per il sistema. Digitare:
+1. Visualizzare la tabella di routing corrente per il sistema. Digita:
 
     ```bash
     ip route show
@@ -309,7 +309,7 @@ Questa funzionalità è essenziale sia negli *ambienti domestici* che nelle comp
     - *UID*: **0** è l'ID utente del processo che ha avviato questo comando
     - *Cache*: questo campo indica se questo percorso è memorizzato nella cache della tabella di routing del kernel.
 
-4. Vediamo ora come il sistema instraderà un pacchetto da un indirizzo IP a un altro indirizzo IP di destinazione. Digitare:
+4. Vediamo ora come il sistema instraderà un pacchetto da un indirizzo IP a un altro indirizzo IP di destinazione. Digita:
 
     ```bash
     ip route get from 192.168.1.1 to 192.168.1.2
@@ -322,13 +322,13 @@ Questa funzionalità è essenziale sia negli *ambienti domestici* che nelle comp
 
 In un sistema Linux, il gateway predefinito rappresenta il punto di accesso predefinito attraverso il quale il traffico di rete viene instradato verso reti esterne non collegate direttamente all'interfaccia locale. La sua corretta configurazione è essenziale per garantire la connettività di un sistema a reti remote e servizi esterni.
 
-1. Utilizzare `ip` per cercare ed elencare il gateway predefinito corrente sul sistema. Digitare:
+1. Utilizzare `ip` per cercare ed elencare il gateway predefinito corrente sul sistema. Digita:
 
     ```bash
      ip route show default
     ```
 
-2. Impostare un gateway predefinito tramite l'interfaccia `macvtap1`. Digitare:
+2. Impostare un gateway predefinito tramite l'interfaccia `macvtap1`. Digita:
 
     ```bash
     ip route add default via 192.168.1.1
@@ -342,7 +342,7 @@ In un sistema Linux, il gateway predefinito rappresenta il punto di accesso pred
 
 #### Aggiungere una route statica alla tabella di routing
 
-1. Aggiungere una route statica demo per una rete fittizia  **172.16.0.0/16** tramite **192.168.1.2**. Digitare:
+1. Aggiungere una route statica demo per una rete fittizia  **172.16.0.0/16** tramite **192.168.1.2**. Digita:
 
     ```bash
     ip route add 172.16.0.0/16 via 192.168.1.2
@@ -374,7 +374,7 @@ La rimozione degli indirizzi IP dal server è un'operazione fondamentale per la 
 
 #### Rimuovere un indirizzo IPv4 assegnato da un'interfaccia di rete
 
-1. Eliminare l'indirizzo IP su `macvtap1`. Digitare:
+1. Eliminare l'indirizzo IP su `macvtap1`. Digita:
 
     ```bash
     ip address del 172.16.99.100/24 dev macvtap1
@@ -418,31 +418,31 @@ Questo esercizio mostra come configurare le interfacce di rete utilizzando gli s
     nmcli device
     ```
 
-2. Successivamente, identificare un dispositivo di rete sottostante a cui associare la nuova interfaccia *MACVTAP*. Memorizzare il valore del dispositivo identificato nella variabile `$DEVICE2`. Digitare:
+2. Successivamente, identificare un dispositivo di rete sottostante a cui associare la nuova interfaccia *MACVTAP*. Memorizzare il valore del dispositivo identificato nella variabile `$DEVICE2`. Digita:
 
     ```bash
     DEVICE2=$(ls -l /sys/class/net/ | grep -v 'virtual\|total' | tail -n 1 | awk '{print $9}')
     ```
 
-3. Ora, creare una nuova connessione *NetworkManager* chiamata `macvtap2` e un'interfaccia MACVTAP associata denominata - `macvtap2`. La nuova interfaccia sarà associata a `$DEVICE2`. Digitare:
+3. Ora, creare una nuova connessione *NetworkManager* chiamata `macvtap2` e un'interfaccia MACVTAP associata denominata - `macvtap2`. La nuova interfaccia sarà associata a `$DEVICE2`. Digita:
 
     ```bash
     nmcli con add con-name macvtap2 type macvlan mode bridge tap yes dev $DEVICE2 ifname macvtap2
     ```
 
-4. Utilizzare `nmcli` per verificare la creazione dell'interfaccia `macvtap2`. Digitare:
+4. Utilizzare `nmcli` per verificare la creazione dell'interfaccia `macvtap2`. Digita:
 
     ```bash
     nmcli device show macvtap2
     ```
 
-5. Utilizzare `nmcli` per verificare la creazione della connessione `macvtap2`. Digitare:
+5. Utilizzare `nmcli` per verificare la creazione della connessione `macvtap2`. Digita:
 
     ```bash
     nmcli connection show macvtap2
     ```
 
-6. Allo stesso modo, utilizzare `ip` per verificare la creazione dell'interfaccia `macvtap2`. Digitare:
+6. Allo stesso modo, utilizzare `ip` per verificare la creazione dell'interfaccia `macvtap2`. Digita:
 
     ```bash
     ip --brief link show macvtap2
@@ -472,7 +472,7 @@ Questo esercizio mostra come configurare le interfacce di rete utilizzando gli s
     - *DNS Servers*  = **8.8.8.8 and 8.8.4.4**
     - *DNS Search domain* = **example.com**
 
-    Digitare:
+    Digita:
 
     ```bash
     nmcli connection modify macvtap2  ipv4.method manual \
@@ -486,7 +486,7 @@ Questo esercizio mostra come configurare le interfacce di rete utilizzando gli s
     nmcli -f ipv4.addresses con show macvtap2
     ```
 
-4. Eseguire una variante leggermente diversa del comando precedente per includere la configurazione di runtime delle impostazioni specificate. Digitare:
+4. Eseguire una variante leggermente diversa del comando precedente per includere la configurazione di runtime delle impostazioni specificate. Digita:
 
     ```bash
     nmcli -f ipv4.addresses,IP4.ADDRESS con show macvtap2
@@ -496,13 +496,13 @@ Questo esercizio mostra come configurare le interfacce di rete utilizzando gli s
 
      Qual è la differenza tra queste proprietà di NetworkManager: ipv4.addresses e IP4.ADDRESS?
 
-5. Controllare le modifiche alla connessione di rete utilizzando il comando `ip`. Digitare:
+5. Controllare le modifiche alla connessione di rete utilizzando il comando `ip`. Digita:
 
     ```bash
     ip -br address show dev macvtap2
     ```
 
-6. Per applicare correttamente le nuove impostazioni e renderle i nuovi valori di runtime, utilizzare `nmcli` per spegnere prima la connessione (cioè disattivarla). Digitare:
+6. Per applicare correttamente le nuove impostazioni e renderle i nuovi valori di runtime, utilizzare `nmcli` per spegnere prima la connessione (cioè disattivarla). Digita:
 
     ```bash
     nmcli connection down macvtap2
@@ -510,7 +510,7 @@ Questo esercizio mostra come configurare le interfacce di rete utilizzando gli s
     Connection macvtap2 successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)
     ```
 
-7. Ora attivare la nuova connessione per applicare le nuove impostazioni. Digitare:
+7. Ora attivare la nuova connessione per applicare le nuove impostazioni. Digita:
 
     ```bash
     nmcli connection up macvtap2
@@ -518,7 +518,7 @@ Questo esercizio mostra come configurare le interfacce di rete utilizzando gli s
     Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/6)
     ```
 
-8. Visualizzare l'impostazione finale utilizzando l'utility `ip`. Digitare:
+8. Visualizzare l'impostazione finale utilizzando l'utility `ip`. Digita:
 
     ```bash
     ip -br address show  dev macvtap2
@@ -566,7 +566,7 @@ Questo passaggio consente di verificare se un dispositivo è in grado di raggiun
 
 Il ping del gateway locale è un test essenziale per garantire che la connessione tra un dispositivo e il suo router predefinito funzioni correttamente. Il gateway è il punto di accesso alle reti esterne e un malfunzionamento in questa fase può impedire l'accesso a Internet o ad altre sottoreti.
 
-3. Provare a eseguire il ping del gateway locale. Digitare:
+3. Provare a eseguire il ping del gateway locale. Digita:
 
     ```bash
     ping _gateway
