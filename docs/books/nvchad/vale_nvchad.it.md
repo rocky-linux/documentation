@@ -1,6 +1,6 @@
 ---
 title: Utilizzo di vale in NvChad
-author: Steven Spencer
+author: Spencer Steven
 contributors: Franco Colussi, Krista Burdine, Serge, Ganna Zhyrnova
 tags:
   - vale
