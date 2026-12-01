@@ -286,5 +286,5 @@ Enfin, si vous avez accès à un compte Red Hat, il existe un générateur Kicks
 2. "Extensive kickstart documentation" par Chris Lumens et l'équipe de l'installateur Anaconda [https://pykickstart.readthedocs.io/en/latest/kickstart-docs.html](https://pykickstart.readthedocs.io/en/latest/kickstart-docs.html)
 3. "Red Hat Kickstart Generator (nécessite un compte Red Hat)" fourni par Red Hat [https://access.redhat.com/labsinfo/kickstartconfig](https://access.redhat.com/labsinfo/kickstartconfig)
 4. "Rocky Linux Kickstart Repository" par l'équipe Rocky Linux Release Engineering [https://github.com/rocky-linux/kickstarts/tree/main](https://github.com/rocky-linux/kickstarts/tree/main)
-   Footer
+Footer
 
