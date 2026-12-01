@@ -612,7 +612,7 @@ Aggiungerete il volume fisico (PV) `/dev/loop1` che è stato preparato e creato 
     [root@localhost ~]# vgdisplay
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     --- Volume group ---
@@ -642,7 +642,7 @@ Aggiungerete il volume fisico (PV) `/dev/loop1` che è stato preparato e creato 
     [root@localhost ~]# vgextend rl /dev/loop1
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     Volume group "rl" successfully extended
@@ -654,7 +654,7 @@ Aggiungerete il volume fisico (PV) `/dev/loop1` che è stato preparato e creato 
     [root@localhost ~]# vgdisplay
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     --- Volume group ---
@@ -682,7 +682,7 @@ Aggiungerete il volume fisico (PV) `/dev/loop1` che è stato preparato e creato 
     [root@localhost ~]# vgreduce rl /dev/loop1
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     Removed "/dev/loop0" from volume group "rl"
@@ -701,7 +701,7 @@ In questa sezione verrà creato un nuovo gruppo di volumi autonomo denominato "s
     Volume group "scratch" successfully created
     ```
 
-2. Eseguire il comando `vgdisplay` per visualizzare le modifiche. Digitare:
+2. Eseguire il comando `vgdisplay` per visualizzare le modifiche. Digita:
 
     ```bash
     [root@localhost ~]# vgdisplay scratch
@@ -730,7 +730,7 @@ In questa sezione verrà creato un nuovo gruppo di volumi autonomo denominato "s
 
 Con lo spazio libero aggiuntivo che è stato possibile aggiungere al gruppo di volumi (VG) `rl`, è ora possibile aggiungere un volume logico che può essere utilizzato per memorizzare i dati dopo la formattazione.
 
-1. Utilizzare il comando `lvdisplay` per visualizzare i volumi logici attualmente configurati. Digitare:
+1. Utilizzare il comando `lvdisplay` per visualizzare i volumi logici attualmente configurati. Digita:
 
     ```bash
     [root@localhost ~]# lvdisplay
@@ -746,7 +746,7 @@ Con lo spazio libero aggiuntivo che è stato possibile aggiungere al gruppo di v
     
      3. A cosa servono i vari LV nel vostro sistema?
 
-2. Utilizzare il comando `lvs` per visualizzare in modo simile i volumi logici, ma questa volta filtrando l'output per mostrare campi specifici. Filtrare per visualizzare i campi lv_name (nome del volume logico), lv_size (dimensione del volume logico), lv_path, vg_name (nome del gruppo di volumi). Digitare:
+2. Utilizzare il comando `lvs` per visualizzare in modo simile i volumi logici, ma questa volta filtrando l'output per mostrare campi specifici. Filtrare per visualizzare i campi lv_name (nome del volume logico), lv_size (dimensione del volume logico), lv_path, vg_name (nome del gruppo di volumi). Digita:
 
     ```bash
     [root@localhost ~]# lvs  -o lv_name,lv_size,lv_path,vg_name
@@ -756,18 +756,18 @@ Con lo spazio libero aggiuntivo che è stato possibile aggiungere al gruppo di v
     swap  <7.95g /dev/rl/swap rl
     ```
 
-    !!! note "Nota"
+    !!! note
 
      lv_name = nome del volume logico, lv_size = dimensione del volume logico, lv_path = percorso del volume logico, vg_name = nome del gruppo di volumi.
 
-3. Sul nuovo VG `scratch`, creare un nuovo volume logico chiamato "scratch2" usando il comando `lvcreate`. Impostare la dimensione di `scratch2` a 2 GB. Digitare:
+3. Sul nuovo VG `scratch`, creare un nuovo volume logico chiamato "scratch2" usando il comando `lvcreate`. Impostare la dimensione di `scratch2` a 2 GB. Digita:
 
     ```bash
     [root@localhost ~]# lvcreate -L 2G --name scratch2 scratch
     Logical volume "scratch2" created.
     ```
 
-4. Creare un secondo volume logico chiamato "scratch3". Questa volta si utilizza tutto lo spazio rimanente disponibile sul gruppo di volumi `scratch`. Digitare:
+4. Creare un secondo volume logico chiamato "scratch3". Questa volta si utilizza tutto lo spazio rimanente disponibile sul gruppo di volumi `scratch`. Digita:
 
     ```bash
     [root@localhost ~]# lvcreate -l 100%FREE --wipesignatures y --yes --zero y --name scratch3 scratch
@@ -780,7 +780,7 @@ Con lo spazio libero aggiuntivo che è stato possibile aggiungere al gruppo di v
 
 Questa sezione spiega come eliminare il PV `/dev/loop1` assegnato al VG `rl` esistente nella sezione precedente.
 
-1. Rimuovere il volume logico denominato scratch2. Digitare:
+1. Rimuovere il volume logico denominato scratch2. Digita:
 
     ```bash
     [root@localhost ~]# lvremove -f  /dev/rl/scratch2
@@ -793,13 +793,13 @@ Questa sezione spiega come eliminare il PV `/dev/loop1` assegnato al VG `rl` esi
     [root@localhost ~]# lvremove -f  /dev/rl/scratch3
     ```
 
-3. Dopo aver rimosso i volumi interessati, è possibile ridurre le dimensioni del VG `rl` per renderlo coerente. Digitare:
+3. Dopo aver rimosso i volumi interessati, è possibile ridurre le dimensioni del VG `rl` per renderlo coerente. Digita:
 
     ```bash
     [root@localhost ~]# vgreduce --removemissing  rl
     ```
 
-4. Rimuovere le etichette LVM dal PV `/dev/loop1`. Digitare:
+4. Rimuovere le etichette LVM dal PV `/dev/loop1`. Digita:
 
     ```bash
     [root@localhost ~]# pvremove /dev/loop1
@@ -822,19 +822,19 @@ Qui si utilizzerà il programma `mke2fs` per creare un file system vFAT sulla nu
     [root@localhost ~]# mkfs.vfat /dev/loop0p1
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     mkfs.fat 4.*
     ```
 
-2. Utilizzare il comando `lsblk` per interrogare il sistema e ottenere informazioni interessanti sul dispositivo a blocchi. Digitare:
+2. Utilizzare il comando `lsblk` per interrogare il sistema e ottenere informazioni interessanti sul dispositivo a blocchi. Digita:
 
     ```bash
     [root@localhost ~]# lsblk -f /dev/loop0
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     NAME      FSTYPE LABEL UUID                 MOUNTPOINT
@@ -868,7 +868,7 @@ Qui si utilizzerà il programma `mke2fs` per creare un file system EXT4 sul nuov
 
 Qui si utilizzerà il programma `mke2fs` per creare un file system XFS sul nuovo volume scratch3.
 
-1. Utilizzare l'utilità `mkfs.xfs` per creare un filesystem di tipo XFS sul volume `/dev/rl/scratch3`. Digitare:
+1. Utilizzare l'utilità `mkfs.xfs` per creare un filesystem di tipo XFS sul volume `/dev/rl/scratch3`. Digita:
 
     ```bash
     [root@localhost ~]# mkfs.xfs /dev/scratch/scratch3
@@ -883,7 +883,7 @@ Qui si utilizzerà il programma `mke2fs` per creare un file system XFS sul nuovo
     [root@localhost ~]# lsblk -f /dev/scratch/scratch3
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     NAME        FSTYPE LABEL UUID         MOUNTPOINT
@@ -1152,7 +1152,7 @@ Quindi procede a riempire il volume con un file di dimensioni arbitrarie.
        of=/mnt/2gb-scratch2-volume/LARGE-USELESS-FILE.tar bs=10240
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     dd: error writing '/mnt/2gb-scratch2-volume/LARGE-USELESS-FILE.tar': No space left on device
@@ -1297,7 +1297,7 @@ Strumenti utilizzati per attivare e disattivare le quote del filesystem
     [root@localhost ~]# grep scratch2 /etc/fstab
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     /dev/scratch/scratch2  /mnt/2gb-scratch2-volume    ext4     defaults  0  0
@@ -1341,7 +1341,7 @@ Strumenti utilizzati per attivare e disattivare le quote del filesystem
     [root@localhost ~]# cat /proc/mounts  | grep scratch2
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     /dev/mapper/rl-scratch2 /mnt/2gb-scratch2-volume ext4 rw,relatime,quota,usrquota,grpquota 0 0
@@ -1361,7 +1361,7 @@ Strumenti utilizzati per attivare e disattivare le quote del filesystem
         /dev/mapper/scratch-scratch2 on /mnt/2gb-scratch2-volume type ext4   (rw,relatime,quota,usrquota,grpquota)
         ```
 
-    !!! question "Domanda"
+    !!! question
 
      Scrivete i comandi per `smontare` separatamente un dato filesystem e poi `montarlo` nuovamente?
 
@@ -1371,7 +1371,7 @@ Strumenti utilizzati per attivare e disattivare le quote del filesystem
     [root@localhost ~]# quotacheck -avcug
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     ....
@@ -1381,7 +1381,7 @@ Strumenti utilizzati per attivare e disattivare le quote del filesystem
     quotacheck: Old file not found.  
     ```
 
-    !!! question "Domanda"
+    !!! question
 
      Dopo l'esecuzione del comando precedente si noteranno due nuovi file creati nella directory "/mnt/2gb-scratch2-volume". Elencare qui i file?
 
@@ -1463,7 +1463,7 @@ Ciò significa che tutti gli utenti per i quali applichiamo la quota non possono
     [root@localhost ~]# repquota /mnt/2gb-scratch2-volume
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     *** Report for user quotas on device /dev/mapper/scratch-scratch2
@@ -1497,7 +1497,7 @@ Ciò significa che tutti gli utenti per i quali applichiamo la quota non possono
     [unreasonable@localhost ~]$ dd if=/dev/zero  of=/mnt/2gb-scratch2-volume/LARGE-USELESS-FILE.tar bs=10240
     ```
 
-    **OUTPUT**
+    **RISULTATO**
 
     ```bash
     ...<SNIP>...
