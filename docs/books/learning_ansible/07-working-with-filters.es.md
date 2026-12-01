@@ -1,7 +1,7 @@
 ---
 title: Trabajar con filtros
 author: Antoine Le Morvan
-contributors: Steven Spencer
+contributors: Steven Spencer, Ganna Zhyrnova, Pedro Garcia
 ---
 
 # Ansible - Trabajar con filtros
@@ -10,14 +10,14 @@ En este capítulo aprenderá a transformar datos mediante filtros de Jinja.
 
 ****
 
-**Objetivos** : En este capítulo aprenderá a:
+**Objetivos**: En este capítulo aprenderá a:
 
 :heavy_check_mark: Transformar estructuras de datos como diccionarios o listas;   
 :heavy_check_mark: Transformar variables;
 
 :checkered_flag: **ansible**, **jinja**, **filtros**
 
-**Conocimiento**: :star: :star: :star:       
+**Conocimiento**: :star: :star: :star:  
 **Complejidad**: :star: :star: :star: :star:
 
 **Tiempo de lectura**: 20 minutos
@@ -34,7 +34,7 @@ Estos filtros, escritos en python, nos permiten manipular y transformar nuestras
 
 A lo largo de este capítulo, utilizaremos el siguiente playbook para probar los diferentes filtros presentados:
 
-```
+```bash
 - name: Manipulating the data
   hosts: localhost
   gather_facts: false
@@ -78,7 +78,7 @@ A lo largo de este capítulo, utilizaremos el siguiente playbook para probar los
 
 El playbook se ejecutará de la siguiente manera:
 
-```
+```bash
 ansible-playbook play-filter.yml
 ```
 
@@ -90,7 +90,7 @@ Para conocer el tipo de un dato (el tipo en lenguaje python), hay que utilizar e
 
 Ejemplo:
 
-```
+```bash
 - name: Display the type of a variable
   debug:
     var: true_boolean|type_debug
@@ -98,7 +98,7 @@ Ejemplo:
 
 esto produce:
 
-```
+```bash
 TASK [Display the type of a variable] ******************************************************************
 ok: [localhost] => {
     "true_boolean|type_debug": "bool"
@@ -107,13 +107,13 @@ ok: [localhost] => {
 
 Es posible transformar un entero en una cadena:
 
-```
+```bash
 - name: Transforming a variable type
   debug:
     var: zero|string
 ```
 
-```
+```bash
 TASK [Transforming a variable type] ***************************************************************
 ok: [localhost] => {
     "zero|string": "0"
@@ -122,7 +122,7 @@ ok: [localhost] => {
 
 Convertir una cadena en un entero:
 
-```
+```bash
 - name: Transforming a variable type
   debug:
     var: zero_string|int
@@ -130,7 +130,7 @@ Convertir una cadena en un entero:
 
 o una variable en un booleano:
 
-```
+```bash
 - name: Display an integer as a boolean
   debug:
     var: non_zero | bool
@@ -151,7 +151,7 @@ o una variable en un booleano:
 
 Una cadena de caracteres se puede transformar a mayúsculas o minúsculas:
 
-```
+```bash
 - name: Lowercase a string of characters
   debug:
     var: whatever | lower
@@ -163,7 +163,7 @@ Una cadena de caracteres se puede transformar a mayúsculas o minúsculas:
 
 esto produce:
 
-```
+```bash
 TASK [Lowercase a string of characters] *****************************************************
 ok: [localhost] => {
     "whatever | lower": "it's false!"
@@ -179,7 +179,7 @@ El filtro `reemplazar` le permite sustituir unos caracteres por otros.
 
 En este ejemplo, eliminamos espacios o incluso sustituimos una palabra:
 
-```
+```bash
 - name: Replace a character in a string
   debug:
     var: whatever | replace(" ", "")
@@ -191,7 +191,7 @@ En este ejemplo, eliminamos espacios o incluso sustituimos una palabra:
 
 esto produce:
 
-```
+```bash
 TASK [Replace a character in a string] *****************************************************
 ok: [localhost] => {
     "whatever | replace(\" \", \"\")": "It'sfalse!"
@@ -205,14 +205,13 @@ ok: [localhost] => {
 
 El filtro `split` le permite dividir una cadena en una lista basada en un carácter:
 
-```
+```bash
 - name: Cutting a string of characters
   debug:
     var: whatever | split(" ", "")
 ```
 
-
-```
+```bash
 TASK [Cutting a string of characters] *****************************************************
 ok: [localhost] => {
     "whatever | split(\" \")": [
@@ -226,7 +225,7 @@ ok: [localhost] => {
 
 Es frecuente tener que unir los diferentes elementos de una lista en una única cadena. A continuación, podemos especificar un carácter o una cadena para insertar entre cada elemento.
 
-```
+```bash
 - name: Joining elements of a list
   debug:
     var: my_simple_list|join(",")
@@ -238,7 +237,7 @@ Es frecuente tener que unir los diferentes elementos de una lista en una única 
 
 esto produce:
 
-```
+```bash
 TASK [Joining elements of a list] *****************************************************************
 ok: [localhost] => {
     "my_simple_list|join(\",\")": "value_list_1,value_list_2,value_list_3"
@@ -257,7 +256,7 @@ Los filtros `dict2items` y `itemstodict`, son filtros más complejos de implemen
 
 Observe que es posible especificar el nombre de la clave y del valor a utilizar en la transformación.
 
-```
+```bash
 - name: Display a dictionary
   debug:
     var: my_dictionary
@@ -275,7 +274,7 @@ Observe que es posible especificar el nombre de la clave y del valor a utilizar 
     var: my_list | items2dict(key_name='element', value_name='value')
 ```
 
-```
+```bash
 TASK [Display a dictionary] *************************************************************************
 ok: [localhost] => {
     "my_dictionary": {
@@ -325,13 +324,13 @@ ok: [localhost] => {
 
 Es posible fusionar o filtrar datos de una o varias listas:
 
-```
+```bash
 - name: Merger of two lists
   debug:
     var: my_simple_list | union(my_simple_list_2)
 ```
 
-```
+```bash
 ok: [localhost] => {
     "my_simple_list | union(my_simple_list_2)": [
         "value_list_1",
@@ -345,13 +344,13 @@ ok: [localhost] => {
 
 Para mantener únicamente la intersección de las 2 listas (los valores presentes en las 2 listas):
 
-```
+```bash
 - name: Merger of two lists
   debug:
     var: my_simple_list | intersect(my_simple_list_2)
 ```
 
-```
+```bash
 TASK [Merger of two lists] *******************************************************************************
 ok: [localhost] => {
     "my_simple_list | intersect(my_simple_list_2)": [
@@ -362,13 +361,13 @@ ok: [localhost] => {
 
 O, por el contrario, mantener sólo la diferencia (los valores que no existen en la segunda lista):
 
-```
+```bash
 - name: Merger of two lists
   debug:
     var: my_simple_list | difference(my_simple_list_2)
 ```
 
-```
+```bash
 TASK [Merger of two lists] *******************************************************************************
 ok: [localhost] => {
     "my_simple_list | difference(my_simple_list_2)": [
@@ -380,7 +379,7 @@ ok: [localhost] => {
 
 Si su lista contiene valores que no son únicos, también es posible filtrarlos mediante el filtro `unique`.
 
-```
+```bash
 - name: Unique value in a list
   debug:
     var: my_simple_list | unique
@@ -390,7 +389,7 @@ Si su lista contiene valores que no son únicos, también es posible filtrarlos 
 
 Es posible que tenga que importar datos en formato json (desde una API, por ejemplo) o exportar datos en formato yaml o json.
 
-```
+```bash
 - name: Display a variable in yaml
   debug:
     var: my_list | to_nice_yaml(indent=4)
@@ -400,7 +399,7 @@ Es posible que tenga que importar datos en formato json (desde una API, por ejem
     var: my_list | to_nice_json(indent=4)
 ```
 
-```
+```bash
 TASK [Display a variable in yaml] ********************************************************************
 ok: [localhost] => {
     "my_list | to_nice_yaml(indent=4)": "-   element: element1\n    value: value1\n-   element: element2\n    value: value2\n"
@@ -418,13 +417,13 @@ Se encontrará rápidamente con errores en la ejecución de sus playbooks si no 
 
 Si no existe el valor de una variable, se puede ser sustituir por otro valor mediante el filtro `default`:
 
-```
+```bash
 - name: Default value
   debug:
     var: variablethatdoesnotexists | default(whatever)
 ```
 
-```
+```bash
 TASK [Default value] ********************************************************************************
 ok: [localhost] => {
     "variablethatdoesnotexists | default(whatever)": "It's false!"
@@ -433,13 +432,13 @@ ok: [localhost] => {
 
 Observe la presencia del apóstrofe `'` que debería estar protegido, por ejemplo, si utiliza el modulo `shell`:
 
-```
+```bash
 - name: Default value
   debug:
     var: variablethatdoesnotexists | default(whatever| quote)
 ```
 
-```
+```bash
 TASK [Default value] ********************************************************************************
 ok: [localhost] => {
     "variablethatdoesnotexists | default(whatever|quote)": "'It'\"'\"'s false!'"
@@ -448,7 +447,7 @@ ok: [localhost] => {
 
 Finalmente, si no existe una variable opcional en un módulo se puede ignorar utilizando con la palabra clave `omit` en el filtro `default`, lo que le ahorrará un error en tiempo de ejecución.
 
-```
+```bash
 - name: Add a new user
   ansible.builtin.user:
     name: "{{ user_name }}"
@@ -461,13 +460,13 @@ A veces es necesario utilizar una condición para asignar un valor a una variabl
 
 Esto se puede evitar utilizando el filtro `ternary`:
 
-```
+```bash
 - name: Default value
   debug:
     var: (user_name == 'antoine') | ternary('admin', 'normal_user')
 ```
 
-```
+```bash
 TASK [Default value] ********************************************************************************
 ok: [localhost] => {
     "(user_name == 'antoine') | ternary('admin', 'normal_user')": "admin"
@@ -476,8 +475,8 @@ ok: [localhost] => {
 
 ## Otros filtros
 
-  * `{{ 10000 | random }}`: Como su nombre indica, da un valor aleatorio.
-  * `{{ my_simple_list | first }}`: Extrae el primer elemento de la lista.
-  * `{{ my_simple_list | length }}`: Da la longitud (de una lista o una cadena).
-  * `{{ ip_list | ansible.netcommon.ipv4 }}`: Sólo muestra las IPs v4. Sin insistir en esto, si lo necesita, hay muchos filtros dedicados a la red.
-  * `{{ user_password | password_hash('sha512') }}`: Genera una contraseña con hash en sha512.
+* `{{ 10000 | random }}`: Como su nombre indica, da un valor aleatorio.
+* `{{ my_simple_list | first }}`: Extrae el primer elemento de la lista.
+* `{{ my_simple_list | length }}`: Da la longitud (de una lista o una cadena).
+* `{{ ip_list | ansible.netcommon.ipv4 }}`: Sólo muestra las IPs v4. Sin insistir en esto, si lo necesita, hay muchos filtros dedicados a la red.
+* `{{ user_password | password_hash('sha512') }}`: Genera una contraseña con hash en sha512.
