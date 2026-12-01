@@ -6,42 +6,42 @@ tested_with: 9.3
 tags:
   - web
   - proxy
-  - proxies
+  - proxys
 ---
 
 # Service Tor Onion
 
 ## Introduction
 
-[Tor](https://www.torproject.org/) est un service et un logiciel d'anonymat qui achemine le trafic via trois serveurs gérés par des bénévoles appelés relais. La conception à trois sauts `three-hop` vise à assurer la confidentialité en résistant aux tentatives de surveillance.
+[Tor](https://www.torproject.org/) is an anonymity service and software that routes traffic by way of three volunteer-run servers called relays. The three-hop design is to ensure privacy by resisting surveillance attempts.
 
 Une des caractéristiques de Tor est que vous pouvez exécuter des sites Web cachés et exclusifs à Tor appelés [services onion](https://community.torproject.org/onion-services/). Tout le trafic vers un service Onion est donc privé et crypté.
 
 ## Prérequis
 
-Les conditions suivantes sont indispensables pour utiliser cette procédure :
+Les conditions suivantes sont requises pour utiliser cette procédure :
 
-- La capacité d'exécuter des commandes en tant qu'utilisateur root ou d'utiliser `sudo` pour élever les privilèges
-- Maîtrise d'un éditeur de ligne de commande. L'auteur utilise ici `vi` ou `vim`, mais vous pouvez le remplacez par votre éditeur préféré
+- The ability to run commands as the root user or use `sudo` to elevate privileges
+- Connaissance d'un éditeur de ligne de commande. The author is using `vi` or `vim` here, but substitute in your favorite editor
 - Un serveur Web fonctionnant sur localhost, ou un autre port TCP/IP
 
-## Installation de `Tor`
+## Installation de Tor
 
-Pour installer Tor, vous devez d'abord installer EPEL (Extra Packages for Enterprise Linux) et exécuter les mises à jour :
+To install Tor, you need to first install the EPEL (Extra Packages for Enterprise Linux) and run updates:
 
 ```bash
 dnf -y install epel-release && dnf -y update
 ```
 
-Ensuite installez `Tor` :
+Ensuite installer Tor :
 
 ```bash
 dnf -y install tor
 ```
 
-## Configuration de `Tor`
+## Configuration de Tor
 
-Une fois les paquets installés, vous devez configurer Tor. L'auteur utilise `vi` pour cela, mais si vous préférez `nano` ou un autre éditeur, n'hésitez pas à le remplacer :
+Une fois les paquets installés, vous devez configurer Tor. The author uses `vi` for this, but if you prefer `nano` or something else, go ahead and substitute that in:
 
 ```bash
 vi /etc/tor/torrc
@@ -54,7 +54,7 @@ HiddenServiceDir /var/lib/tor/onion-site/
 HiddenServicePort 80 127.0.0.1:80
 ```
 
-### Regardons de plus près
+### Regarder de plus près
 
 - The "HiddenServiceDir" is the location of your onion service's hostname and cryptographic keys. You are storing these keys at `/var/lib/tor/onion-site/`
 - The "HiddenServicePort" is the port forwarding from your local server to the onion service. You are forwarding 127.0.0.1:80 to port 80 on our Tor-facing service
