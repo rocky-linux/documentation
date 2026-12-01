@@ -5,7 +5,7 @@ contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
   - formation
-  - script bash
+  - bash scripting
   - bash
 ---
 
