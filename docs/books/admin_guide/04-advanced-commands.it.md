@@ -455,7 +455,7 @@ Espande i file o le cartelle della directory in una struttura ad albero.
 | `-g`    | Visualizza il proprietario del gruppo di file o il numero GID |
 | `-p`    | Stampa le protezioni per ciascun file                         |
 
-Ad esempio:
+Per esempio:
 
 ```bash
 $ tree -hugp /etc/yum.repos.d/
