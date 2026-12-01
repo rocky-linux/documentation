@@ -129,7 +129,7 @@ Successivamente, è necessario aggiungere i percorsi dei file dell'autorità di 
 
 Copiare e incollare i percorsi dei file delle chiavi e dei certificati alle righe 78-80:
 
-!!! Note
+!!! Note "Nota"
 
 ```
 In Vim, è possibile aggiungere numeri di riga alla modifica in corso con `:set nu`
