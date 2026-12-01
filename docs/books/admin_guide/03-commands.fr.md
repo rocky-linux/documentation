@@ -688,7 +688,7 @@ rm [-f] [-r] file [file] [...]
 | `-i`    | Demande de confirmation de la suppression.                    |
 | `-r`    | Supprime récursivement un répertoire et ses sous-répertoires. |
 
-!!! note "Remarque "
+!!! note "Remarque"
 
     La commande `rm` en elle-même ne demande pas de confirmation lors de la suppression de fichiers. Cependant avec une distribution RedHat/CentOS, `rm` demande une confirmation de suppression car la commande `rm` y est un alias de la commande `rm -i`. Ne soyez pas surpris sur une autre distribution, type Debian par exemple, de ne pas obtenir de demande de confirmation.
 
@@ -939,7 +939,7 @@ La commande `head` affiche le début d’un fichier.
 head [-n x] file
 ```
 
-| Option | Description                                 |
+| Option | Observation                                 |
 | ------ | ------------------------------------------- |
 | `-n x` | Affiche les `x` premières lignes du fichier |
 
@@ -953,7 +953,7 @@ La commande `tail` affiche la fin d’un fichier.
 tail [-f] [-n x] file
 ```
 
-| Option | Description                                        |
+| Option | Observation                                        |
 | ------ | -------------------------------------------------- |
 | `-n x` | Affiche les `x` dernières lignes du fichier        |
 | `-f`   | Affiche les modifications du fichier en temps réel |
@@ -989,7 +989,7 @@ root:x:0:0:root:/root:/bin/bash
 adm:x:3:4:adm:/var/adm/:/sbin/nologin
 ```
 
-| Option    | Description                                                                                                                                                                          |
+| Option    | Observation                                                                                                                                                                          |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `-k`      | Spécifier les colonnes à séparer. Vous pouvez spécifier plusieurs colonnes                                                                                                           |
 | `-n`      | Demande un tri numérique.                                                                                                                                                            |
@@ -1109,7 +1109,7 @@ La commande `wc` compte le nombre de lignes, mots et/ou octets d’un fichier.
 wc [-l] [-m] [-w] file [files]
 ```
 
-| Option | Description                     |
+| Option | Observation                     |
 | ------ | ------------------------------- |
 | `-c`   | Compte le nombre d’octets.      |
 | `-m`   | Compte le nombre de caractères. |
@@ -1130,7 +1130,7 @@ Les options de la commande `find` étant très nombreuses, il est préférable d
 
 Si le répertoire de recherche n’est pas précisé, la commande `find` cherchera à partir du répertoire courant.
 
-| Option              | Description                                     |
+| Option              | Observation                                     |
 | ------------------- | ----------------------------------------------- |
 | `-perm permissions` | Recherche des fichiers selon leurs permissions. |
 | `-size size`        | Recherche des fichiers selon leur taille.       |
@@ -1179,7 +1179,7 @@ $ whereis -b ls
 ls: /bin/ls
 ```
 
-| Option | Description                            |
+| Option | Observation                            |
 | ------ | -------------------------------------- |
 | `-b`   | Ne recherche que le fichier binaire.   |
 | `-m`   | Ne recherche que les pages de manuel.  |
@@ -1200,7 +1200,7 @@ $ grep -w "root:" /etc/passwd
 root:x:0:0:root:/root:/bin/bash
 ```
 
-| Option | Description                                            |
+| Option | Observation                                            |
 | ------ | ------------------------------------------------------ |
 | `-i`   | Ignore la casse de la chaîne de caractères recherchée. |
 | `-v`   | Exclut les lignes contenant la chaîne de caractère.    |
@@ -1215,7 +1215,7 @@ La commande `grep` retourne la ligne complète comprenant la chaîne de caractè
     grep -w "^root" /etc/passwd
     ```
 
-!!! note "Remarque "
+!!! note "Remarque"
 
     Cette commande est très puissante et il est fortement conseillé de consulter son manuel. Elle a de nombreux dérivés.
 
@@ -1261,7 +1261,7 @@ $ find /home -name "test[123]*"
 /home/rockstar/test362
 ```
 
-!!! note "Remarque "
+!!! note "Remarque"
 
     Prendre soin de toujours encadrer les mots contenant des métacaractères par des `"` pour éviter qu’ils soient remplacés par le nom des fichiers qui répondraient aux critères.
 
@@ -1296,7 +1296,7 @@ Il est possible de rediriger le flux d’entrée depuis un autre fichier avec le
 ftp -in serverftp << ftp-commands.txt
 ```
 
-!!! note "Remarque "
+!!! note "Remarque"
 
     Seules les commandes demandant une saisie au clavier pourront gérer la redirection d’entrée.
 
