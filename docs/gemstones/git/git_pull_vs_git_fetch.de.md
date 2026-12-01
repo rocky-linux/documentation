@@ -58,12 +58,12 @@ Es ist nützlich, um Ihren lokalen Zweig schnell mit Änderungen aus dem Remote-
 ## Zusätzliche Anmerkungen
 
 - **Verwenden Sie `git fetch`**:
-  \-- Wenn Sie Änderungen vor dem Zusammenführen überprüfen müssen.
-  – Um unerwünschte Änderungen oder Konflikte in Ihrem lokalen Branch zu vermeiden.
+\-- Wenn Sie Änderungen vor dem Zusammenführen überprüfen müssen.
+– Um unerwünschte Änderungen oder Konflikte in Ihrem lokalen Branch zu vermeiden.
 
 - **Verwenden Sie `git pull`**:
-  \-- Wenn Sie Ihren lokalen Branch mit den neuesten Commits aktualisieren möchten.
-  – Für schnelle, unkomplizierte Updates, ohne dass Änderungen vorher überprüft werden müssen.
+\-- Wenn Sie Ihren lokalen Branch mit den neuesten Commits aktualisieren möchten.
+– Für schnelle, unkomplizierte Updates, ohne dass Änderungen vorher überprüft werden müssen.
 
 ## Zusammenfassung
 
