@@ -69,7 +69,7 @@ Da qui, si può iniziare a inserire i file HTML nella directory `/usr/share/ngin
 
 ## Configurare il Firewall
 
-!!! Note
+!!! Note "Nota"
 
     Se si sta installando Nginx su un contenitore come LXD/LXC o Docker, si può saltare questa parte per ora. Il firewall deve essere gestito dal sistema operativo host.
 
@@ -111,7 +111,7 @@ Queste configurazioni non avranno effetto finché non si forza l'applicazione. P
 sudo firewall-cmd --reload
 ```
 
-!!! Note
+!!! Note "Nota"
 
     Ora, c'è una piccolissima possibilità che questo non funzioni. In quei rari casi, fate in modo che `firewalld` esegua i vostri comandi con il vecchio metodo “spegnere e riaccendere”.
 
@@ -225,7 +225,7 @@ Quindi, riavviare il server in modo soft con:
 sudo systemctl reload nginx
 ```
 
-!!! Note
+!!! Note "Nota"
 
     Nel caso improbabile in cui il riavvio soft non funzioni, date una spinta a `nginx` con:
 
