@@ -12,7 +12,7 @@ update: 26-Jan-2022
 
 이 스크립트의 이름은 `keygen.sh`와 같이 마음에 드는 대로 지정하고, 스크립트를 실행 가능한 상태로 만들고 (`chmod +x scriptname`), 예를 들어 /usr/local/sbin과 같이 경로에 있는 디렉터리에 배치합니다.
 
-```
+```bash
 #!/bin/bash
 if [ $1 ]
 then
