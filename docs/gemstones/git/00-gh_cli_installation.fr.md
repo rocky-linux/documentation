@@ -35,14 +35,14 @@ Les utilisateurs ont besoin d’un moyen pratique pour interagir avec GitHub san
    ```
 
 2. **Vérifier l'installation** :
-   Assurez-vous que `gh` est correctement installé. Tapez la commande suivante :
+   Assurez-vous que `gh` est correctement installé. Entrez la commande suivante :
 
    ```bash
    gh --version
    ```
 
 3. **Authentification avec GitHub** :
-   Connectez-vous à votre compte GitHub. Tapez la commande suivante :
+   Connectez-vous à votre compte GitHub. Entrez la commande suivante :
 
    ```bash
    gh auth login
