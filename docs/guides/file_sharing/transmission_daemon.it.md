@@ -1,7 +1,7 @@
 ---
 title: Trasmissione BitTorrent Seedbox
 author: Neel Chauhan
-contributors: Steven Spencer, Ganna Zhyrnova
+contributors: Steven Spencer, Franco Colussi
 tested_with: 9.4
 tags:
   - file transfer
