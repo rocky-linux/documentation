@@ -1,7 +1,7 @@
 ---
 title: NvChad UI
 author: Franco Colussi
-contributors: Steven Spencer, Ganna Zhyrnova
+contributors: Steven Spencer, Franco Colussi
 tested: 8.6, 9.0
 tags:
   - nvchad
