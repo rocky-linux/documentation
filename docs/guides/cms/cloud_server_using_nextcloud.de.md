@@ -254,7 +254,7 @@ ODER
 mv * /var/www/sub-domains/com.yourdomain.nextcloud/html/
 ```
 
-Der nächste Schritt besteht darin, sicherzustellen, dass `apache` Eigentümer des Verzeichnisses ist. So gehen Sie vor:
+Der nächste Schritt besteht darin, sicherzustellen, dass `apache` Eigentümer des Verzeichnisses ist. Zum Beispiel:
 
 ```bash
 chown -Rf apache.apache /var/www/sub-domains/com.yourdomain.nextcloud/html
