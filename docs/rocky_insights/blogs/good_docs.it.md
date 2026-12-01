@@ -1,7 +1,7 @@
 ---
 title: Good Docs - Il punto di vista di un traduttore
 author: Ganna Zhyrnova
-contributors: Steven Spencer
+contributors: Spencer Steven
 ---
 
 ## Introduzione
@@ -67,7 +67,7 @@ Per saperne di più sull'uso della forma attiva e sulla sua importanza, si veda 
 
 Se la documentazione contiene passaggi specifici, separateli l'uno dall'altro.
 
-Ad esempio:
+Per esempio:
 
 Passo 1 - Accedere alla sezione
 Passo 2 - Fare clic sul pulsante
