@@ -17,7 +17,7 @@ In Git, you can use the **.gitignore** file to ignore which files or directories
 * The **.gitignore** file can exist in multiple directories. For example:
 
     - Stored in the root directory of the project directory
-    - Stored in a subdirectories of the project directory
+    - Stored in subdirectories of the project directory
     - Stored in the current user's home directory
 
     Git checks for ignoring rules (pattern matching) from multiple sources, which involves the priority issue of ignoring rules, which will be introduced later.
@@ -31,7 +31,7 @@ In Git, you can use the **.gitignore** file to ignore which files or directories
 
     - `[a-zA-Z]` - Match any single letter character within the range
     - `[0-9]` - Match any numeric character
-    - `[!a-zA-Z]` - Match a single non letter character within the range
+    - `[!a-zA-Z]` - Match a single non-letter character within the range
 
 * `**` has multiple special meanings, as follows:
 

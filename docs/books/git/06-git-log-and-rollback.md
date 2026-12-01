@@ -23,7 +23,7 @@ It should be noted that in different open-source communities or technical docume
 * object ID (OID) - Developers often use this name when researching and learning Git source code
 * object name - Commonly used in Git official documentation
 
-The commit ID outputs a 40 bit hexadecimal string through Git's internal algorithm, such as `cf2711224e65d372584f66b0aaab2aaa3ab14c01`. In daily use, Git also allows the use of the first 7 or more characters as a short ID to reference a single commit.
+The commit ID outputs a 40 digits hexadecimal string (corresponding to a 160 bit value) through Git's internal algorithm, such as `cf2711224e65d372584f66b0aaab2aaa3ab14c01`. In daily use, Git also allows the use of the first 7 or more characters as a short ID to reference a single commit.
 
 ```
 PS > cd E:\git-test\
@@ -82,7 +82,7 @@ Common options include:
     * `--regexp-ignore-case` - Ignore case in regular expressions
     * `-E` - Enable extended regular expressions (ERE)
 
-    By default, the `-- author=<pattern>` option uses BRE (basic regular expression). To use ERE (extended regular expression), add the `-E` option.
+    By default, the `--author=<pattern>` option uses BRE (basic regular expression). To use ERE (extended regular expression), add the `-E` option.
 
 4. **According to the commit information**
 
@@ -305,6 +305,6 @@ In Git's underlying principles, the core is ‌HEAD‌, which functions like a �
     HEAD points to a new branch pointer, which in turn points to the latest commit. At this point, HEAD still indirectly points to the latest commit record through the branch pointer.
 
 
-**Q: In the above example, a version rollback operation was performed, but after executing the `git reflog` command, what do the "HAED@{1}" and "HEAD@{2}" in the output information mean?**
+**Q: In the above example, a version rollback operation was performed, but after executing the `git reflog` command, what do the "HEAD@{1}" and "HEAD@{2}" in the output information mean?**
 
 The number represents the last position where the dynamic pointer moved. 0 represents the current position of the dynamic pointer, 1 represents the previous position pointed to by the dynamic pointer, and so on.
