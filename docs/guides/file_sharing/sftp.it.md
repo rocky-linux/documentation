@@ -124,7 +124,7 @@ You need two sites created. Si creeranno le configurazioni in `/etc/httpd/sites-
 vi /etc/httpd/sites-available/com.site1
 ```
 
-!!! note "Nota"
+!!! note
 
     L'esempio utilizza solo il protocollo HTTP. Qualsiasi sito web reale avrebbe bisogno della configurazione del protocollo HTTPS, dei certificati SSL/TLS e possibilmente di altro ancora.
 
