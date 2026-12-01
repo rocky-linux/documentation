@@ -7,7 +7,7 @@ tags:
   - dns
 ---
 
-Eine Alternative zu BIND, [Knot DNS](https://www.knot-dns.cz/), ist ein moderner, rein autoritativer DNS-Server, der von der tschechischen Domain-Registrierung [CZ.NIC](https://www.nic.cz/) verwaltet wird.
+Eine Alternative zu BIND ist [Knot DNS](https://www.knot-dns.cz/), ein moderner, ausschließlich autoritativer DNS-Server, der von der tschechischen Domainregistrierungsstelle [CZ.NIC](https://www.nic.cz/) betrieben wird.
 
 ## Voraussetzungen
 
@@ -17,7 +17,7 @@ Eine Alternative zu BIND, [Knot DNS](https://www.knot-dns.cz/), ist ein moderner
 
 ## Einleitung
 
-Externe oder öffentliche DNS-Server werden im Internet verwendet, um Hostnamen IP-Adressen zuzuordnen und im Falle von PTR (bekannt als "pointer" oder "reverse") Records, um die IP dem Hostnamen zuzuordnen. Das ist ein wesentlicher Teil des Internets. Es sorgt dafür, dass Ihr Mailserver, Webserver, FTP-Server oder viele andere Server und Dienste wie erwartet funktionieren, egal wo Sie sich befinden.
+Externe oder öffentliche DNS-Server ordnen Hostnamen IP-Adressen zu und im Falle von PTR-Einträgen (bekannt als „Pointer“- oder „Reverse“-Einträge) ordnen sie die IP-Adressen dem Hostnamen zu. Das ist ein wesentlicher Teil des Internets. Es sorgt dafür, dass Ihr Mailserver, Webserver, FTP-Server oder viele andere Server und Dienste wie erwartet funktionieren, egal wo Sie sich befinden.
 
 ## Installation und Aktivierung von `Knot`
 
