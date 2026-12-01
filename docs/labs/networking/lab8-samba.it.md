@@ -51,7 +51,7 @@ Gli esercizi di questo laboratorio si concentrano sulla configurazione di Samba 
 
 #### Configurazione di Samba
 
-1. Creare una directory denominata samba-share sotto la cartella /tmp da condividere. Digitare:
+1. Creare una directory denominata samba-share sotto la cartella /tmp da condividere. Digita:
 
    ```bash
    mkdir /tmp/samba-share
@@ -94,13 +94,13 @@ Questo esercizio mostra come creare utenti Samba e impostare le credenziali di a
 
 #### Per creare un utente Samba e una password Samba
 
-1. Per prima cosa, creare un normale utente di sistema chiamato sambarockstar. Digitare:
+1. Per prima cosa, creare un normale utente di sistema chiamato sambarockstar. Digita:
 
    ```bash
    sudo useradd sambarockstar
    ```
 
-2. Verificare che l'utente sia stato creato correttamente. Digitare:
+2. Verificare che l'utente sia stato creato correttamente. Digita:
    ```bash
    id sambarockstar
    ```
@@ -147,7 +147,7 @@ In questo esercizio, proveremo ad accedere alla nuova condivisione Samba dallo s
    sudo mount -t cifs //localhost/Shared ~/samba-client -o user=sambarockstar
    ```
 
-2. Usare il comando `mount` per elencare tutti i file system di tipo CIFS montati. Digitare:
+2. Usare il comando `mount` per elencare tutti i file system di tipo CIFS montati. Digita:
    ```bash
    mount -t cifs
    ```
@@ -157,7 +157,7 @@ In questo esercizio, proveremo ad accedere alla nuova condivisione Samba dallo s
    ...<SNIP>...
    ```
 
-3. Allo stesso modo, utilizzare il comando `df` per verificare che la condivisione montata sia disponibile. Digitare:
+3. Allo stesso modo, utilizzare il comando `df` per verificare che la condivisione montata sia disponibile. Digita:
 
    ```bash
    df -t cifs
@@ -170,7 +170,7 @@ In questo esercizio, proveremo ad accedere alla nuova condivisione Samba dallo s
    //localhost/Shared  73364480 17524224  55840256  24% ~/samba-client
    ```
 
-4. Quindi, elencare il contenuto della condivisione montata. Digitare:
+4. Quindi, elencare il contenuto della condivisione montata. Digita:
 
    ```bash
    ls ~/samba-client
@@ -214,18 +214,18 @@ Questo esercizio illustra come limitare l'accesso alle condivisioni Samba tramit
 
 #### Per creare un nuovo gruppo per l'utente Samba
 
-1. Usare l'utilità groupadd per creare un nuovo gruppo di sistema chiamato rockstars. Nel nostro esempio utilizzeremo questo gruppo per ospitare gli utenti del sistema che possono accedere a una determinata risorsa. Digitare:
+1. Usare l'utilità groupadd per creare un nuovo gruppo di sistema chiamato rockstars. Nel nostro esempio utilizzeremo questo gruppo per ospitare gli utenti del sistema che possono accedere a una determinata risorsa. Digita:
    ```bash
    sudo groupadd rockstars
    ```
-2. Aggiungere al gruppo un utente di sistema/Samba esistente. Digitare:
+2. Aggiungere al gruppo un utente di sistema/Samba esistente. Digita:
    ```bash
    sudo usermod -aG rockstars sambarockstar
    ```
 
 #### Per configurare gli utenti autorizzati nella configurazione di Samba
 
-1. Utilizzare l'utilità sed per aggiungere nuovi parametri utente validi alla definizione di condivisione nel file di configurazione di Samba. Digitare:
+1. Utilizzare l'utilità sed per aggiungere nuovi parametri utente validi alla definizione di condivisione nel file di configurazione di Samba. Digita:
    ```bash
    sudo sed -i '/\[Shared\]/a valid users = @sambagroup' /etc/samba/smb.conf
    ```
