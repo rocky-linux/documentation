@@ -1,7 +1,7 @@
 ---
 title: Anteprima Markdown
 author: Franco Colussi
-contributors: Steven Spencer, Ganna Zhyrnova
+contributors: Steven Spencer, Franco Colussi
 tested_with: 8.7, 9.2
 tags:
   - nvchad
