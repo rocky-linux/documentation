@@ -355,7 +355,7 @@ linux-<kernel.version>.tar.bz2    (or  linux-<kernel.version>.tar.gz)
     sudo make  O=~/build/kernel -j $(nproc)
     ```
 
-    Вихід:
+    Вихід
 
     ```bash
     make[1]: Entering directory '/root/build/kernel'
