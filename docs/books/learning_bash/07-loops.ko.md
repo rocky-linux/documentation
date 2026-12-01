@@ -1,7 +1,7 @@
 ---
 title: Bash - 루프
 author: Antoine Le Morvan
-contributors: Steven Spencer
+contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
   - 교육
@@ -45,7 +45,7 @@ bash 셸에서는 **루프**를 사용할 수 있습니다. 이러한 구조를 
 
 조건부 루프 구조 `while`의 구문:
 
-```
+```bash
 while command
 do
   command if $? = 0
@@ -54,7 +54,7 @@ done
 
 `while` 조건 구조를 사용하는 예:
 
-```
+```bash
 while [[ -e /etc/passwd ]]
 do
   echo "The file exists"
@@ -77,13 +77,13 @@ done
 
 `exit` 명령의 구문:
 
-```
+```bash
 exit [n]
 ```
 
 `exit` 명령의 구문은 다음과 같습니다:
 
-```
+```bash
 bash #  "exit 1" 후에 연결이 끊어지는 것을 피하기 위해
 exit 1
 echo $?
@@ -98,7 +98,7 @@ echo $?
 
 `continue` 명령은 `done` 다음의 첫 번째 명령으로 돌아가 반복문을 다시 시작합니다.
 
-```
+```bash
 while [[ -d / ]]                                                   INT ✘  17s 
 do
   echo "Do you want to continue? (yes/no)"
@@ -112,7 +112,7 @@ done
 
 `true` 명령은 항상 `true`를 반환하고 `false` 명령은 항상 `false`를 반환합니다.
 
-```
+```bash
 true
 echo $?
 0
@@ -125,7 +125,7 @@ echo $?
 
 예시:
 
-```
+```bash
 while true
 do
   echo "Do you want to continue? (yes/no)"
@@ -145,7 +145,7 @@ done
 
 조건부 루프 구조 `until`의 구문은 다음과 같습니다:
 
-```
+```bash
 until command
 do
   command if $? != 0
@@ -154,7 +154,7 @@ done
 
 조건부 루프 구조 `until`의 사용 예제:
 
-```
+```bash
 until [[ -e test_until ]]
 do
   echo "The file does not exist"
@@ -181,7 +181,7 @@ done
 
 조건부 반복문 구조 `select`의 구문은 다음과 같습니다:
 
-```
+```bash
 PS3="Your choice:"
 select variable in var1 var2 var3
 do
@@ -191,7 +191,7 @@ done
 
 조건부 반복문 구조 `select` 사용의 예:
 
-```
+```bash
 PS3="Your choice: "
 select choice in coffee tea chocolate
 do
@@ -201,7 +201,7 @@ done
 
 이 스크립트를 실행하면 다음과 같이 나타납니다:
 
-```
+```text
 1) Coffee
 2) Tea
 3) Chocolate
@@ -216,7 +216,7 @@ The `for` / `do` / `done`  구조는 리스트의 첫 번째 요소를 `for` 다
 
 리스트 값에 대한 반복문 구조의 구문은 다음과 같습니다:
 
-```
+```bash
 for variable in list
 do
   commands
@@ -225,7 +225,7 @@ done
 
 반복문 구조 `for`의 사용 예제:
 
-```
+```bash
 for file in /home /etc/passwd /root/fic.txt
 do
   file $file
@@ -239,7 +239,7 @@ done
 
 이는 디렉토리의 파일일 수도 있습니다. 이 경우 변수는 파일 이름에 포함된 각 단어를 값으로 사용합니다:
 
-```
+```bash
 for file in $(ls -d /tmp/*)
 do
   echo $file
@@ -248,7 +248,7 @@ done
 
 파일일 수도 있습니다. 이 경우 변수는 탐색하는 파일에 포함된 각 단어를 값으로 사용합니다. 파일의 시작부터 끝까지:
 
-```
+```bash
 cat my_file.txt
 first line
 second line
@@ -264,7 +264,7 @@ line
 
 파일을 한 줄씩 읽으려면 `IFS` 환경 변수의 값을 수정해야 합니다.
 
-```
+```bash
 IFS=$'\t\n'
 for LINE in $(cat my_file.txt); do echo $LINE; done
 first line
