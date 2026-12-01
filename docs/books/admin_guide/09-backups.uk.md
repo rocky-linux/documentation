@@ -138,7 +138,7 @@ title: Резервне копіювання і відновлення
 * використовувані опції;
 * дата.
 
-!!! Tip "Порада"
+!!! tip "Порада"
 
     Ім’я резервної копії має бути чітким.
 
@@ -243,7 +243,7 @@ tar c[vf] [device] [file(s)]
 | `v`      | Відображає назву оброблених файлів.             |
 | `f`      | Дозволяє вказати назву резервної копії (носій). |
 
-!!! Tip "Порада"
+!!! tip "Порада"
 
     Дефіс (`-`) перед `tar` не потрібен!
 
@@ -255,7 +255,7 @@ tar c[vf] [device] [file(s)]
 tar c[vf]P [device] [file(s)]
 ```
 
-Приклади:
+Приклад:
 
 ```bash
 [root]# tar cvfP /backups/home.133.P.tar /home/
@@ -406,7 +406,7 @@ tar cvfW file_name.tar dir/
 tar vfd file_name.tar dir/
 ```
 
-!!! Tip "Порада"
+!!! tip "Порада"
 
     Додавши другий `v` до попереднього ключа, ви отримаєте список заархівованих файлів, а також відмінності між заархівованими файлами та файлами, присутніми у файловій системі.
 
@@ -483,7 +483,7 @@ tar xvfz backup.tar.gz
 tar xvfj backup.tar.bz2
 ```
 
-!!! Tip "Порада"
+!!! tip "Порада"
 
     Щоб видобути або отримати список вмісту резервної копії, немає необхідності згадувати алгоритм стиснення, який використовується для створення резервної копії. Тобто `tar xvf` еквівалентний `tar xvfj`, щоб витягнути вміст, а `tar tvf` еквівалентний `tar tvfj`, щоб отримати список.
 
@@ -589,7 +589,7 @@ tar xvf backup.tar --wildcards '*.conf'
 [files command |] cpio {-o| --create} [-options] [< file-list] [> device]
 ```
 
-Приклади:
+Приклад:
 
 З перенаправленням виводу `cpio`:
 
@@ -649,7 +649,7 @@ find /etc | cpio -o > /backups/etc.A.cpio
 [files command |] cpio {-o| --create} -A [-options] [< fic-list] {F| > device}
 ```
 
-Приклади:
+Приклад:
 
 ```bash
 find /etc/shadow | cpio -o -AF SystemFiles.A.cpio
@@ -693,7 +693,7 @@ find /etc | cpio –o | gzip > /backups/etc.A.cpio.gz
 cpio -t [-options] [< fic-list]
 ```
 
-Приклади:
+Приклад:
 
 ```bash
 cpio -tv < /backups/etc.152.cpio | less
@@ -716,7 +716,7 @@ cpio -tv < /backups/etc.152.cpio | less
 cpio {-i| --extract} [-E file] [-options] [< device]
 ```
 
-Приклади:
+Приклад:
 
 ```bash
 cpio -iv < /backups/etc.152.cpio | less
@@ -760,7 +760,7 @@ cpio –iuvF home.A.cpio
 cpio --no-absolute-filenames -divuF home.A.cpio
 ```
 
-!!! Tip "Порада"
+!!! tip "Порада"
 
     Створення каталогів, можливо, необхідне, тому використовується опція `d`
 
@@ -801,7 +801,7 @@ rm -f tmp
 gzip [options] [file ...]
 ```
 
-Приклади:
+Приклад:
 
 ```bash
 $ gzip usr.tar
@@ -823,7 +823,7 @@ usr.tar.gz
 bzip2 [options] [file ...]
 ```
 
-Приклади:
+Приклад:
 
 ```bash
 $ bzip2 usr.cpio
@@ -845,7 +845,7 @@ usr.cpio.bz2
 gunzip [options] [file ...]
 ```
 
-Приклади:
+Приклад:
 
 ```bash
 $ gunzip usr.tar.gz
@@ -872,7 +872,7 @@ usr.tar
 bzip2 [options] [file ...]
 ```
 
-Приклади:
+Приклад:
 
 ```bash
 $ bunzip2 usr.cpio.bz2
