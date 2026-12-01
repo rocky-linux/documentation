@@ -5,14 +5,14 @@ contributors: Ganna Zhyrnova
 tested_with: 9.4
 tags:
   - incus
-  - estación de trabajo
+  - workstation
 ---
 
 # Appendix A - workstation setup
 
 While not part of the chapters for an Incus Server, this procedure will help those who want to have a lab environment or semi-permanent OS and application running on a Rocky Linux workstation or notebook.
 
-## Prerrequisitos
+## Prerequisitos
 
 - comfortable at the command line
 - able to use a command line editor, such as `vi` or `nano` fluently
@@ -116,7 +116,7 @@ Would you like stale cached images to be updated automatically? (yes/no) [defaul
 Would you like a YAML "incus admin init" preseed to be printed? (yes/no) [default=no]:
 ```
 
-## User privileges
+## Privilegios de usuario
 
 The next thing you need to do is to add your user to the `incus-admin` group. Again, you will need to use `sudo` or be root for this:
 
@@ -175,7 +175,7 @@ From this point, you can use the chapters from our "Incus Production Server" to 
 - [Chapter 6 - Profiles](06-profiles.md)
 - [Chapter 8 - Container Snapshots](08-snapshots.md)
 
-## Más lectura
+## More reading
 
 - [Official Incus Overview and Documentation](https://linuxcontainers.org/incus/docs/main/)
 
