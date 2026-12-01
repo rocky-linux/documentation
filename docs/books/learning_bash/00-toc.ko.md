@@ -1,7 +1,7 @@
 ---
 title: Rocky와 함께 배우는 Bash
 author: Antoine Le Morvan
-contributors: Steven Spencer
+contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
   - 교육
