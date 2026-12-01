@@ -228,7 +228,7 @@ cf27112 (HEAD -> master) HEAD@{3}: commit (amend): rename
 
 ## HEAD dynamic pointer
 
-In Git's underlying principles, the core is ‌HEAD‌, which functions like a ‌dynamic pointer‌. When the user is in the current branch, HEAD indirectly points to the latest commit record through the branch pointer.
+In Git's underlying principles, the core is HEAD, which functions like a dynamic pointer. When the user is in the current branch, HEAD indirectly points to the latest commit record through the branch pointer.
 
 1. **Normal situation (HEAD indirectly points to the latest commit record through branch pointer)**
 
@@ -303,7 +303,6 @@ In Git's underlying principles, the core is ‌HEAD‌, which functions like a �
 3. **Switch to new branch**
 
     HEAD points to a new branch pointer, which in turn points to the latest commit. At this point, HEAD still indirectly points to the latest commit record through the branch pointer.
-
 
 **Q: In the above example, a version rollback operation was performed, but after executing the `git reflog` command, what do the "HEAD@{1}" and "HEAD@{2}" in the output information mean?**
 
