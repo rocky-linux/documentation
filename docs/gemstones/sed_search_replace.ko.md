@@ -53,7 +53,7 @@ author: Steven Spencer
 
 다음으로 이 `phpfiles.txt`를 사용할 스크립트를 생성합니다:
 
-```
+```bash
 #!/bin/bash
 
 for file in `cat phpfiles.txt`
@@ -61,6 +61,7 @@ do
         sed -i.bak 's|search_for/with_slash|replace_string|g' $file
 done
 ```
+
 이 스크립트는 `phpfiles.txt`에서 생성된 모든 파일을 반복하고 각 파일의 백업을 만들며 검색 및 대체 문자열을 전역적으로 실행합니다. 변경 사항이 원하는 대로 확인되면 모든 백업 파일을 삭제할 수 있습니다.
 
 ## 기타 참고 자료와 예시
