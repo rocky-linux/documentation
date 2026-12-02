@@ -29,7 +29,7 @@ sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 
 ## Démarrer et activer Docker (`dockerd`)
 
-Utilisez `systemctl` pour configurer Docker afin qu'il soit lancé automatiquement au redémarrage et démarrez-le en même temps maintenant. Entrez la commande suivante :
+Utilisez `systemctl` pour configurer Docker afin qu'il soit lancé automatiquement au redémarrage et démarrez-le en même temps maintenant. Pour ce faire tapez la commande suivante :
 
 ```bash
 sudo systemctl --now enable docker
@@ -41,7 +41,7 @@ Ajoutez un utilisateur non root au groupe `docker` pour permettre à l'utilisate
 
 Il s'agit d'une étape facultative, mais elle peut s'avérer pratique si vous êtes l'utilisateur principal du système ou si vous souhaitez autoriser plusieurs utilisateurs à gérer Docker sans leur accorder les permissions `sudo`.
 
-Entrez la commande suivante :
+Pour ce faire tapez la commande suivante :
 
 ```bash
 # Add the current user
