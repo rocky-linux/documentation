@@ -165,7 +165,7 @@ error_log = /var/log/php-fpm/error.log
 daemonize = yes
 ```
 
-!!! Note "Nota"
+!!! Note
 
 ```
 I file di configurazione di php-fpm sono ampiamente commentati. Andate a dare un'occhiata!
@@ -216,7 +216,7 @@ O con un socket UNIX:
 
 `listen = /run/php-fpm/www.sock`.
 
-!!! Note "Nota"
+!!! Note
 
 ```
 L'utilizzo di un socket quando il server web e il server PHP si trovano sulla stessa macchina elimina il livello TCP/IP, ottimizzando le prestazioni.
@@ -259,7 +259,7 @@ Per impostazione predefinita, il valore di `pm.max_requests` è 0, il che signif
 
 Una terza modalità di funzionamento è la modalità `ondemand`. Questa modalità avvia un processo solo quando riceve una richiesta. Non è una modalità ottimale per i siti con forti influenze ed è riservata a esigenze specifiche (siti con richieste deboli, backend gestionale, ecc.).
 
-!!! Note "Nota"
+!!! Note
 
 ```
 La configurazione della modalità operativa PHP-FPM è essenziale per garantire il funzionamento ottimale del tuo server web.
@@ -449,13 +449,13 @@ Dove:
 
 Per configurare l'opcache, fare riferimento a una pagina `info.php` (compresa la `phpinfo();`) (si vedano, per esempio, i valori di `Cached scripts` e `Cached strings`).
 
-!!! Note "Nota"
+!!! Note
 
 ```
 Ad ogni nuova implementazione di codice, sarà necessario svuotare l'opcache (ad esempio riavviando il processo php-fpm).
 ```
 
-!!! Note "Nota"
+!!! Note
 
 ```
 Non sottovalutate l'aumento di velocità che si può ottenere impostando e configurando correttamente l'opcache.
