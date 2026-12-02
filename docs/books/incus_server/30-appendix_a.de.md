@@ -1,11 +1,11 @@
 ---
-title: Anhang A - Workstation-Setup
+title: Appendix A - Workstation Setup
 author: Steven Spencer
 contributors: Ganna Zhyrnova
 tested_with: 9.4
 tags:
   - incus
-  - Workstation
+  - workstation
 ---
 
 # Anhang A – Workstation-Setup
@@ -21,7 +21,7 @@ Obwohl dies nicht Teil der Kapitel für einen Incus-Server ist, wird dieses Verf
 
 ## Installation
 
-From the command line, install the EPEL repository:
+Installieren Sie das EPEL-Repository über die Befehlszeile:
 
 ```bash
 sudo dnf install epel-release -y
@@ -73,7 +73,7 @@ Do you want to configure a new storage pool? (yes/no) [default=yes]: yes
 Name of the new storage pool [default=default]: storage
 ```
 
-Optionally, you can accept the default.
+Jetzt können Sie die Default-Einstellung verwenden.
 
 ```text
 Name of the storage backend to use (btrfs, dir, lvm, ceph) [default=btrfs]: dir
@@ -109,7 +109,7 @@ Trust password for new clients:
 Again:
 ```
 
-Mit diesem Trust-Passwort stellen Sie die Verbindung zum bzw. vom Snapshot-Server her. Setzen Sie es mit etwas ein, das in Ihrer Umgebung Sinn ergibt. Save this entry to a secure location, such as a password manager.
+This trust password is how you will connect to or back from the snapshot server. Set it with something that makes sense in your environment. Speichern Sie diesen Eintrag an einem sicheren Ort, wie zum Beispiel einem Passwort-Manager.
 
 ```text
 Would you like stale cached images to be updated automatically? (yes/no) [default=yes]
@@ -126,15 +126,15 @@ sudo usermod -a -G incus-admin [username]
 
 Where [username] is your user on the system.
 
-## Festlegen der `subuid`- und `subgid`-Werte für `root`
+## Festlegen der Werte `subuid` und `subgid` für `root`
 
-Sie müssen sowohl den Wert für die `subuid` als auch für die `subgid` des Root-Benutzers festlegen (den Bereich der untergeordneten Benutzer- und Gruppen-IDs). Dieser Wert sollte, wie folgt, lauten:
+Sie müssen sowohl den Wert für die `subuid` als auch für die `subgid` des Root-Benutzers festlegen (den Bereich der untergeordneten Benutzer- und Gruppen-IDs). Dieser Wert sollte, wie folgt, sein:
 
 ```bash
 root:1000000:1000000000
 ```
 
-Bearbeiten Sie dazu `/etc/subuid` und fügen Sie die Zeile hinzu. Nach dem Editieren sieht Ihre Datei wie folgt aus:
+Bearbeiten Sie dazu die Datei `/etc/subuid` und fügen Sie diese Zeile hinzu. Nach dem Edit sieht Ihre Datei wie folgt aus:
 
 ```bash
 root:1000000:1000000000
@@ -157,7 +157,7 @@ To ensure that `incus` started and that your user has privileges, from the shell
 incus list
 ```
 
-Bitte beachten Sie, dass Sie hier nicht einmal `sudo` verwendet haben. Ihr Benutzer kann diese Befehle eingeben. You will see something like this:
+Bitte beachten Sie, dass Sie hier nicht einmal `sudo` verwendet haben. Ihr Benutzer kann diese Befehle eingeben. Sie sollten so etwas erhalten:
 
 ```bash
 +------------+---------+----------------------+------+-----------+-----------+
@@ -169,7 +169,7 @@ Wenn ja, dann sieht es gut aus!
 
 ## Zum Abschluss
 
-From this point, you can use the chapters from our "Incus Production Server" to continue. There are some things on a workstation setup that you need to pay less attention to. Here are the recommended chapters to get you going:
+From this point, you can use the chapters from our "Incus Production Server" to continue. There are some things on a workstation setup that you need to pay less attention to. Hier sind die empfohlenen Kapitel, um Ihnen den Einstieg zu erleichtern:
 
 - [Kapitel 5 - Einrichten und Verwalten von Images](05-incus_images.md)
 - [Kapitel 6 - Profile](06-profiles.md)
