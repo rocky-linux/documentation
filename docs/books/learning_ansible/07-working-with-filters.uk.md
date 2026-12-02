@@ -28,7 +28,7 @@ contributors: Steven Spencer, Ganna Zhyrnova
 
 Ці фільтри, написані на Python, дозволяють нам маніпулювати та трансформувати наші змінні ansible.
 
-!!! Note "Примітка"
+!!! Примітка
 
     Більше інформації можна [знайти тут](https://docs.ansible.com/ansible/latest/user_guide/playbooks_filters.html).
 
@@ -71,7 +71,7 @@ contributors: Steven Spencer, Ganna Zhyrnova
         var: zero
 ```
 
-!!! Note "Примітка"
+!!! Примітка
 
     Нижче наведено неповний список фільтрів, з якими ви, швидше за все, зіткнетеся.
     На щастя, є багато інших. Ви навіть можете написати свій!
