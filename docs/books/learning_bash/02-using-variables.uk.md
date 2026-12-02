@@ -4,7 +4,7 @@ author: Antoine Le Morvan
 contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
-  - освіта
+  - education
   - сценарій bash
   - bash
 ---
@@ -149,7 +149,7 @@ unset name
 bash: name: read-only variable
 ```
 
-!!! Note "Примітка"
+!!! Примітка
 
     `set -u` на початку сценарію зупинить виконання сценарію, якщо використовуються неоголошені змінні.
 
@@ -189,7 +189,7 @@ bash: name: read-only variable
 
 Можна зберегти результат команди в змінній.
 
-!!! Note "Примітка"
+!!! Примітка
 
     Ця операція дійсна лише для команд, які повертають повідомлення в кінці свого виконання.
 
