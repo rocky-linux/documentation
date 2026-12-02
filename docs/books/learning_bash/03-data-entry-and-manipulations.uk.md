@@ -218,7 +218,7 @@ dirname $FILE
 | `$#`          | містить кількість переданих аргументів.         |
 | `$*` або `$@` | містить в одній змінній усі передані аргументи. |
 
-Приклад:
+Приклади:
 
 ```bash
 #!/usr/bin/env bash
@@ -340,7 +340,7 @@ All without separation  ($@) = tree four
 set [value] [$variable]
 ```
 
-Приклад:
+Приклади:
 
 ```bash
 $ set one two three
