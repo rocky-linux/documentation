@@ -38,7 +38,7 @@ Ce Gemstone explique comment configurer un référentiel local pour contribuer �
    - `--clone=true` : Clone le référentiel forké sur votre machine locale.
    - `--remote=true` : ajoute le référentiel d'origine en tant que référentiel distant, vous permettant de synchroniser les futures mises à jour.
 
-2. Accédez au répertoire du dépôt local. Entrez la commande suivante :
+2. Accédez au répertoire du dépôt local. Tapez la commande suivante :
 
    ```bash
    cd documentation
