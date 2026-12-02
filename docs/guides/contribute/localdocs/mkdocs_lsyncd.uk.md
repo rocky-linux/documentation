@@ -4,7 +4,7 @@ author: Steven Spencer
 contributors: Ezequiel Bruni, Ganna Zhyrnova
 tested_with: 8.5, 8.6
 tags:
-  - contribute
+  - сприяти
   - локальне середовище lxd
   - локальне середовище incus
 ---
@@ -193,7 +193,7 @@ git clone git@github.com:rocky-linux/docs.rockylinux.org.git
 cd docs.rockylinux.org
 ```
 
-А потім запустіть:
+Потім запустіть:
 
 ```bash
 sudo pip3 install -r requirements.txt
