@@ -160,7 +160,7 @@ Nella sezione _Storage Configuration_:
 
 1. Selezionare il pulsante di opzione ++“Automatic”++.
 
-2. Fare clic su ++"done"++ nella parte superiore dello schermo.
+2. Fare clic su ++“done ”++ nella parte superiore dello schermo.
 
 3. Una volta accertato che il disco è utilizzabile, il programma di installazione torna alla schermata _Installation Summary_.
 
@@ -168,7 +168,7 @@ Nella sezione _Storage Configuration_:
 
 Il seguente importante compito della procedura di installazione, nell'area Sistema, riguarda la configurazione di rete, dove è possibile configurare o modificare le impostazioni relative alla rete del sistema.
 
-!!! Note "Nota"
+!!! Note
 
     Dopo aver fatto clic sull'opzione ++"Network & Hostname"++ , tutti i dispositivi di interfaccia di rete correttamente rilevati (come schede di rete Ethernet, wireless, ecc.) saranno elencati nel riquadro sinistro della schermata di configurazione della rete. A seconda della configurazione hardware specifica, i dispositivi Ethernet in Linux hanno nomi simili a `eth0`, `eth1`, `ens3`, `ens4`, `em1`, `em2`, `p1p1`, `enp0s3` e così via. 
     È possibile configurare ogni interfaccia utilizzando DHCP o impostando manualmente l'indirizzo IP. 
@@ -176,7 +176,7 @@ Il seguente importante compito della procedura di installazione, nell'area Siste
 
 Facendo clic sul pulsante ++"Network & Hostname"++ nella schermata principale _Installation Summary_ si apre la schermata di configurazione corrispondente. Tra le altre cose, è possibile configurare l'hostname del sistema.
 
-!!! Note "Nota"
+!!! Note
 
     È possibile modificare facilmente l'hostname del sistema in un secondo momento, dopo l'installazione del sistema operativo.
 
@@ -186,7 +186,7 @@ La seguente importante operazione di configurazione riguarda le interfacce di re
 2. Fare clic su uno qualsiasi dei dispositivi di rete rilevati nel riquadro di sinistra per selezionarlo.  
 Le proprietà configurabili dell'adattatore di rete selezionato appaiono nel riquadro destro della schermata.
 
-!!! Note "Nota"
+!!! Note
 
     Nel nostro sistema campione, abbiamo due dispositivi Ethernet (`ens3` e `ens4`), tutti in stato di connessione. Il tipo, il nome, la quantità e lo stato dei dispositivi di rete sul vostro sistema potrebbero essere diversi da quelli del nostro sistema demo.
 
@@ -258,7 +258,7 @@ Una volta soddisfatti delle scelte effettuate per le varie operazioni di install
 L'installazione avrà inizio e l'installer mostrerà l'avanzamento dell'installazione.
 Dopo l'avvio dell'installazione, vengono eseguite varie attività in background, tra cui il partizionamento del disco, la formattazione delle partizioni o dei volumi LVM, la verifica e la risoluzione delle dipendenze software e la scrittura del sistema operativo sul disco.
 
-!!! Note "Nota"
+!!! Note
 
     Se non si desidera continuare dopo aver fatto clic sul pulsante Inizia l'installazione, si può comunque uscire dall'installazione senza perdere i dati. Per uscire dal programma di installazione, è sufficiente resettare il sistema facendo clic sul pulsante Esci, premendo Ctrl-Alt-Canc sulla tastiera o premendo l'interruttore di reset o di alimentazione.
 
