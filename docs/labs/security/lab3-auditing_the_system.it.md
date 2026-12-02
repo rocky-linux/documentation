@@ -132,7 +132,7 @@ Salvate il testo qui sopra in un file di testo e nominatelo "check.sh"
 
 3. Rendete lo script eseguibile.
 
-4. Eseguire lo script con l'opzione di inizializzazione. Digita:
+4. Eseguire lo script con l'opzione di inizializzazione. Digitare:
 
     ```bash
     [root@localhost scripts]# ./check.sh -i
@@ -142,7 +142,7 @@ Salvate il testo qui sopra in un file di testo e nominatelo "check.sh"
 
 5. Usare il comando `ls` per visualizzare il contenuto della home directory di root. Dovrebbe esserci una nuova directory denominata `etc.bak`. Usate il comando `cat` per visualizzare il file `/root/etc.bak/md5_good`.
 
-6. Eseguire lo script utilizzando l'opzione verify. Digita:
+6. Eseguire lo script utilizzando l'opzione verify. Digitare:
 
     ```bash
     [root@localhost scripts]# ./check.sh -v
@@ -152,13 +152,13 @@ Salvate il testo qui sopra in un file di testo e nominatelo "check.sh"
 
     Se tutto è a posto, si dovrebbe ottenere l'output di cui sopra.
 
-7. Si modificheranno deliberatamente i file `/etc/kdump.conf` nella directory `/etc`. Digita:
+7. Si modificheranno deliberatamente i file `/etc/kdump.conf` nella directory `/etc`. Digitare:
 
     ```bash
     [root@localhost scripts]# echo "# This is just a test" >> /etc/kdump.conf
     ```
 
-8. Ora eseguite nuovamente lo script check.sh in modalità di verifica. Digita:
+8. Ora eseguite nuovamente lo script check.sh in modalità di verifica. Digitare:
 
     ```bash
     [root@localhost scripts]# ./check.sh -v
@@ -376,7 +376,7 @@ OPTIONS
 
 ### Per installare Tripwire
 
-1. Verificare se Tripwire è già installato sul sistema. Digita:
+1. Verificare se Tripwire è già installato sul sistema. Digitare:
 
     ```bash
     [root@localhost root]# rpm -q tripwire
@@ -385,7 +385,7 @@ OPTIONS
 
     Se si ottiene un risultato simile a quello riportato sopra, il programma è già installato. Saltare il passaggio successivo.
 
-2. Se non è installato, procuratevi il binario di Tripwire e installatelo. Digita:
+2. Se non è installato, procuratevi il binario di Tripwire e installatelo. Digitare:
 
     ```bash
     [root@localhost root]# dnf -y install tripwire
@@ -477,7 +477,7 @@ L'inizializzazione del database è la terminologia di Tripwire per indicare l'ac
 
     **The database was successfully generated.**
 
-2. Utilizzare il comando `ls` per verificare che il database sia stato creato nella posizione indicata. Digita:
+2. Utilizzare il comando `ls` per verificare che il database sia stato creato nella posizione indicata. Digitare:
 
     ```bash
     [root@localhost tripwire]# ls -lh /var/lib/tripwire/$(hostname).twd
@@ -494,7 +494,7 @@ In questa esercitazione imparerete a eseguire un controllo di integrità del sis
 
 L'esecuzione di tripwire in questa modalità (modalità di controllo dell'integrità) confronta gli oggetti del file system corrente con le loro proprietà nel database di tripwire. Le discrepanze tra il database e gli oggetti del file system corrente vengono stampate sullo standard output durante l'esecuzione di Tripwire in questa modalità. Al termine del controllo Tripwire genera anche un file di report nella directory specificata nel file twcfg.txt (/var/lib/tripwire/report/).
 
-1. Eseguire un controllo di integrità. Digita:
+1. Eseguire un controllo di integrità. Digitare:
 
     ```bash
     [root@localhost tripwire]# tripwire --check
@@ -510,13 +510,13 @@ L'esecuzione di tripwire in questa modalità (modalità di controllo dell'integr
     
      FILE_NAME =
 
-2. Eseguire nuovamente il controllo di integrità, ma specificare manualmente il nome del file di report. Digita:
+2. Eseguire nuovamente il controllo di integrità, ma specificare manualmente il nome del file di report. Digitare:
 
     ```bash
     [root@localhost tripwire]# tripwire -m c -r /root/tripwire_report.twr
     ```
 
-3. Assicurarsi che sia stato creato un nuovo file nella home directory di root. Digita:
+3. Assicurarsi che sia stato creato un nuovo file nella home directory di root. Digitare:
 
     ```bash
     [root@localhost tripwire]# ls -l /root/tripwire_report.twr
@@ -532,11 +532,11 @@ Esistono diversi modi per visualizzare un file di report di Tripwire:
 - sotto forma di un'e-mail inviata automaticamente all'utente
 - utilizzando il comando `twprint` fornito con il pacchetto Tripwire
 
-!!! note
+!!! note "Nota"
 
     Probabilmente avrete notato dall'esercizio precedente che Tripwire utilizza una combinazione del nome FQDN del sistema, della data e dell'ora per assegnare un nome predefinito ai file di report.
 
-1. Per prima cosa, passare alla directory del report predefinito e visualizzare il report predefinito creato al punto 1 (FILE_NAME). Digita:
+1. Per prima cosa, passare alla directory del report predefinito e visualizzare il report predefinito creato al punto 1 (FILE_NAME). Digitare:
 
     ```bash
     [root@localhost report]# cd /var/lib/tripwire/report && twprint --print-report -r <FILE_NAME>
@@ -552,7 +552,7 @@ Esistono diversi modi per visualizzare un file di report di Tripwire:
 
     L'output viene inviato al comando less perché il report scorre rapidamente.
 
-2. Ora visualizzate l'altro report creato manualmente, nella directory home di root. Digita:
+2. Ora visualizzate l'altro report creato manualmente, nella directory home di root. Digitare:
 
     ```bash
     [root@localhost root]# cd && twprint --print-report -r /root/tripwire_report.twr | less
@@ -560,7 +560,7 @@ Esistono diversi modi per visualizzare un file di report di Tripwire:
 
 3. Tenetevi forte e studiate attentamente l'output del file di report.
 
-4. Dovreste aver notato di nuovo che Tripwire ha creato forme binarie/dati dei file di report. Creare una versione solo testo del file di report nella directory home di root. Digita:
+4. Dovreste aver notato di nuovo che Tripwire ha creato forme binarie/dati dei file di report. Creare una versione solo testo del file di report nella directory home di root. Digitare:
 
     ```bash
     [root@localhost root]# twprint --print-report -r /root/tripwire_report.twr > tripwire_report.txt
@@ -580,7 +580,7 @@ Here you will test the e-mail functionality of Tripwire. Il sistema di notifica 
 
      Scrivere le variabili rilevanti.
 
-2. Quindi, assicurarsi che il sistema di posta locale sia attivo e funzionante controllando lo stato di postfix. Digita:
+2. Quindi, assicurarsi che il sistema di posta locale sia attivo e funzionante controllando lo stato di postfix. Digitare:
 
     ```bash
     [root@localhost report]# systemctl -n 0 status postfix
@@ -591,13 +591,13 @@ Here you will test the e-mail functionality of Tripwire. Il sistema di notifica 
 
     L'output dovrebbe essere simile a quello sopra riportato. Se il sistema di posta elettronica non è in funzione, prima di continuare, cercate di risolvere il problema e di renderlo operativo.
 
-3. Inviare un messaggio di prova a root. Digita:
+3. Inviare un messaggio di prova a root. Digitare:
 
     ```bash
     [root@localhost report]# tripwire --test --email root
     ```
 
-4. Utilizzare il programma di posta per controllare la posta di root. Digita:
+4. Utilizzare il programma di posta per controllare la posta di root. Digitare:
 
     ```bash
     [root@localhost report]# mail
@@ -627,13 +627,13 @@ In questo modo si riduce notevolmente la lunghezza del file di report da gestire
 
 #### Per mettere a punto Tripwire
 
-1. Usare il comando grep per filtrare tutte le righe del file di report che si riferiscono a file mancanti (ad es. Linee contenenti la parola "Filename"). Linee contenenti la parola "Filename"). Reindirizzare l'output in un altro file, tripwire_diffs.txt. Digita:
+1. Usare il comando grep per filtrare tutte le righe del file di report che si riferiscono a file mancanti (ad es. Linee contenenti la parola "Filename"). Linee contenenti la parola "Filename"). Reindirizzare l'output in un altro file, tripwire_diffs.txt. Digitare:
 
     ```bash
     [root@localhost root]# grep Filename  /root/tripwire_report.txt > tripwire_diffs.txt
     ```
 
-2. Visualizzare il contenuto del file creato in precedenza. Digita:
+2. Visualizzare il contenuto del file creato in precedenza. Digitare:
 
     ```bash
     [root@localhost root]# less tripwire_diffs.txt
@@ -653,13 +653,13 @@ In questo modo si riduce notevolmente la lunghezza del file di report da gestire
 
     Un altro esempio discutibile di cosa monitorare o meno è rappresentato dai vari file di blocco sotto la directory `/var/lock/subsys/`. La scelta di monitorare questi file deve essere una decisione personale.
 
-    Creare nuovamente una versione di testo del file di criterio, nel caso in cui sia stato rimosso (come consigliato) dal sistema locale. Digita:
+    Creare nuovamente una versione di testo del file di criterio, nel caso in cui sia stato rimosso (come consigliato) dal sistema locale. Digitare:
 
     ```bash
     [root@localhost root]# twadmin --print-polfile  > twpol.txt
     ```
 
-4. Modificare il file di testo creato in precedenza utilizzando un qualsiasi editor di testo. Eliminare i riferimenti agli oggetti che non si desidera monitorare. Si può usare il file tripwire_diffs.txt creato in precedenza come linea guida. Digita:
+4. Modificare il file di testo creato in precedenza utilizzando un qualsiasi editor di testo. Eliminare i riferimenti agli oggetti che non si desidera monitorare. Si può usare il file tripwire_diffs.txt creato in precedenza come linea guida. Digitare:
 
     ```bash
     [root@localhost  root]# vi twpol.txt
@@ -667,7 +667,7 @@ In questo modo si riduce notevolmente la lunghezza del file di report da gestire
 
     Salvare le modifiche al file e chiuderlo.
 
-5. Eseguire `tripwire` in modalità di aggiornamento dei file di criterio. Digita:
+5. Eseguire `tripwire` in modalità di aggiornamento dei file di criterio. Digitare:
 
     ```bash
     [root@localhost root]# tripwire  --update-policy   /root/twpol.txt
@@ -701,13 +701,13 @@ Questo processo di aggiornamento permette di risparmiare tempo, consentendo di a
 
 #### Per aggiornare il database
 
-1. Cambiate la pwd nella posizione in cui Tripwire memorizza i file di report sul vostro sistema. Digita:
+1. Cambiate la pwd nella posizione in cui Tripwire memorizza i file di report sul vostro sistema. Digitare:
 
     ```bash
     [root@localhost root]# cd /var/lib/tripwire/report/
     ```
 
-2. Per prima cosa si utilizzerà la modalità di aggiornamento del database in modo interattivo. Digita:
+2. Per prima cosa si utilizzerà la modalità di aggiornamento del database in modo interattivo. Digitare:
 
     ```bash
     [root@localhost report]# tripwire --update  -Z  low  -r  <LATEST_REPORT>
@@ -723,7 +723,7 @@ Questo processo di aggiornamento permette di risparmiare tempo, consentendo di a
 
     Per salvare e uscire dall'editor di testo, utilizzare i tasti abituali.
 
-3. Provate quindi a utilizzare la modalità di aggiornamento del database in modo non interattivo. cioè si accettano tutte le voci del file di report senza che venga richiesto. Digita:
+3. Provate quindi a utilizzare la modalità di aggiornamento del database in modo non interattivo. cioè si accettano tutte le voci del file di report senza che venga richiesto. Digitare:
 
     ```bash
     [root@localhost report]# tripwire --update -Z  low -a -r  <LATEST_REPORT>
@@ -735,13 +735,13 @@ Inizierete questi esercizi mettendo a punto il vostro file di configurazione. In
 
 1. Cambiate la vostra pwd nella directory /etc/tripwire.
 
-2. Genera una versione in chiaro del file di configurazione. Digita:
+2. Genera una versione in chiaro del file di configurazione. Digitare:
 
     ```bash
     [root@localhost tripwire]# twadmin --print-cfgfile  > twcfg.txt
     ```
 
-3. Aprire il file di configurazione creato in precedenza nell'editor di testo. Digita:
+3. Aprire il file di configurazione creato in precedenza nell'editor di testo. Digitare:
 
     ```bash
     [root@localhost tripwire]# vi twcfg.txt
@@ -797,23 +797,23 @@ Inizierete questi esercizi mettendo a punto il vostro file di configurazione. In
         SYSLOGREPORTING
         ```
 
-4. Montate un supporto rimovibile nella directory /mnt/usbdrive. Digita:
+4. Montate un supporto rimovibile nella directory /mnt/usbdrive. Digitare:
 
     ```bash
     [root@localhost tripwire]# mount /dev/usbdrive   /mnt/usbdrive
     ```
 
-    !!! note  
+    !!! note "Nota"  
 
      Se si sceglie di memorizzare i file in una posizione diversa (ad esempio un supporto Cdrom), apportare le modifiche necessarie ai comandi.
 
-5. Trasferire la chiave del sito, la chiave locale e i file binari nella posizione specificata nel nuovo file di configurazione. Digita:
+5. Trasferire la chiave del sito, la chiave locale e i file binari nella posizione specificata nel nuovo file di configurazione. Digitare:
 
     ```bash
     [root@localhost tripwire]# mv site.key tw.pol localhost.localdomain-local.key /mnt/usbdrive
     ```
 
-6. Creare una versione binaria del file di configurazione in chiaro. Digita:
+6. Creare una versione binaria del file di configurazione in chiaro. Digitare:
 
     ```bash
     [root@localhost tripwire]# twadmin --create-cfgfile -S /mnt/usbdrive/site.key twcfg.txt*
@@ -823,7 +823,7 @@ Inizierete questi esercizi mettendo a punto il vostro file di configurazione. In
 
 7. Testare la nuova configurazione. Smontare l'unità USB ed espellerla.
 
-8. Provare a eseguire uno dei comandi di `tripwire` che richiede i file memorizzati nell'unità floppy. Digita:
+8. Provare a eseguire uno dei comandi di `tripwire` che richiede i file memorizzati nell'unità floppy. Digitare:
 
     ```bash
     [root@localhost tripwire]# twadmin --print-polfile
@@ -845,7 +845,7 @@ Inizierete questi esercizi mettendo a punto il vostro file di configurazione. In
 
 9. Montare il supporto in cui sono memorizzati i file di tripwire e ripetere il comando precedente.
 
-    !!! question
+    !!! question "Domanda"
    
         Il comando è stato eseguito correttamente questa volta?
 
