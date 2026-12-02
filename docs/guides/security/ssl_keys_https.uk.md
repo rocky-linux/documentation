@@ -112,7 +112,7 @@ An optional company name []:
 
 `more example.com.csr`
 
-Що має показати вам щось на зразок цього:
+Що покаже вам щось на зразок цього:
 
 ```bash
 -----BEGIN CERTIFICATE REQUEST-----
