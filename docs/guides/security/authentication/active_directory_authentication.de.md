@@ -221,7 +221,7 @@ computer-site = site1
 
 Beispiel: Verwenden Sie `adcli`, um Informationen über einen Computer abzurufen:
 
-!!! note "Anmerkung"
+!!! note "Hinweis"
 
     Dieses Mal geben Sie dank der Option `-U` einen Administrator-Benutzernamen an
 
