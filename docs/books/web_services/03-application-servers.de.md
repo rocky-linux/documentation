@@ -16,7 +16,7 @@ In diesem Kapitel werden PHP und PHP-FPM behandelt.
 
 **PHP** (**P**HP **H**ypertext **P**reprocessor) ist eine Quellskriptsprache, die speziell für die Entwicklung von Webanwendungen entwickelt wurde. Im Jahr 2024 entfielen knapp 80 % der weltweit generierten Webseiten auf PHP. PHP ist Open Source und das Herzstück der beliebtesten CMS (`WordPress`, `Drupal`, `Joomla!`, `Magento` und andere).
 
-**PHP-FPM** (**F**astCGI **P**rocess **M**anager) ist seit Version 5.3.3 in PHP integriert. Die FastCGI-Version von PHP bietet zusätzliche Funktionen.
+**PHP-FPM** (**F**astCGI **P**rocess **M**anager) ist seit Version 5.3.3 in PHP integriert. Die FastCGI-Version von PHP bietet zusätzliche Funktionalitäten.
 
 ****
 
@@ -45,13 +45,13 @@ In diesem Kapitel werden PHP und PHP-FPM behandelt.
 PHP-FPM, **zusätzlich zu besseren Leistungen**, bietet folgende Vorteile:
 
 - Die Möglichkeit einer besseren **Partitionierung der Anwendungen**: starten von Prozessen mit unterschiedlichen UIDs/GIDs, mit personalisierten `php.ini`-Dateien,
-- The management of the statistics,
-- Log-Verwaltung,
-- Dynamic management of processes and restart without service interruption ('graceful').
+- Verwaltung der Statistiken,
+- Log-Verwaltung
+- Dynamisches Management von Prozessen und Neustart ohne Unterbrechung ('graceful').
 
 !!! note "Anmerkung"
 
-    Da Apache über ein PHP-Modul verfügt, wird php-fpm häufiger auf einem Nginx-Server verwendet.
+    Da Apache ein PHP-Modul hat, wird die Verwendung von `php-fpm` häufiger auf einem `Nginx`-Server verwendet.
 
 ### PHP-Version Auswählen
 
@@ -103,7 +103,7 @@ The example below installs PHP with the modules usually installed with it.
 
 ### Apache Integration
 
-Um PHP-Seiten im CGI-Modus bereitzustellen, müssen Sie den Apache-Server installieren, konfigurieren, aktivieren und starten.
+To serve PHP pages in CGI mode, you must install the Apache server, configure it, activate it, and start it.
 
 - Installation:
 
@@ -125,7 +125,7 @@ Um PHP-Seiten im CGI-Modus bereitzustellen, müssen Sie den Apache-Server instal
  sudo firewall-cmd --reload
  ```
 
-Der Standard-`vhost` sollte auf Anhieb funktionieren. PHP bietet eine Funktion `phpinfo()`, die eine Übersichtstabelle seiner Konfiguration generiert. Es ist sinnvoll zu testen, ob PHP gut funktioniert. Achten Sie jedoch darauf, dass solche Testdateien nicht auf Ihren Servern verbleiben. Sie stellen ein enormes Sicherheitsrisiko für Ihre Infrastruktur dar.
+Der Standard-`vhost` sollte auf Anhieb funktionieren. PHP bietet eine Funktion `phpinfo()`, die eine Übersichtstabelle seiner Konfiguration generiert. Es ist sinnvoll zu testen, ob PHP gut funktioniert. However, be careful not to leave such test files on your servers. Sie stellen ein enormes Sicherheitsrisiko für Ihre Infrastruktur dar.
 
 Erstellen Sie die Datei `/var/www/html/info.php` (`/var/www/html` ist das Standardverzeichnis `vhost` der Standardkonfiguration von Apache):
 
@@ -206,7 +206,7 @@ php_value[soap.wsdl_cache_dir]  = /var/lib/php/wsdlcache
 | Anweisungen | Beschreibung                                                                                                                                                                                         |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `[pool]`    | Name des Prozesspools. Die Konfigurationsdatei kann mehrere Prozesspools umfassen (der Name des Pools in Klammern beginnt einen neuen Abschnitt). |
-| `listen`    | Defines the listening interface or the Unix socket used.                                                                                                                             |
+| `listen`    | Definiert die Listening-Schnittstelle oder den verwendeten Unix-Socket.                                                                                                              |
 
 #### Konfiguration der Art und Weise, auf PHP-FPM-Prozesse zuzugreifen
 
@@ -230,7 +230,7 @@ Wenn Sie mit einem Socket arbeiten, müssen Sie `listen.allowed_clients` konfigu
 
 Beispiel: `listen.allowed_clients = 127.0.0.1`
 
-#### Statische oder Dynamische Konfiguration
+#### Statische oder dynamische Konfiguration
 
 Sie können PHP-FPM-Prozesse statisch oder dynamisch verwalten.
 
@@ -259,7 +259,7 @@ PHP-FPM erstellt einen neuen Prozess, um einen Prozess zu ersetzen, der mehrere 
 
 Standardmäßig ist der Wert von `pm.max_requests` 0, was bedeutet, dass Prozesse nie wiederverwendet werden. Die Option `pm.max_requests` kann für Anwendungen mit Speicherlecks nützlich sein.
 
-Ein dritter Betriebsmodus ist der `ondemand`-Modus. This mode only starts a process when it receives a request. Dies ist kein optimaler Modus für stark frequentierte Sites und ist für spezielle Anforderungen reserviert (Sites mit wenigen Anfragen, Verwaltungs--Backend usw.).
+Ein dritter Betriebsmodus ist der `ondemand`-Modus. Ist der Modus eingestellt, startet der Server nur einen Prozess, wenn er eine Anfrage erhält. Dies ist kein optimaler Modus für stark frequentierte Sites und ist für spezielle Anforderungen reserviert (Sites mit wenigen Anfragen, Verwaltungs--Backend usw.).
 
 !!! note "Anmerkung"
 
@@ -362,7 +362,7 @@ location ~ \.php$ {
 
 ### Apache-Integration
 
-The configuration of Apache to use a PHP pool is quite simple. Sie müssen die Proxy-Module mit einer `ProxyPassMatch`-Anweisung verwenden, zum Beispiel:
+Die Konfiguration von Apache für die Nutzung eines PHP-Pools ist recht einfach. Sie müssen die Proxy-Module mit einer `ProxyPassMatch`-Anweisung verwenden, zum Beispiel:
 
 ```bash
 <VirtualHost *:80>
@@ -380,11 +380,11 @@ The configuration of Apache to use a PHP pool is quite simple. Sie müssen die P
 
 ```
 
-### Optimierung der Konfiguration von PHP-Pools
+### Solide Konfiguration von PHP-Pools
 
 Um die Anzahl der gestarteten Threads zu maximieren, ist es notwendig, die Anzahl der bearbeiteten Anfragen zu optimieren und den von den PHP-Skripten verwendeten Speicher zu analysieren.
 
-Zunächst müssen Sie mit dem folgenden Befehl die durchschnittliche Speichermenge ermitteln, die von einem PHP-Prozess verwendet wird:
+Zunächst müssen Sie mit folgendem Befehl die durchschnittliche Speichermenge ermitteln, die von einem PHP-Prozess verwendet wird:
 
 ```bash
 while true; do ps --no-headers -o "rss,cmd" -C php-fpm | grep "pool www" | awk '{ sum+=$1 } END { printf ("%d%s\n", sum/NR/1024,"Mb") }' >> avg_php_proc; sleep 60; done
@@ -419,15 +419,15 @@ mit:
 
 Der `opcache` (Optimizer Plus Cache) ist die erste Cache-Ebene, die Sie beeinflussen können.
 
-Es behält die kompilierten PHP-Skripte im Speicher, was die Ausführung der Webseiten stark beeinflusst (das Lesen des Skripts auf der Festplatte entfällt + die Kompilierungszeit).
+Es behält die kompilierten PHP-Skripte im Speicher, was sich stark auf die Ausführung der Webseiten auswirkt (reduziert das Lesen des Skripts von der Festplatte und die Kompilierungszeit).
 
 Um es zu konfigurieren, müssen Sie folgende Schritte ausführen:
 
 - Die Größe des dem Opcache zugewiesenen Speichers richtet sich nach der Trefferquote und muss korrekt konfiguriert werden
 - Die Anzahl der zwischenzuspeichernden PHP-Skripte (Anzahl der Schlüssel + maximale Anzahl der Skripte)
-- The number of strings to cache
+- Die Anzahl der Zeichenketten, die zwischengespeichert werden sollen
 
-To install it:
+Um sie zu installieren:
 
 ```bash
 sudo dnf install php-opcache
