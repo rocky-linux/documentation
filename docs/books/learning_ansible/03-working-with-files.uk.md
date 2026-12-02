@@ -29,7 +29,7 @@ title: Керування файлами
 
 Якщо ви хочете змінити файл INI (розділ між парами `[]` і `key=value`), найпростішим способом є використання модуля `ini_file`.
 
-!!! Note "Примітка"
+!!! Важливо
 
     Більше інформації можна [знайти тут](https://docs.ansible.com/ansible/latest/collections/community/general/ini_file_module.html).
 
@@ -54,7 +54,7 @@ title: Керування файлами
 
 Щоб переконатися, що рядок присутній у файлі, або коли один рядок у файлі потрібно додати або змінити, використовуйте модуль `linefile`.
 
-!!! Note "Примітка"
+!!! Важливо
 
     Більше інформації можна [знайти тут](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/lineinfile_module.html).
 
@@ -73,7 +73,7 @@ title: Керування файлами
 
 Якщо файл необхідно скопіювати з сервера Ansible на один чи більше хостів, краще використовувати модуль `copy`.
 
-!!! Note "Примітка"
+!!! Важливо
 
     Більше інформації можна [знайти тут](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/copy_module.html).
 
@@ -92,7 +92,7 @@ title: Керування файлами
 
 Якщо файл потрібно скопіювати з віддаленого сервера на локальний, найкраще використовувати модуль `fetch`.
 
-!!! Note "Примітка"
+!!! Важливо
 
     Більше інформації можна знайти [тут](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/fetch_module.html).
 
@@ -109,7 +109,7 @@ title: Керування файлами
 
 Ansible і його модуль `template` використовують систему шаблонів **Jinja2** (<http://jinja.pocoo.org/docs/>) для створення файлів на target hosts.
 
-!!! Note "Примітка"
+!!! Важливо
 
     Більше інформації можна [знайти тут](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/template_module.html).
 
