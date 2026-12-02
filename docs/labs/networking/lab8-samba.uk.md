@@ -14,7 +14,7 @@ tags:
 
 # Лабораторна робота 8: Samba
 
-## Завдання
+## Цілі
 
 Виконавши цю лабораторну роботу, ви зможете
 
@@ -151,7 +151,7 @@ _nmbd_: цей демон забезпечує обслуговування ім
    ```bash
    mount -t cifs
    ```
-   Вихід
+   ВИХІД
    ```bash
    //localhost/Shared on ~/samba-client type cifs (rw,relatime,vers=3.1.1,cache=strict,username=sambarockstar....
    ...<SNIP>...
@@ -163,7 +163,7 @@ _nmbd_: цей демон забезпечує обслуговування ім
     df -t cifs
     ```
 
-   Вихід
+   Вихід:
 
     ```
     Filesystem         1K-blocks     Used Available Use% Mounted on
