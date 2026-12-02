@@ -86,7 +86,7 @@ sudo mount -a
 sudo mkdir /data/glusterfs/volume1/brick0
 ```
 
-## Встановлення
+## Інсталяція
 
 На момент написання цієї документації оригінальний репозиторій CentOS Storage SIG більше не доступний, а репозиторій RockyLinux ще не доступний.
 
