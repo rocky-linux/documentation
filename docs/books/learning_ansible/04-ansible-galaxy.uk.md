@@ -61,7 +61,7 @@ ansible-galaxy collection [import|init|install|login|remove|...]
 
 Роль Ansible — це одиниця, яка сприяє багаторазовому використанню playbooks.
 
-!!! Note "Примітка"
+!!! Примітка
 
     Більше інформації можна [знайти тут](https://docs.ansible.com/ansible/latest/user_guide/playbooks_reuse_roles.html)
 
@@ -428,7 +428,7 @@ localhost                  : ok=5    changed=1    unreachable=0    failed=0    s
 
 Колекції — це формат розповсюдження вмісту Ansible, який може містити посібники, ролі, модулі та плагіни.
 
-!!! Note "Примітка"
+!!! Примітка
 
     Додаткову інформацію можна [знайти тут](https://docs.ansible.com/ansible/latest/user_guide/collections_using.html)
 
