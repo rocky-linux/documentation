@@ -104,7 +104,6 @@ These are items which test the generated ISO's in various ways.
 | ❗       | [Oracle](Testcase_Cloud_Oracle.md)                           | Verify Oracle image is functional             | Manual |
 | ⬇️        | [Vagrant - Libvirt](Testcase_Cloud_Vagrant_Libvirt.md)       | Verify Vagrant Libvirt image is functional    | Manual |
 | ⬇️        | [Vagrant - VirtualBox](Testcase_Cloud_Vagrant_VirtualBox.md) | Verify Vagrant VirtualBox image is functional | Manual |
-| ⬇️        | [Vagrant - VMWare](Testcase_Cloud_Vagrant_VMWare.md)         | Verify Vagrant VMWare image is functional     | Manual |
 
 ## Sparrow/Sparky Testing
 
