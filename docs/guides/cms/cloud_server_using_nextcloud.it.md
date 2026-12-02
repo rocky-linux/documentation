@@ -254,7 +254,7 @@ OPPURE
 mv * /var/www/sub-domains/com.yourdomain.nextcloud/html/
 ```
 
-Il passo successivo è assicurarsi che Apache sia il proprietario della directory. Eseguire questa operazione con:
+Il passo successivo è assicurarsi che Apache sia il proprietario della directory. Fare questo con:
 
 ```bash
 chown -Rf apache.apache /var/www/sub-domains/com.yourdomain.nextcloud/html
