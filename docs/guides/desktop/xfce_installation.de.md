@@ -5,7 +5,7 @@ contributors: Steven Spencer, Antoine Le Morvan, K.Prasad, Ganna Zhyrnova
 tested_with: 8.9, 9.5
 tags:
   - xfce
-  - desktop
+  - Desktop
 ---
 
 # XFCE Desktop-Umgebung
@@ -105,6 +105,6 @@ It is also one of the most accessible desktop environments to combine with alter
 
     .
 
-## Zusammenfassung
+## Conclusion
 
 XFCE is a light environment with a simplistic interface. It is an alternative to the default GNOME desktop on Rocky Linux. Wenn Sie Rocky Linux 9 verwenden, haben die Entwickler ein praktisches Live-Image erstellt, das den Installationsprozess beschleunigt.
