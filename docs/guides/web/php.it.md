@@ -11,7 +11,7 @@ tags:
 
 # PHP e PHP-FPM
 
-**PHP** (**P**HP **H**ypertext **P**reprocessor) è un linguaggio di source scripting appositamente progettato per lo sviluppo di applicazioni web. Nel 2024, PHP rappresentava poco meno dell'80% delle pagine web generate nel mondo. PHP è open-source ed è il nucleo dei più famosi CMS (WordPress, Drupal, Joomla!, Magento, ed altri).
+**PHP** (**P**HP **H**ypertext **P**reprocessor) is a source scripting language specially designed for web application development. Nel 2024, PHP rappresentava poco meno dell'80% delle pagine web generate nel mondo. PHP è open-source ed è il nucleo dei più famosi CMS (WordPress, Drupal, Joomla!, Magento, ed altri).
 
 **PHP-FPM** (**F**astCGI **P**rocess **M**anager) è integrato nel PHP dalla sua versione 5.3.3. La versione FastCGI di PHP offre ulteriori funzionalità.
 
@@ -19,17 +19,17 @@ tags:
 
 **CGI** (**C**ommon **G**ateway **I**nterface) and **FastCGI** allow communication between the web server (Apache, Nginx, and others) and a development language (PHP, Python, Java):
 
-- Nel caso di **CGI**, ogni richiesta crea un **nuovo processo**, il che è meno efficiente in termini di prestazioni.
-- **FastCGI** si affida a un **certo numero di processi** per trattare le richieste dei clienti.
+- In the case of **CGI**, each request creates a **new process**, which is less efficient in performance.
+- **FastCGI** relies on a **certain number of processes** to treat its client requests.
 
-PHP-FPM, **oltre a prestazioni migliori**, porta:
+PHP-FPM, **in addition to better performances**, brings:
 
-- La possibilità di un migliore **partizionamento delle applicazioni**: lancio di processi con uid/gid diversi, con file `php.ini` personalizzati,
+- The possibility of better **partitioning the applications**: launching processes with different uid/gid, with personalized `php.ini` files,
 - La gestione delle statistiche,
 - Gestione del registro,
 - Gestione dinamica dei processi e riavvio senza interruzione del servizio ('graceful').
 
-!!! Note "Nota"
+!!! Note
 
     Poiché Apache ha un modulo PHP, `php-fpm`è più comunemente usato su un server Nginx.
 
@@ -64,7 +64,7 @@ Ora si può procedere all'installazione del motore PHP.
 
 First, install PHP in CGI mode. You can only make it work with the Apache web server and its `mod_php` module. Vedremo più avanti in questo documento, nella parte dedicata a FastCGI (`php-fpm`), come integrare PHP in Nginx e Apache.
 
-### Installazione di PHP
+### Install PHP
 
 Installazione di PHP e alcuni moduli comunemente utilizzati:
 
@@ -110,17 +110,17 @@ Per servire pagine PHP in modalità CGI, è necessario installare il server Apac
 
 Il vhost predefinito dovrebbe funzionare immediatamente. PHP provides a `phpinfo()` function that generates a summary table of its configuration. It is very useful to test the good working of PHP. Tuttavia, fate attenzione a non lasciare tali file di prova sui vostri server. Rappresentano un enorme rischio per la sicurezza della vostra infrastruttura.
 
-Creare il file `/var/www/html/info.php` (`/var/www/html` è la cartella vhost della configurazione predefinita di Apache):
+Create the file `/var/www/html/info.php` (`/var/www/html` being the default vhost directory of the default Apache configuration):
 
 ```bash
-< ?php
+<?php
 phpinfo();
 ?>
 ```
 
 Use a web browser to check that the server works properly by going to the page [http://your-server-ip/info.php](http://your-server-ip/info.php).
 
-!!! Warning "Attenzione"
+!!! Warning Attenzione
 
     Non lasciare il file `info.php` sul tuo server!
 
@@ -155,11 +155,11 @@ error_log = /var/log/php-fpm/error.log
 daemonize = yes
 ```
 
-!!! Note "Nota"
+!!! Note
 
     The `php-fpm` configuration files are widely commented on. Go and have a look!
 
-Come si può vedere, i file della cartella `/etc/php-fpm.d/` con estensione `.conf` sono sempre inclusi.
+As you can see, the files in the `/etc/php-fpm.d/` directory with the `.conf` extension are always included.
 
 By default, `php-fpm` declares a PHP process pool named `www` in `/etc/php-fpm.d/www.conf`:
 
@@ -204,15 +204,15 @@ Oppure con un socket Unix:
 
 `listen = /run/php-fpm/www.sock`.
 
-!!! Note "Nota"
+!!! Note
 
     Utilizzando un socket, quando il server web e il server PHP si trovano sulla stessa macchina, si elimina il livello TCP/IP e si ottimizzano le prestazioni.
 
-When working with an interface, you have to configure `listen.owner`, `listen.group`, `listen.mode` to specify the owner, the owner group and the rights of the Unix socket. **Attenzione:** Entrambi i server (web e PHP) devono avere i diritti di accesso al socket.
+When working with an interface, you have to configure `listen.owner`, `listen.group`, `listen.mode` to specify the owner, the owner group and the rights of the Unix socket. **Warning:** Both servers (web and PHP) must have access rights on the socket.
 
 When working with a socket, you must configure `listen.allowed_clients` to restrict access to the PHP server to certain IP addresses.
 
-Esempio: `listen.allowed_clients = 127.0.0.1`
+Example: `listen.allowed_clients = 127.0.0.1`
 
 #### Configurazione statica o dinamica
 
@@ -245,7 +245,7 @@ Per impostazione predefinita, il valore impostato per `pm.max_requests` è 0, il
 
 There is a third mode of operation, the `ondemand` mode. Questa modalità avvia un processo solo quando riceve una richiesta. It is not an optimal mode for sites with strong influences and you should reserve it for specific needs (sites with very weak requests, management backend, and so on).
 
-!!! Note "Nota"
+!!! Note
 
     La configurazione della modalità operativa di PHP-FPM è essenziale per garantire il funzionamento ottimale del server web.
 
@@ -288,13 +288,13 @@ request_slowlog_timeout = 5
 slowlog = /var/log/php-fpm/www-slow.log
 ```
 
-Un valore di 0 per `request_slowlog_timeout` disabilita la registrazione.
+A value of 0 for `request_slowlog_timeout` disables logging.
 
 ### Integrazione con NGinx
 
 The default setting of `nginx` already includes the necessary configuration to make PHP work with PHP-FPM.
 
-Il file di configurazione `fastcgi.conf` (o `fastcgi_params`) si trova sotto `/etc/nginx/`:
+The configuration file `fastcgi.conf` (or `fastcgi_params`) is under `/etc/nginx/`:
 
 ```bash
 fastcgi_param  SCRIPT_FILENAME    $document_root$fastcgi_script_name;
@@ -346,7 +346,7 @@ location ~ \.php$ {
 
 ### Integrazione con Apache
 
-La configurazione di apache per utilizzare un pool PHP è abbastanza semplice. È necessario utilizzare i moduli proxy con una directive `ProxyPassMatch`, per esempio:
+La configurazione di apache per utilizzare un pool PHP è abbastanza semplice. You have to use the proxy modules with a `ProxyPassMatch` directive, for example:
 
 ```bash
 <VirtualHost *:80>
@@ -380,7 +380,7 @@ Il risultato del resto di questo documento è un uso di memoria di 120 megabyte 
 
 Su un server con 8 gigabyte di RAM, mantenendo 1 gigabyte per il sistema e 1 gigabyte per l'OPCache (vedere il resto di questo documento), rimangono 6 gigabyte per elaborare le richieste PHP dai client.
 
-Si può concludere che questo server può accettare al massimo **50 thread** `((6*1024) / 120)`.
+You can conclude that this server can accept at most **50 threads** `((6*1024) / 120)`.
 
 A good configuration of `php-fpm` specific to this use case would be:
 
@@ -395,9 +395,9 @@ pm.max_requests = 500
 
 con:
 
-- `pm.start_servers` = 25% di `max_children`
-- `pm.min_spare_servers` = 25% di `max_children`
-- `pm.max_spare_servers` = 75% di `max_children`
+- `pm.start_servers` = 25% of `max_children`
+- `pm.min_spare_servers` = 25% of `max_children`
+- `pm.max_spare_servers` = 75% of `max_children`
 
 ### Configurazione di OPCache
 
@@ -417,7 +417,7 @@ Per installarla:
 sudo dnf install php-opcache
 ```
 
-Per configurarla, modificare il file di configurazione `/etc/php.d/10-opcache.ini`:
+To configure it, edit the `/etc/php.d/10-opcache.ini` configuration file:
 
 ```bash
 opcache.memory_consumption=128
@@ -429,14 +429,14 @@ dove:
 
 - `opcache.memory_consumption` corrisponde alla quantità di memoria necessaria per `opcache` (aumentarla fino a ottenere un rapporto di successo corretto).
 - `opcache.interned_strings_buffer` the amount of strings to cache.
-- `opcache.max_accelerated_files` è vicino al risultato del comando `find ./ -iname “*.php”|wc -l`.
+- `opcache.max_accelerated_files` is near to the result of the `find ./ -iname "*.php"|wc -l` command.
 
 You can refer to an `info.php` page (including the `phpinfo();`) to configure the `opcache` (see for example the values of `Cached scripts` and `Cached strings`).
 
-!!! Note "Nota"
+!!! Note
 
     At each new deployment of new code, it will be necessary to empty the opcache (for example by restarting the `php-fpm` process).
 
-!!! Note "Nota"
+!!! Note
 
     Do not underestimate the speed gain that can be achieved by setting up and configuring the `opcache` correctly.
