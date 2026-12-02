@@ -497,7 +497,7 @@ Shell > su - tom
 Shell(tom) > rm -rf /tmp/tom_file1
 ```
 
-!!! info
+!!! !!!
 
     gli utenti root (uid=0) non sono limitati dai permessi di SUID, SGID e SBIT.
 
