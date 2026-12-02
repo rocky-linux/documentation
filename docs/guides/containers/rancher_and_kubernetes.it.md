@@ -84,7 +84,7 @@ Si è pronti a connettersi alla webUI di Rancher.
 
 ![rancher](img/rancher_login.png)
 
-!!! NOTE "Nota"
+!!! NOTE
 
 ```
 Questa soluzione non è assolutamente pronta per la produzione. Dovrete assicurarvi che il sistema sia altamente disponibile, ma è un buon inizio. Considerate la possibilità di distribuire Rancher su un cluster K8s esistente per ottenere un HA ottimale.
