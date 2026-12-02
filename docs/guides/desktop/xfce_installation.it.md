@@ -14,7 +14,7 @@ The XFCE desktop environment, created as a fork of the Common Desktop Environmen
 
 It is also one of the most accessible desktop environments to combine with alternate window managers, such as Awesome or i3. This procedure, however, will get you up and running with Rocky Linux and a more typical XFCE installation.
 
-## Prerequisiti
+## Prerequisites
 
 - A workstation or notebook
 - A desire to run XFCE as your desktop instead of the default GNOME desktop
@@ -287,6 +287,6 @@ It is also one of the most accessible desktop environments to combine with alter
     
     Dovrebbe apparire un prompt di login nella GUI di XFCE e, una volta effettuato il login, si avrà a disposizione tutto l'ambiente XFCE.
 
-## Conclusione
+## Conclusion
 
 XFCE is a light environment with a simplistic interface. It is an alternative to the default GNOME desktop on Rocky Linux. Se si utilizza Rocky Linux 9, gli sviluppatori hanno creato una pratica immagine live che velocizza il processo di installazione.
