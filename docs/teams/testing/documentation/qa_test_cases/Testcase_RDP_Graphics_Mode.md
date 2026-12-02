@@ -44,9 +44,10 @@ This test case will verify that release-blocking installers function as intended
 
 1. Boot the system from the prepared optical, USB media or virtual device attachment.
    - Examples: [QA:Testcase Custom Boot Methods Boot ISO](Testcase_Custom_Boot_Methods_Boot_Iso.md)
-2. Interrupt the kernel boot and specify the appropriate RDP installation option on the boot command line.
-3. Proceed with installation on the test system. **Depending on installer choices this MAY destroy all the data on the test system.**
-4. Depending on the choice or `direct` or `connect` mode connect inbound to the system under test or wait for it to connect to your listening RDP client.
+2. At the GRUB prompt, interrupt the kernel boot by pressing the letter `e` and specify the following options on the line that starts with 'linux':
+   `inst.rdp inst.rdp.username=user inst.rdp.password=password`
+3. Proceed with installation on the test system by pressing Ctrl+x. **Depending on installer choices this MAY destroy all the data on the test system.** If you are watching the screen, it should boot to the text installer screen for anaconda reading "Starting GNOME remote desktop in RDP mode..." followed by "GNOME remote desktop is now running." Take node of the IP listed.
+4. From the client system, use the IP, user, and password to connect to the installer. You may need to accept the self-signed installer certificate to continue.
 
 !!! error "DATA LOSS"
     If you choose to complete the installation of the test system any/all data on the system may be lost. Please do not install on a system whose contents you need to keep.
@@ -56,7 +57,7 @@ This test case will verify that release-blocking installers function as intended
 1. Connection to (with direct mode) or from (in connect mode) to the Anaconda installer using RDP is possible.
 2. Anaconda installer presents a usable graphical intallation environment.
 3. System under test can be installed normally.
-4. After reboot system boots into graphical environment.
-5. After login user is able to operate the graphical environment.
+4. After reboot system boots correctly.
+5. User is able to log in after boot.
 
 {% include 'teams/testing/qa_testcase_bottom.md' %}
