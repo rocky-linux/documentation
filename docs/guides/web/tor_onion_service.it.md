@@ -13,7 +13,7 @@ tags:
 
 ## Introduzione
 
-[Tor](https://www.torproject.org/) è un servizio e un software di anonimato che instrada il traffico attraverso tre server gestiti da volontari e chiamati relay. Il design a tre hop serve a garantire la privacy contrastando i tentativi di sorveglianza.
+[Tor](https://www.torproject.org/) è un servizio e un software di anonimato che instrada il traffico attraverso tre server gestiti da volontari e chiamati relay. Il design a tre hop serve a garantire la privacy resistendo ai tentativi di sorveglianza.
 
 Una caratteristica di Tor è la possibilità di eseguire siti web nascosti, esclusivi di Tor, chiamati [onion services](https://community.torproject.org/onion-services/). Tutto il traffico verso un servizio onion è quindi privato e crittografato.
 
@@ -21,11 +21,11 @@ Una caratteristica di Tor è la possibilità di eseguire siti web nascosti, escl
 
 I requisiti minimi per l'utilizzo di questa procedura sono i seguenti:
 
-- La possibilità di eseguire comandi come utente root o di usare `sudo` per elevare i privilegi.
-- Familiarità con un editor a riga di comando. L'autore utilizza `vi` o `vim`, ma potete sostituirlo con il vostro editor preferito.
+- La possibilità di eseguire comandi come utente root o di utilizzare `sudo` per elevare i privilegi
+- Familiarità con un editor a riga di comando. L'autore utilizza `vi` o `vim`, ma è possibile sostituirli con il proprio editor preferito
 - Un server web in esecuzione su localhost o su un'altra porta TCP/IP
 
-## Installazione di Tor
+## Installare Tor
 
 Per installare Tor, è necessario prima installare EPEL (Extra Packages for Enterprise Linux) ed eseguire gli aggiornamenti:
 
@@ -39,7 +39,7 @@ Quindi installare Tor:
 dnf -y install tor
 ```
 
-## Configurazione di Tor
+## Configurare Tor
 
 Una volta installati i pacchetti, è necessario configurare Tor. L'autore usa `vi` per questo, ma se preferite `nano` o qualcos'altro, sostituitelo pure:
 
@@ -54,7 +54,7 @@ HiddenServiceDir /var/lib/tor/onion-site/
 HiddenServicePort 80 127.0.0.1:80
 ```
 
-### Uno sguardo più approfondito
+### Osservare da più vicino
 
 - "HiddenServiceDir" è la posizione del nome host e delle chiavi crittografiche del servizio onion. Le chiavi sono memorizzate in `/var/lib/tor/onion-site/`
 - La "HiddenServicePort" è l'inoltro della porta dal server locale al servizio onion. Si sta inoltrando 127.0.0.1:80 alla porta 80 del nostro servizio Tor
@@ -80,7 +80,7 @@ http:// {
 }
 ```
 
-## Test e Messa in Funzione
+## Test e avvio
 
 Una volta impostata la configurazione del relay Tor, il passo successivo è quello di attivare i demoni Tor e Caddy:
 
