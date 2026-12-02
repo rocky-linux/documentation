@@ -349,7 +349,7 @@ ESEGUIRE L'ESERCIZIO DAL SISTEMA PARTNER
     cd /mnt/nfs-remote ; rm -f   
     ```
 
-    !!! question
+    !!! question "Domanda"
 
      Il tentativo è riuscito?
 
