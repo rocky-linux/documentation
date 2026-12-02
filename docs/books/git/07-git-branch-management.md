@@ -271,7 +271,7 @@ PS > cat .\start.log
 GNU/Linux
 ```
 
-Since the modification operation of the dev branch has been merged into the master branch, the dev branch is no longer needed:
+Since you have a successful completion of merging the dev branch into the master branch, the dev branch is no-longer needed:
 
 ```
 PS > git branch -d dev

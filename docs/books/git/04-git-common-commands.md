@@ -52,7 +52,7 @@ For those who are not familiar with Git, these contents may not be easy to under
 
 ## File Status Demonstration
 
-In the previous document, the author used E:\git-test\ as the Git project directory.
+In the previous document, the author used `E:\git-test\` as the Git project directory.
 
 In PowerShell, `new-Item` represents creating a file with blank content, partially similar to the `touch` command in GNU/Linux. Add a new file to the project directory, and the file status is "Untracked" at this time:
 
