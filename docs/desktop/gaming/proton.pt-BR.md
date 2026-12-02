@@ -12,7 +12,7 @@ Since Proton's conception in August 2018, 802 reviews have been posted to the [P
 
 Unlike Wine, Proton typically requires no configuration and is intended for the complete beginner. Just install Steam and enable Proton!
 
-## Assumptions
+## Pré-Requisitos
 
 - A Rocky Linux Workstation with a desktop environment
 - Flatpak
