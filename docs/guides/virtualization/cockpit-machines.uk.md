@@ -91,6 +91,6 @@ While Cockpit is great for creating and managing virtual machines, there are a f
 
 Fortunately, you can create these at the command line, and then Cockpit can use them.
 
-## Висновок
+## Conclusion
 
 Cockpit is an invaluable tool for managing a Rocky Linux server via a web interface. It is personally the author's go-to tool for creating virtual machines in their home lab. While `cockpit-machines` may not be as full-featured as ESXi or Proxmox, it gets the job done for 90% of hypervisor use cases.
