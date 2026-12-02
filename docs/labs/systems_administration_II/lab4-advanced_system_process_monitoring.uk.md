@@ -278,7 +278,7 @@ tags:
    export MYPID=$(pgrep strace_script) ; echo $MYPID
    ```
 
-   Вихід
+   Вихід:
 
    ```bash
    4006301
@@ -316,7 +316,7 @@ tags:
 
    Наша зразкова система показує підсумковий звіт таким чином:
 
-   Вихід
+   Вихід:
 
    ```bash
    strace: Process 4006301 attached
@@ -756,7 +756,7 @@ CPU affinity прив’язує конкретні процеси або пот
    taskset -p $MYPID
    ```
 
-   Вихід
+   Вихід:
 
    ```bash
    pid 1211483's current affinity mask: f
@@ -970,7 +970,7 @@ CPU affinity прив’язує конкретні процеси або пот
    schedtool $MYPID
    ```
 
-   Вихід
+   Вихід:
 
    ```bash
    PID 2565081: PRIO   0, POLICY N: SCHED_NORMAL  , NICE   0, AFFINITY 0xf
@@ -1018,7 +1018,7 @@ CPU affinity прив’язує конкретні процеси або пот
 
 #### Щоб завершити та очистити процес `cpu_load_generator.sh`
 
-1. Все готово. Завершіть сценарій і видаліть сценарій `cpu_load_generator.sh`.
+1. All done. Завершіть сценарій і видаліть сценарій `cpu_load_generator.sh`.
 
    ```bash
    kill $MYPID
