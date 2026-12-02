@@ -282,7 +282,7 @@ Il comando `mv` (==Move==) fornisce uno strumento per la gestione dei file nel s
 
 6. Senza cambiare la directory corrente, elencare il contenuto della folder2.
 
-    !!! question
+    !!! question "Domanda"
    
         Qual è il comando per farlo? Elencare anche l'output del comando?
 
@@ -465,7 +465,7 @@ In questo esercizio imparerai come accedere in modo anonimo a un server FTP e sc
     ftp>
     ```
 
-9. Passare alla modalità binaria. Digita:
+9. Passare alla modalità binaria. Digitare:
 
     ```bash
     ftp> binary
@@ -486,7 +486,7 @@ In questo esercizio imparerai come accedere in modo anonimo a un server FTP e sc
     226 Transfer complete.
     ```
 
-11. Passare alla directory `pub` . Digita:
+11. Passare alla directory `pub` . Digitare:
 
     ```bash
     ftp> cd  pub
@@ -510,7 +510,7 @@ In questo esercizio imparerai come accedere in modo anonimo a un server FTP e sc
     389363 bytes received in 0.0745 secs (5.1e+03 Kbytes/sec)
     ```
 
-14. Disconnettersi dal server FTP e chiudere il *client ftp*. Digita:
+14. Disconnettersi dal server FTP e chiudere il *client ftp*. Digitare:
 
     ```bash
     ftp> bye
@@ -520,7 +520,7 @@ In questo esercizio imparerai come accedere in modo anonimo a un server FTP e sc
 
 16. Assicuratevi di trovarvi ancora nella directory `downloads` della vostra macchina in locale.
 
-    !!! question
+    !!! question "Domanda"
     
          Elencare i file nella cartella downloads.
 
@@ -555,7 +555,7 @@ Ogni programma avviato su un sistema Linux ha tre descrittori di file aperti, *s
 
 5. Esaminare il contenuto del file myredirects.
 
-    !!! question
+    !!! question "Domanda"
    
         È cambiato. Cos'è successo?
 
@@ -656,7 +656,7 @@ Utilizzare le linee guida riportate di seguito:
     [root@localhost folder1]# ls –l hgh_ghz 2> order2.txt > order2.txt
     ```
 
-    !!! question
+    !!! question "Domanda"
 
      Esamina il file "order2.txt" e spiega cosa è successo?
 
@@ -666,7 +666,7 @@ Utilizzare le linee guida riportate di seguito:
     [root@localhost folder1]# ls –l tep_f > standard_out 2> standard_err
     ```
 
-    !!! question
+    !!! question "Domanda"
 
      Sono stati creati due nuovi file. Quali sono i nomi dei file e qual è il loro contenuto?
 
@@ -772,7 +772,7 @@ Se non si specifica alcuna directory o percorso, `find` cercherà nella director
 
 1. Assicurarsi di trovarsi nella directory home.
 
-2. Utilizzare il comando find per visualizzare tutti i file nella directory corrente (`pwd`). Digita:
+2. Utilizzare il comando find per visualizzare tutti i file nella directory corrente (`pwd`). Digitare:
 
     ```bash
     [root@localhost root]# find
@@ -792,7 +792,7 @@ Se non si specifica alcuna directory o percorso, `find` cercherà nella director
     Il risultato mostra il comportamento predefinito di find quando viene utilizzato senza alcuna opzione.  
 Visualizza tutti i file e le directory (*compresi i file nascosti*) nella directory di lavoro in modo ricorsivo.
 
-3. Ora utilizzate `find` per trovare solo le directory nella vostra *pwd*. Digita:
+3. Ora utilizzate `find` per trovare solo le directory nella vostra *pwd*. Digitare:
 
     ```bash
     [root@localhost root]# find -type d
@@ -822,13 +822,13 @@ Visualizza tutti i file e le directory (*compresi i file nascosti*) nella direct
     La ricerca verrà eseguita solo su 3 directory di profondità dalla directory `/`. L'asterisco utilizzato nel comando sopra riportato è uno dei caratteri “*jolly*” presenti in Linux.  
 L'uso dei caratteri jolly in Linux è chiamato “*globbing*”.
 
-5. Utilizzare il comando `find` per trovare tutti i file nella "pwd" che hanno una dimensione "inferiore" a 200 kilobyte. Digita:
+5. Utilizzare il comando `find` per trovare tutti i file nella "pwd" che hanno una dimensione "inferiore" a 200 kilobyte. Digitare:
 
     ```bash
     [root@localhost root]# find   . –size    -200k
     ```
 
-6. Utilizzare il comando `find` per trovare tutti i file nella directory corrente che sono "più grandi" di 10 kilobyte e visualizzare anche il loro "tipo di file". Digita:
+6. Utilizzare il comando `find` per trovare tutti i file nella directory corrente che sono "più grandi" di 10 kilobyte e visualizzare anche il loro "tipo di file". Digitare:
 
     ```bash
     [root@localhost root]#  find   . –size  +10k   –exec    file     "{ }"      ";"
@@ -876,13 +876,13 @@ Tuttavia, è importante ricordare che i risultati potrebbero non essere sempre a
 
     Si noti che i tre file creati nel passaggio 1 NON sono stati trovati.
 
-3. Si forzerà un aggiornamento del database utilizzando `updatedb` per consentirgli di rilevare tutti i file appena creati. Digita:
+3. Si forzerà un aggiornamento del database utilizzando `updatedb` per consentirgli di rilevare tutti i file appena creati. Digitare:
 
     ```bash
     [root@localhost folder1]# updatedb
     ```
 
-4. Ora riprovare la ricerca. Digita:
+4. Ora riprovare la ricerca. Digitare:
 
     ```bash
     [root@localhost folder1]# locate temp
