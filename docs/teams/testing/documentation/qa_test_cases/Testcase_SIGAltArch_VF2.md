@@ -1,7 +1,7 @@
 ---
 title: QA:Testcase SIG/AltArch VF2
 author: Chris Stackpole
-contributors: 
+contributors: Bryan Zuelly
 tags:
   - testing
   - qa
@@ -27,9 +27,9 @@ All items in this category are considered ⬇️ - Low priority. It would be goo
 
 ## Setup
 
-1. A RPi
-2. A spare microSD card
-3. Flash image to microSD card. Method can vary depending on device.
+1. A VisionFive 2
+2. A spare microSD card or nvme 
+3. Flash image to storage of choice. Method can vary depending on device.
 
 ## How to test
 
@@ -58,16 +58,6 @@ Description:- `cat ~/README` and verify content and that the correct device is l
 ### Does the expand filesystem script work?
 
 Description:-  See README for details for each device. In most cases `sudo rootfs-expand` .
-
-### Can the device connect to a wireless network?
-
-Description:- Verify the wifi works. Generic directions below.
-
-```
-sudo nmcli radio wifi = enabled
-sudo nmcli dev wifi list
-sudo nmcli dev wifi connect network-ssid password "network-password"
-```
 
 ### Can the device connect to ethernet RJ45 network?
 

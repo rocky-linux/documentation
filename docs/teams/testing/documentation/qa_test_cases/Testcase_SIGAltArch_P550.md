@@ -1,7 +1,7 @@
 ---
 title: QA:Testcase SIG/AltArch P550
 author: Chris Stackpole
-contributors: 
+contributors: Bryan Zuelly
 tags:
   - testing
   - qa
@@ -56,16 +56,6 @@ Description:- `cat ~/README` and verify content and that the correct device is l
 ### Does the expand filesystem script work?
 
 Description:-  See README for details for each device. In most cases `sudo rootfs-expand` .
-
-### Can the device connect to a wireless network?
-
-Description:- Verify the wifi works. Generic directions below.
-
-```
-sudo nmcli radio wifi = enabled
-sudo nmcli dev wifi list
-sudo nmcli dev wifi connect network-ssid password "network-password"
-```
 
 ### Can the device connect to ethernet RJ45 network?
 
