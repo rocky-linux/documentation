@@ -14,9 +14,9 @@ tags:
 
 Dans ce chapitre, vous allez découvrir PHP et PHP-FPM.
 
-**PHP** (**P**HP **H**ypertext **P**reprocessor) est un langage de programmation libre spécialement conçu pour le développement d'applications Web. In 2024, PHP represented a little less than 80% of the web pages generated in the world. PHP est open-source et est le cœur des CMS les plus répandus (WordPress, Drupal, Joomla!, Magento, ...).
+**PHP** (**P**HP **H**ypertext **P**reprocessor) est un langage de programmation libre spécialement conçu pour le développement d'applications Web. En 2024, PHP représentait un peu moins de 80% des pages web générées dans le monde. PHP est open-source et est le cœur des CMS les plus répandus (WordPress, Drupal, Joomla!, Magento, ...).
 
-**PHP-FPM** (**F**astCGI **P**rocess **M**anager) est intégré à PHP depuis sa version 5.3.3. La version `FastCGI` de `PHP` apporte des fonctionnalités supplémentaires.
+**PHP-FPM** (**F**astCGI **P**rocess **M**anager) est intégré à PHP depuis sa version 5.3.3. La version FastCGI de PHP apporte des caractéristiques supplémentaires.
 
 ****
 
@@ -45,15 +45,15 @@ Dans ce chapitre, vous allez découvrir PHP et PHP-FPM.
 PHP-FPM, **en plus de meilleures performances**, apporte :
 
 - La possibilité de mieux **partitionner les applications** : lancer des processus avec des `uid`/`gid` différents, avec des fichiers `php.ini` personnalisés,
-- La gestion des statistiques,
-- Gestion de journalisation,
-- Dynamic management of processes and restart without service interruption ('graceful').
+- La gestion de statistiques,
+- Gestion de journal,
+- Gestion dynamique des processus et redémarrage sans interruption de service (`graceful`).
 
 !!! note "Remarque"
 
     Since Apache has a PHP module, php-fpm is more commonly used on an Nginx server.
 
-### Choisir une version de PHP
+### Choose a PHP version
 
 Rocky Linux, like its upstream, offers many versions of the language. Some of them have reached the end of their life but are kept to continue hosting historical applications that are not yet compatible with new versions of PHP. Please refer to the [supported versions](https://www.php.net/supported-versions.php) page of the php.net website to choose a supported version.
 
@@ -77,7 +77,7 @@ Vous pouvez désormais activer un module plus récent (PHP 8.3) en entrant la co
  sudo dnf module enable php:8.3
  ```
 
-Vous pouvez maintenant procéder à l'installation du moteur PHP.
+You can now proceed to the installation of the PHP engine.
 
 ### Installation du mode CGI de PHP
 
@@ -103,9 +103,9 @@ Vérifiez votre version avec la commande suivante :
 
 ### Intégration d'Apache
 
-Pour servir des pages PHP en mode CGI, vous devez installer le serveur Apache, le configurer, l'activer et le démarrer.
+To serve PHP pages in CGI mode, you must install the Apache server, configure it, activate it, and start it.
 
-- Installation:
+- Installation :
 
  ```bash
  sudo dnf install httpd
@@ -118,7 +118,7 @@ Pour servir des pages PHP en mode CGI, vous devez installer le serveur Apache, l
  sudo systemctl status httpd
  ```
 
-- N'oubliez pas de configurer le pare-feu :
+- Do not forget to configure the firewall:
 
  ```bash
  sudo firewall-cmd --add-service=http --permanent
@@ -139,7 +139,7 @@ Use a web browser to check that the server works properly by going to the page [
 
 !!! warning "Avertissement"
 
-    Ne laissez en aucun cas le fichier `info.php` sur votre serveur !
+    Do not leave the `info.php` file on your server!
 
 ### Installation of the PHP cgi mode (PHP-FPM)
 
@@ -202,10 +202,10 @@ php_value[session.save_path]    = /var/lib/php/session
 php_value[soap.wsdl_cache_dir]  = /var/lib/php/wsdlcache
 ```
 
-| Instructions | Observation                                                                                                                                                                                                              |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `[pool]`     | Nom du pool de processus. Le fichier de configuration peut comprendre plusieurs groupes de processus (le nom du pool entre parenthèses démarre une nouvelle section). |
-| `listen`     | Définit l'interface d'écoute ou le socket Unix utilisé.                                                                                                                                                  |
+| Instructions | Description                                                                                                                                                                         |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[pool]`     | Process pool name. The configuration file can comprise several process pools (the pool's name in brackets starts a new section). |
+| `listen`     | Defines the listening interface or the Unix socket used.                                                                                                            |
 
 #### Configuring the way to access php-fpm processes
 
@@ -221,7 +221,7 @@ Or with a UNIX socket:
 
 !!! note "Remarque"
 
-    L'utilisation d'un `socket` lorsque le serveur Web et le serveur PHP sont sur la même machine supprime la couche TCP/IP et optimise les performances.
+    Using a socket when the web server and PHP server are on the same machine removes the TCP/IP layer and optimizes the performance.
 
 When working with an interface, you have to configure `listen.owner`, `listen.group`, `listen.mode` to specify the owner, the owner group, and the rights of the UNIX socket. **Warning:** Both servers (web and PHP) must have access rights on the socket.
 
@@ -229,7 +229,7 @@ When working with a socket, you must configure `listen.allowed_clients` to restr
 
 Example: `listen.allowed_clients = 127.0.0.1`
 
-#### Configuration statique ou dynamique
+#### Static or dynamic configuration
 
 You can manage PHP-FPM processes statically or dynamically.
 
@@ -244,7 +244,7 @@ This configuration starts with 10 processes.
 
 In dynamic mode, PHP-FPM starts at _most_ the number of processes specified by the`pm.max_children` value. It first starts some processes corresponding to `pm.start_servers`, keeping at least the value of `pm.min_spare_servers` of inactive processes and, at most, `pm.max_spare_servers` of inactive processes.
 
-Exemple :
+Exemple :
 
 ```bash
 pm = dynamic
@@ -262,9 +262,9 @@ A third mode of operation is the `ondemand` mode. This mode only starts a proces
 
 !!! note "Remarque"
 
-    La configuration du mode de fonctionnement de PHP-FPM est essentielle pour assurer le fonctionnement optimal de votre serveur web.
+    The configuration of the operating mode of PHP-FPM is essential to ensure the optimal functioning of your web server.
 
-#### Status du processus
+#### Process status
 
 Semblable à Apache et son module `mod_status`, PHP-FPM propose une page d'état de processus.
 
@@ -292,7 +292,7 @@ max children reached: 0
 slow requests:        0
 ```
 
-#### Journalisation des requêtes longues
+#### Logging long requests
 
 The `slowlog` directive specifies the file that receives logging requests that are too long (for instance, whose time exceeds the value of the `request_slowlog_timeout` directive).
 
@@ -305,7 +305,7 @@ slowlog = /var/log/php-fpm/www-slow.log
 
 A value of 0 for `request_slowlog_timeout` disables logging.
 
-### Intégration de NGinx
+### NGinx integration
 
 The default setting of nginx already includes the necessary configuration to make PHP work with PHP-FPM.
 
@@ -359,7 +359,7 @@ location ~ \.php$ {
 }
 ```
 
-### Intégration d'Apache
+### Apache integration
 
 The configuration of Apache to use a PHP pool is quite simple. You have to use the proxy modules with a `ProxyPassMatch` directive, for example:
 
@@ -379,11 +379,11 @@ The configuration of Apache to use a PHP pool is quite simple. You have to use t
 
 ```
 
-### Configuration des Pools PHP
+### Solid configuration of PHP pools
 
 Optimizing the number of requests served and analyzing the memory used by the PHP scripts is necessary to maximize the number of launched threads.
 
-Tout d’abord, vous devez connaître la quantité moyenne de mémoire utilisée par un processus PHP avec la commande :
+First of all, you need to know the average amount of memory used by a PHP process with the command:
 
 ```bash
 while true; do ps --no-headers -o "rss,cmd" -C php-fpm | grep "pool www" | awk '{ sum+=$1 } END { printf ("%d%s\n", sum/NR/1024,"Mb") }' >> avg_php_proc; sleep 60; done
@@ -414,11 +414,11 @@ avec :
 - `pm.min_spare_servers` = 25% of `max_children`
 - `pm.max_spare_servers` = 75% of `max_children`
 
-### Configuration de l'`OPcache`
+### Opcache configuration
 
 The `opcache` (Optimizer Plus Cache) is the first level of cache that you can influence.
 
-Il garde les scripts PHP compilés en mémoire, ce qui a un impact important sur l'exécution des pages Web (supprime la lecture du script sur disque + le temps de compilation).
+It keeps the compiled PHP scripts in memory, which strongly impacts the execution of the web pages (removes the reading of the script on disk + the compilation time).
 
 To configure it, you must work on:
 
