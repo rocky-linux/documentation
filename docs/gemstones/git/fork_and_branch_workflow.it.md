@@ -38,7 +38,7 @@ Questa Gemma spiega come impostare un repository locale per contribuire a un pro
    - `--clone=true`: Clona il forked repository sulla macchina locale.
    - `--remote=true`: Aggiunge il repository originale come remoto, consentendo di sincronizzare gli aggiornamenti futuri.
 
-2. Navigare nella directory del repository locale. Digita:
+2. Navigare nella directory del repository locale. Digitare:
 
    ```bash
    cd documentation
