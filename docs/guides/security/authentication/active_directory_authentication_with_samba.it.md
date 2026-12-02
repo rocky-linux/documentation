@@ -109,7 +109,7 @@ Se il processo ha successo, si dovrebbe essere in grado di estrarre le informazi
 AD\administrator:*:1450400500:1450400513:Administrator:/home/administrator@ad.company.local:/bin/bash
 ```
 
-!!! Note "Nota"
+!!! Note
 
 ```
 `getent` ottiene le voci dalle librerie Name Service Switch (NSS). Ciò significa che, al contrario di `passwd` o `dig` per esempio, interrogherà diversi database, tra cui `/etc/hosts` per `getent hosts` o da `samba` nel caso di `getent passwd`.
