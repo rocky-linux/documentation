@@ -1,7 +1,7 @@
 ---
 title: RADIUS Server FreeRADIUS
 author: Neel Chauhan
-contributors: Spencer Steven
+contributors: Steven Spencer
 tested_with: 9.4
 tags:
   - security
@@ -13,11 +13,11 @@ tags:
 
 RADIUS è un protocollo AAA (autenticazione, autorizzazione e registrazione) per la gestione dell'accesso alla rete. [FreeRADIUS](https://www.freeradius.org/) è il server RADIUS di fatto per Linux e altri sistemi Unix-like.
 
-## Prerequisiti e presupposti
+## Prerequisiti
 
 I requisiti minimi per questa procedura sono i seguenti:
 
-- La possibilità di eseguire comandi come utente root o di usare `sudo` per elevare i privilegi.
+- La possibilità di eseguire comandi come utente root o di utilizzare `sudo` per elevare i privilegi
 - Un client RADIUS, ad esempio un router, uno switch o un punto di accesso Wi-Fi
 
 ## Installazione di FreeRADIUS
