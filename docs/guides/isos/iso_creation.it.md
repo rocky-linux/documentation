@@ -1,7 +1,7 @@
 ---
 title: Creare una ISO Rocky Linux personalizzata
 author: Howard Van Der Wal
-contributors: Steven Spencer, Franco Colussi
+contributors: Steven Spencer, Ganna Zhyrnova
 tested with: 9.5
 tags:
   - create
@@ -9,13 +9,13 @@ tags:
   - ISO
 ---
 
-## Introduzione
+## Introduction
 
 Potrebbe essere necessario creare una ISO personalizzata per varie ragioni. Si potrebbe voler cambiare il processo di boot, aggiungere pacchetti specifici o aggiornare un file di configurazione.
 
 Questa guida spiega come costruire la propria ISO di Rocky Linux dall'inizio alla fine.
 
-## Prerequisiti
+## Prerequisites
 
 - Una macchina 64-bit con Rocky Linux 9
 - Un'immagine ISO DVD di Rocky Linux 9
@@ -116,6 +116,6 @@ repo --name=extra-repo --baseurl=file:///run/install/repo/baseos/
 mkksiso --add ~/baseos --ks example-ks.cfg ~/Rocky-9.5-x86_64-dvd.iso ~/Rocky-9.5-x86_64-dvd-new.iso
 ```
 
-## Conclusione
+## Conclusion
 
 Qui condivido alcune opzioni per modificare e creare la vostra ISO Rocky Linux. Per ulteriori modi, tra cui la modifica degli argomenti della riga di comando del kernel, l'autore consiglia vivamente di consultare la documentazione di [mkksiso](https://weldr.io/lorax/mkksiso.html) in modo più dettagliato.
