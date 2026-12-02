@@ -81,7 +81,7 @@ Per i principianti, questi comandi aprono la porta RDP nel firewall in modo da p
 
 Se non si desidera riavviare il sistema, è necessario disconnettersi. RDP utilizza le credenziali dell'account utente per la sicurezza. Non è possibile effettuare l'accesso da remoto mentre si è già connessi al desktop in locale. Almeno, non sullo stesso account utente.
 
-!!! info
+!!! info "Informazione"
 
 ```
 È anche possibile utilizzare l'applicazione Firewall per gestire `firewalld` e aprire tutte le porte desiderate. Controllate questo spazio per un link alla mia guida all'installazione e all'uso dell'applicazione Firewall.
