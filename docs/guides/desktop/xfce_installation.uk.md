@@ -5,7 +5,7 @@ contributors: Steven Spencer, Antoine Le Morvan, K.Prasad, Ganna Zhyrnova
 tested_with: 8.9, 9.5
 tags:
   - xfce
-  - desktop
+  - робочий стіл
 ---
 
 # Середовище робочого столу XFCE
