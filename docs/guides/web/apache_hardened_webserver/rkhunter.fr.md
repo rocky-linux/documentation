@@ -21,7 +21,7 @@ Rootkit Hunter (`rkhunter`) est un outil bien connu pour vérifier les vulnérab
 
 ## Prérequis
 
-- Proficiency with a command-line editor (using `vi` in this example)
+- Maîtrise d'un éditeur de ligne de commande (nous utilisons `vi` dans nos exemples)
 - Être à l'aise avec la saisie de commandes à partir de la ligne de commande, la consultation de journaux et d'autres tâches générales d'administrateur de systèmes
 - Il est utile de comprendre ce qui peut déclencher une réponse à des fichiers modifiés sur le système de fichiers (comme les mises à jour de paquets)
 - Exécuter toutes les commandes en tant que `root` ou en tant qu'utilisateur normal avec `sudo`
