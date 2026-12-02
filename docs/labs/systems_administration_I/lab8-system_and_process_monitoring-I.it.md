@@ -59,7 +59,7 @@ Questi esercizi trattano vari argomenti relativi al monitoraggio e alla gestione
    ls -l /proc/1/exe
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è il percorso dell'eseguibile dietro il PID 1?
@@ -71,7 +71,7 @@ Questi esercizi trattano vari argomenti relativi al monitoraggio e alla gestione
    ps -p 1 -o comm=
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Il comando `ps` conferma il nome del processo?
@@ -83,13 +83,13 @@ Questi esercizi trattano vari argomenti relativi al monitoraggio e alla gestione
    ps -p 1 -o args=
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è il percorso completo e gli argomenti della riga di comando per il processo con PID 1?
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Perché il processo con PID 1 è importante su un sistema Linux?
@@ -105,7 +105,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
    ps auxf
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è la struttura dell'elenco dei processi e quali informazioni vengono visualizzate?
@@ -125,7 +125,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
    ps -eH
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali ulteriori dettagli vengono mostrati in questo formato?
@@ -137,7 +137,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
    ps aux --sort=-%cpu
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quale processo sta consumando più CPU?
@@ -149,7 +149,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 #### Per terminare un processo utilizzando `kill`
 
-1. Avviare un processo di sospensione a lungo termine in background e visualizzare il PID sul terminale. Digita:
+1. Avviare un processo di sospensione a lungo termine in background e visualizzare il PID sul terminale. Digitare:
 
    ```bash
    (sleep 3600 & MYPROC1=$! && echo PID is: $MYPROC1) 2>/dev/null
@@ -179,7 +179,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 #### Per terminare i processi utilizzando i segnali `kill`
 
-1. Avviare un nuovo processo in sospeso e prendere nota del suo PID. Digita:
+1. Avviare un nuovo processo in sospeso e prendere nota del suo PID. Digitare:
 
    ```bash
    (sleep 3600 & MYPROC2=$! && echo PID is: $MYPROC2) 2>/dev/null
@@ -191,7 +191,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
    PID is: 1333258
    ```
 
-2. Inviare un segnale diverso (ad esempio, SIGHUP) al nuovo processo in sospeso. Digita:
+2. Inviare un segnale diverso (ad esempio, SIGHUP) al nuovo processo in sospeso. Digitare:
 
    ```bash
    kill -1 $MYPROC2
@@ -199,14 +199,14 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
    Verificare che $MYPROC2 non sia più presente nella tabella dei processi.
 
-3. Avviare un nuovo processo ping e prendere nota del suo PID. Digita:
+3. Avviare un nuovo processo ping e prendere nota del suo PID. Digitare:
 
    ```bash
    { ping localhost > /dev/null 2>&1 & MYPROC3=$!; } \
        2>/dev/null; echo "PID is: $MYPROC3"
    ```
 
-4. Utilizzare il comando `kill` per inviare un segnale `SIGTERM` al processo ping. Digita:
+4. Utilizzare il comando `kill` per inviare un segnale `SIGTERM` al processo ping. Digitare:
 
    ```bash
    kill -15 $MYPROC3
@@ -214,7 +214,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
    Sostituire MYPROC3 con il PID effettivo del processo sul vostro sistema.
 
-5. Avviare un processo di lunga durata utilizzando il comando `cat`. Digita:
+5. Avviare un processo di lunga durata utilizzando il comando `cat`. Digitare:
 
    ```bash
    { cat /dev/random > /dev/null 2>&1 & MYPROC4=$!; } \
@@ -231,7 +231,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
    Verificare che il processo sia terminato.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiegare lo scopo dell'invio di segnali ai processi utilizzando il comando `kill` e il significato dei diversi tipi di segnale.
@@ -249,7 +249,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
    top
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali informazioni vengono visualizzate nell'interfaccia superiore?
@@ -257,7 +257,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 2. Osservare l'utilizzo della CPU e della memoria dei processi nell'interfaccia superiore.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali processi consumano più CPU e memoria?
@@ -265,7 +265,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 3. Ordinare i processi in `top` in base all'utilizzo della CPU (premere P) e all'utilizzo della memoria (premere M).
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali sono i processi che consumano più CPU e memoria dopo l'ordinamento?
@@ -293,7 +293,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 4. Individuare e selezionare il processo che richiede molte risorse nell'interfaccia superiore.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è l'ID del processo e l'utilizzo delle risorse del processo intensivo?
@@ -301,7 +301,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 5. Modificare l'ordine di ordinamento in `top` per visualizzare i processi che utilizzano più CPU o memoria (premere P o M).
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è il processo che si trova in cima alla lista dopo l'ordinamento?
@@ -317,7 +317,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
    top
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali informazioni vengono visualizzate nella schermata superiore?
@@ -325,7 +325,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 2. Utilizzare il tasto 1 per visualizzare un riepilogo dell'utilizzo dei singoli core della CPU.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è la ripartizione dell'utilizzo del core della CPU per ciascun core?
@@ -333,7 +333,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 3. Premere u per visualizzare i processi di un utente specifico. Inserire il vostro nome utente.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali processi sono attualmente in esecuzione per il vostro utente?
@@ -341,7 +341,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 4. Ordinare i processi in base all'utilizzo della memoria (premere M) e osservare i processi che consumano più memoria.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali processi stanno utilizzando più memoria?
@@ -349,7 +349,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 5. Uscire da top premendo ++"q"++.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiegare l'importanza del monitoraggio delle risorse di sistema mediante il comando `top` e come questo possa aiutare a risolvere i problemi relativi alle prestazioni.
@@ -361,7 +361,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 #### Regolare la priorità del processo utilizzando `nice`
 
-1. Avviare un processo che richieda un uso intensivo della CPU con priorità predefinita/normale. Digita:
+1. Avviare un processo che richieda un uso intensivo della CPU con priorità predefinita/normale. Digitare:
 
    ```bash
    bash -c  'while true; do echo "Default priority: The PID is $$"; done'
@@ -382,13 +382,13 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
    Si noti il valore del PID visualizzato continuamente sullo schermo del vostro sistema.
 
-2. In un altro terminale, utilizzando il valore PID, controllare la priorità predefinita del processo utilizzando `ps`. Digita:
+2. In un altro terminale, utilizzando il valore PID, controllare la priorità predefinita del processo utilizzando `ps`. Digitare:
 
    ```bash
    ps -p <PID> -o ni
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è la priorità predefinita del processo in esecuzione (valore `nice`)?
@@ -396,19 +396,19 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 3. Utilizzando il PID del processo stampato, terminare il processo utilizzando il comando `kill`.
 
-4. Utilizzando il comando `nice`, riavviare un processo simile con un valore di niceness inferiore (ovvero più favorevole al processo O con priorità più alta). Utilizzare un valore `nice` pari a `-20`. Digita:
+4. Utilizzando il comando `nice`, riavviare un processo simile con un valore di niceness inferiore (ovvero più favorevole al processo O con priorità più alta). Utilizzare un valore `nice` pari a `-20`. Digitare:
 
    ```bash
    nice -n -20 bash -c  'while true; do echo "High priority: The PID is $$"; done'
    ```
 
-5. Utilizzando il valore del PID, controllare la priorità del processo utilizzando `ps`. Digita:
+5. Utilizzando il valore del PID, controllare la priorità del processo utilizzando `ps`. Digitare:
 
    ```bash
    ps -p <PID> -o ni
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     La priorità del processo è stata impostata correttamente?
@@ -430,7 +430,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
    ...<SNIP>...
    ```
 
-8. Controllare la priorità personalizzata del processo utilizzando `ps`. Digita:
+8. Controllare la priorità personalizzata del processo utilizzando `ps`. Digitare:
 
    ```bash
    ps -p <PID> -o ni
@@ -442,13 +442,13 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
 #### Per regolare la priorità di un processo in esecuzione utilizzando `renice`
 
-1. Avviare un processo che richieda un uso intensivo della CPU, come un calcolo matematico complesso con l'utilità md5sum. Digita:
+1. Avviare un processo che richieda un uso intensivo della CPU, come un calcolo matematico complesso con l'utilità md5sum. Digitare:
 
    ```bash
    find / -path '/proc/*' -prune -o -type f -exec md5sum {} \; > /dev/null
    ```
 
-2. Utilizzare il comando `ps` per individuare il PID del processo `find/md5sum` precedente. Digita:
+2. Utilizzare il comando `ps` per individuare il PID del processo `find/md5sum` precedente. Digitare:
 
    ```bash
    ps -C find -o pid=
@@ -466,7 +466,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
    Prendere nota del valore del PID sul sistema.
 
-3. Utilizzare il comando `renice` per impostare la priorità del processo `find/md5sum` in esecuzione su un valore di niceness inferiore (ad esempio, -10, priorità più alta). Digita:
+3. Utilizzare il comando `renice` per impostare la priorità del processo `find/md5sum` in esecuzione su un valore di niceness inferiore (ad esempio, -10, priorità più alta). Digitare:
 
    ```bash
    renice  -n -10 -p $(ps -C find -o pid=)
@@ -480,19 +480,19 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
    Sostituire `<PID>` (sopra) con il PID effettivo del processo in esecuzione.
 
-4. Monitorare l'utilizzo delle risorse per il processo `find/md5sum`, utilizzando `top` (o `htop`).  Digita:
+4. Monitorare l'utilizzo delle risorse per il processo `find/md5sum`, utilizzando `top` (o `htop`).  Digitare:
 
    ```bash
    top -cp $(ps -C find -o pid=)
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Il processo ora riceve una quota maggiore di risorse della CPU?
    ```
 
-5. Modificare la priorità del processo `find/md5sum` impostando un valore `nice` più alto (ad esempio 10, priorità più bassa). Digita:
+5. Modificare la priorità del processo `find/md5sum` impostando un valore `nice` più alto (ad esempio 10, priorità più bassa). Digitare:
 
    ```bash
    renice  -n 10 -p <PID>
@@ -506,7 +506,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
 
    Sostituire `<PID>` (sopra) con il PID effettivo del processo in esecuzione.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiegare come viene utilizzato il comando `nice` per regolare le priorità dei processi e come influisce sull'allocazione delle risorse di sistema.
@@ -526,7 +526,7 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
    pgrep sshd
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali sono gli ID dei processi `sshd`?
@@ -546,13 +546,13 @@ I seguenti passaggi mostrano come utilizzare `ps` per visualizzare le informazio
    pgrep cron
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Esistono processi con il nome “cron”?
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiegare la differenza tra l'uso di `ps` e `pgrep` per identificare e gestire i processi.
@@ -566,7 +566,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
 #### Gestire i processi in background e in primo piano utilizzando `bg` e `fg`
 
-1. Avviare un processo long-running in foreground. Ad esempio, si può usare un comando semplice come `sleep`. Digita:
+1. Avviare un processo long-running in foreground. Ad esempio, si può usare un comando semplice come `sleep`. Digitare:
 
    ```bash
    sleep 300
@@ -574,13 +574,13 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
 2. Sospendere il processo in foreground premendo ++ctrl+z++ sulla tastiera. Questo dovrebbe riportarvi al prompt della shell.
 
-3. Elencare i processi sospesi utilizzando il comando `jobs`. Digita:
+3. Elencare i processi sospesi utilizzando il comando `jobs`. Digitare:
 
    ```bash
    jobs
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è lo stato del lavoro sospeso?
@@ -592,7 +592,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
    fg
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Cosa succede quando si riporta il lavoro in foreground?
@@ -604,13 +604,13 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
    bg
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è lo stato attuale del lavoro?
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiegare lo scopo dei processi in primo piano e in background e come vengono gestiti utilizzando i comandi `fg` e `bg`.
@@ -626,13 +626,13 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
    Sospendere il processo in esecuzione utilizzando ++ctrl+z++.
 
-2. Elencare lo stato di tutti i jobs attivi. Digita:
+2. Elencare lo stato di tutti i jobs attivi. Digitare:
 
    ```bash
    jobs -l
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è lo stato del processo “sleep 300”?
@@ -648,7 +648,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
 #### Per gestire i processi interattivi utilizzando `bg` e `fg`
 
-1. Avviare un processo interattivo come l'editor di testo `vi` per creare e modificare un file di testo di esempio denominato “foobar.txt”. Digita:
+1. Avviare un processo interattivo come l'editor di testo `vi` per creare e modificare un file di testo di esempio denominato “foobar.txt”. Digitare:
 
    ```bash
    vi foobar1.txt
@@ -662,7 +662,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
    bg
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Il processo è ora in esecuzione in background?
@@ -672,7 +672,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
 3. Sospendere la sessione di modifica del testo `vi` in esecuzione premendo ++ctrl+z++.
 
-4. Avviare un'altra sessione separata dell'editor `vi` per creare un altro file di testo denominato “foobar2.txt”. Digita:
+4. Avviare un'altra sessione separata dell'editor `vi` per creare un altro file di testo denominato “foobar2.txt”. Digitare:
 
    ```bash
    vi foobar2.txt
@@ -682,7 +682,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
 6. Sospendere la seconda sessione vi utilizzando ++ctrl+z++.
 
-7. Elencare lo stato di tutti i `job` sul terminale corrente. Digita:
+7. Elencare lo stato di tutti i `job` sul terminale corrente. Digitare:
 
    ```bash
    jobs -l
@@ -711,7 +711,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
     fg %2
     ```
 
-11. Terminare in modo non corretto entrambe le sessioni di modifica `vi` inviando il segnale KILL a entrambi i processi. Eseguire il comando `kill` seguito dal comando jobs. Digita:
+11. Terminare in modo non corretto entrambe le sessioni di modifica `vi` inviando il segnale KILL a entrambi i processi. Eseguire il comando `kill` seguito dal comando jobs. Digitare:
 
     ```bash
      kill -SIGKILL  %1 %2 && jobs
@@ -732,7 +732,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
 1. Selezioniamo un processo in esecuzione standard/comune di cui vogliamo trovare l'ID. Useremo `systemd` come esempio.
 
-2. Utilizzare il comando `pidof` per trovare l'ID del processo di `systemd`. Digita:
+2. Utilizzare il comando `pidof` per trovare l'ID del processo di `systemd`. Digitare:
 
    ```bash
    pidof systemd
@@ -748,7 +748,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
    Sostituire `<PID>` con l'ID del processo ottenuto al punto 2.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiegare la differenza tra `pgrep` e `pidof` per trovare l'ID di processo di un comando in esecuzione.
@@ -760,13 +760,13 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
 #### Esplorare il filesystem /sys
 
-1. Elencare il contenuto della directory /sys. Digita:
+1. Elencare il contenuto della directory /sys. Digitare:
 
    ```bash
    ls /sys
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Che tipo di informazioni sono memorizzate nella directory /sys?
@@ -784,13 +784,13 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
    ls
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali informazioni relative alla CPU sono disponibili nel filesystem /sys?
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiegare lo scopo del filesystem /sys in Linux e il suo ruolo nella gestione dell'hardware e della configurazione del sistema.
@@ -808,7 +808,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
    pkill firefox
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Sono stati terminati tutti i processi con il nome “firefox”?
@@ -820,7 +820,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
     ps aux | grep firefox
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Ci sono processi rimanenti con il nome “firefox”?
@@ -834,7 +834,7 @@ Questo esercizio riguarda la gestione dei processi con `fg` e `bg`.
 
    Verificare che tutti i processi con il nome “firefox” siano stati terminati.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è la differenza tra l'uso di `kill` e `pkill` per terminare i processi in base al nome?
@@ -848,7 +848,7 @@ Questo esercizio riguarda l'uso del potente comando `exec`.
 
 #### Rimpiazzare la shell corrente con un altro comando utilizzando `exec`
 
-1. Avviare una nuova sessione shell. Digita:
+1. Avviare una nuova sessione shell. Digitare:
 
    ```bash
    bash
@@ -874,13 +874,13 @@ Questo esercizio riguarda l'uso del potente comando `exec`.
    ps aux | grep "while true"
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Il comando precedente è ancora in esecuzione?
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiega come il comando `exec` può sostituire il processo della shell corrente con un comando diverso.
@@ -900,7 +900,7 @@ Come `kill`, `killall` è un comando che consente di terminare i processi in bas
     killall chrome
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Sono stati terminati tutti i processi con il nome “chrome”?
@@ -912,7 +912,7 @@ Come `kill`, `killall` è un comando che consente di terminare i processi in bas
     ps aux | grep chrome
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Ci sono processi rimanenti con il nome “chrome”?
@@ -926,7 +926,7 @@ Come `kill`, `killall` è un comando che consente di terminare i processi in bas
 
    Verificare che tutti i processi con il nome “chrome” siano stati chiusi.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     In che modo `killall` differisce da `pkill` e `kill` quando si terminano i processi in base al nome?
@@ -944,7 +944,7 @@ Come `kill`, `killall` è un comando che consente di terminare i processi in bas
    cat /proc/cgroups
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Quali sono i controller `cgroup` disponibili sul vostro sistema?
@@ -970,13 +970,13 @@ Come `kill`, `killall` è un comando che consente di terminare i processi in bas
    cat /sys/fs/cgroup/cpu/mygroup/cgroup.procs
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Il processo è elencato nel cgroup “mygroup”?
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiegare il concetto di “cgroups” in Linux e come questi possono gestire e controllare l'allocazione delle risorse per i processi.
@@ -994,7 +994,7 @@ Come `kill`, `killall` è un comando che consente di terminare i processi in bas
    ps -p <PID> -o ni
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Qual è l'attuale priorità (valore nice) del processo?
@@ -1014,7 +1014,7 @@ Come `kill`, `killall` è un comando che consente di terminare i processi in bas
    ps -p <PID> -o ni
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     La priorità ora è diversa?
@@ -1022,13 +1022,13 @@ Come `kill`, `killall` è un comando che consente di terminare i processi in bas
 
 4. Provare a modificare la priorità impostando un valore più alto o più basso e osservare l'impatto sull'utilizzo delle risorse del processo.
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Cosa succede al consumo di risorse del processo con valori nice diversi?
    ```
 
-   !!! question
+   !!! question "Domanda"
 
    ```
     Spiegare come viene utilizzato il comando renice per regolare la priorità dei processi in esecuzione e i suoi effetti sull'utilizzo delle risorse di processo.
