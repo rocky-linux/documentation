@@ -1,6 +1,6 @@
 ---
 title: Rootkit Hunter
-author: Spencer Steven
+author: Steven Spencer
 contributors: Ezequiel Bruni, Andrew Thiesen, Ganna Zhyrnova
 tested_with: 8.8, 9.2
 tags:
@@ -13,13 +13,13 @@ tags:
 
     Sebbene sia ancora possibile installare `rkhunter` su Rocky Linux 9, è bene sapere che il progetto è ufficialmente morto dal 2018. Lo sviluppo del progetto è cessato in quell'anno. Un buon firewall e altre pratiche di sicurezza dovrebbero essere sufficienti per mantenere il vostro server sicuro oggi.
 
-## Introduzione
+## Introduction
 
 Rootkit Hunter (`rkhunter`) is a well known tool for checking vulnerabilities, rootkits, back doors, and possible local exploits on a server. It is possible to use it on _any_ server used for _any_ purpose. When tuned and automated, it can report any suspicious activity to the system administrator. This procedure outlines the installation, tuning, and use of Rootkit Hunter.
 
 `rkhunter` is just one possible part of a hardened server setup. Use it alone or with other tools to maximize security.
 
-## Prerequisiti
+## Prerequisites
 
 - Proficiency with a command-line editor (using `vi` in this example)
 - A comfort level with issuing commands from the command-line, viewing logs, and other general systems administrator duties
@@ -250,6 +250,6 @@ Hold off completing the remaining steps if problems exist with the email setup. 
 rkhunter --propupd
 ```
 
-## Conclusione
+## Conclusion
 
 `rkhunter` is one part of a hardened server strategy that can help monitor the file system and report any issues to the administrator. It is perhaps one of the easiest hardening tools to install, configure, and run.
