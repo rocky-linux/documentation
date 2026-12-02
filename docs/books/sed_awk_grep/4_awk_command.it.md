@@ -955,7 +955,7 @@ False
    9
    ```
 
-   !!! info
+   !!! info "Informazione"
 
    ```
     Fate attenzione! È necessario utilizzare le doppie virgolette per includere il comando.
@@ -1213,7 +1213,7 @@ Come la maggior parte dei linguaggi di programmazione, `awk` supporta anche gli 
    root
    ```
 
-   !!! info
+   !!! info "Informazione"
 
    ````
     Il pedice numerico di un array `awk` può essere un intero positivo, un intero negativo, una stringa o 0, quindi il pedice numerico di un array `awk` non ha il concetto di valore iniziale. Non è la stessa cosa degli array in `bash`.
@@ -1341,7 +1341,7 @@ Come la maggior parte dei linguaggi di programmazione, `awk` supporta anche gli 
    4 192.168.100.2
    ```
 
-   !!! info
+   !!! info "Informazione"
 
    ```
     `a[$1]++` equivale a `a[$1]+=1`
@@ -1591,7 +1591,7 @@ Come la maggior parte dei linguaggi di programmazione, `awk` supporta anche gli 
    10 admin
    ```
 
-   !!! info
+   !!! info "Informazione"
 
    ```
     Regole di ordinamento:
@@ -1615,7 +1615,7 @@ Come la maggior parte dei linguaggi di programmazione, `awk` supporta anche gli 
    8 root
    ```
 
-   !!! info
+   !!! info "Informazione"
 
    ```
     Regole di ordinamento:
