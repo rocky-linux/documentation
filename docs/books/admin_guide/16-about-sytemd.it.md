@@ -1,7 +1,7 @@
 ---
 title: About systemd
 author: tianci li
-contributors: Spencer Steven
+contributors: Steven Spencer
 tags:
   - init software
   - systemd
@@ -106,9 +106,9 @@ The default "target" configuration is determined by using **/etc/systemd/system/
 
 Previously, with SysV initialization, there was the concept of a **runlevel**. With `systemd`, there is also a related compatibility comparison table as shown below (List in descending order by number of dependencies):
 
-| systemd targets                   | SystemV runlevel | target alias (soft link) | descrizione                                                                                                                                                                                                                                                                                                                                                                                      |
+| systemd targets                   | SystemV runlevel | target alias (soft link) | description                                                                                                                                                                                                                                                                                                                                                                                      |
 | :-------------------------------- | :--------------- | :------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| default.target    |                  |                                             | This "target" is always a soft link to "multi-user.target" or "graphical.target". `systemd` always uses "default.target" to start the system. Attenzione prego! It cannot be a soft link to "halt.target", "poweroff.target" or "reboot.target". |
+| default.target    |                  |                                             | This "target" is always a soft link to "multi-user.target" or "graphical.target". `systemd` always uses "default.target" to start the system. Attention please! It cannot be a soft link to "halt.target", "poweroff.target" or "reboot.target". |
 | graphical.target  | 5                | runlevel5.target            | GUI environment.                                                                                                                                                                                                                                                                                                                                                                 |
 |                                   | 4                | runlevel4.target            | Reserved and unused. In the SysV initialization program, runlevel4 is the same as runlevel3. In the `systemd` initialization program, users can create and customize this "target" to start local services without changing the default "multi-user.target".                                                                     |
 | multi-user.target | 3                | runlevel3.target            | Full multi-user command line mode.                                                                                                                                                                                                                                                                                                                                               |
@@ -553,9 +553,9 @@ Usually three titles exist for the ".service" type unit:
 
 3. Intitolazione Install
 
-   - `Alias=`. A list of additional names separated by spaces. Attenzione prego! Your additional name should have the same type (suffix) as the current unit.
+   - `Alias=`. A list of additional names separated by spaces. Attention please! Your additional name should have the same type (suffix) as the current unit.
 
-   - `RequiredBy=` or `WantedBy=multi-user.target`. Define the unit of the current operation as a dependency of unit in the value. After the definition is complete, you can find the relevant files in the /etc/systemd/systemd/ directory. Per esempio:
+   - `RequiredBy=` or `WantedBy=multi-user.target`. Define the unit of the current operation as a dependency of unit in the value. After the definition is complete, you can find the relevant files in the /etc/systemd/systemd/ directory. For example:
 
       ```bash
       Shell > systemctl is-enabled chronyd.service
