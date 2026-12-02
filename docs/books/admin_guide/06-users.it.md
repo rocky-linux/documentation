@@ -617,7 +617,7 @@ sudo chgrp group1 file
 chown [options] --reference=RRFILE FILE
 ```
 
-Per esempio:
+Ad esempio:
 
 ```bash
 chown --reference=/etc/groups /etc/passwd
@@ -907,7 +907,7 @@ USERGROUPS_ENAB yes
 ENCRYPT_METHOD SHA512
 ```
 
-`UMASK 022`: Questo significa che il permesso di creare un file è 755 (rwxr-xr-x). Tuttavia, per motivi di sicurezza, GNU/Linux non prevede il permesso **x** per i file appena creati. Questa restrizione si applica a root (uid=0) e agli utenti ordinari (uid>=1000). Per esempio:
+`UMASK 022`: Questo significa che il permesso di creare un file è 755 (rwxr-xr-x). Tuttavia, per motivi di sicurezza, GNU/Linux non prevede il permesso **x** per i file appena creati. Questa restrizione si applica a root (uid=0) e agli utenti ordinari (uid>=1000). Ad esempio:
 
 ```bash
 Shell > touch a.txt
@@ -982,7 +982,7 @@ Gli utenti standard dovranno digitare la password per la nuova identità.
     0
     ```
 
-Attenzione prego! `su` e `su -` sono diversi, come mostrato nell'esempio seguente:
+Attention please! `su` e `su -` sono diversi, come mostrato nell'esempio seguente:
 
 ```bash
 $ whoami
