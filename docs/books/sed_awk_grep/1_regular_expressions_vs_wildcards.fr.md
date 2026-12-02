@@ -80,7 +80,7 @@ For more on regular expressions, visit [this website](https://www.regular-expres
 
 BRE (Basic Regular Expression) is the oldest type of regular expression, introduced by the `grep` command in UNIX systems and the **ed** text editor.
 
-|                      métacaractère                      | description                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | exemple bash                                                                                    |
+|                      métacaractère                      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | exemple bash                                                                                    |
 | :-----------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
 |                            \*                           | Matches the number of occurrences of the previous character, which can be 0 or any number of times.                                                                                                                                                                                                                                                                                                                                                              |                                                                                                 |
 |                    .                    | Matches any single character except for line breaks.                                                                                                                                                                                                                                                                                                                                                                                                             |                                                                                                 |
@@ -95,7 +95,7 @@ BRE (Basic Regular Expression) is the oldest type of regular expression, introdu
 
 ### ERE
 
-|          métacaractère         | description                                                                                                       | exemple bash                                                                                                                    |
+|          métacaractère         | Description                                                                                                       | exemple bash                                                                                                                    |
 | :----------------------------: | :---------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
 |                +               | Matches the number of occurrences of the previous single character, which can be 1 or more times. | `echo -e "abcd\nab\nabb\ncdd"  \| grep -E "ab+"`<br/>**ab**cd<br/>**ab**<br/>**abb**                                         |
 |                ?               | Matches the number of occurrences of the previous single character, which can be 0 or 1.          | `echo -e  "ac\nabc\nadd" \| grep -E 'a?c'`<br/>**ac**<br/>ab**c**                                                             |
@@ -106,7 +106,7 @@ BRE (Basic Regular Expression) is the oldest type of regular expression, introdu
 
 ERE also supports characters with special meanings:
 
-| caractères spéciaux | description                                                                                                                          |
+| caractères spéciaux | Description                                                                                                                          |
 | :-----------------: | :----------------------------------------------------------------------------------------------------------------------------------- |
 |         \\w        | Équivalent à **[a-zA-Z0-9]**                                                     |
 |         \\W        | Équivalent à **[^a-zA-Z0-9]**                                                    |
@@ -117,7 +117,7 @@ ERE also supports characters with special meanings:
 |         \\s        | Matches any whitespace character. Équivalent à **[ \f\n\r\t\v]** |
 |         \\S        | Équivalent à **[^ \f\n\r\t\v]**                                                  |
 
-| Caractère blanc | description                                                                            |
+| Caractère blanc | Description                                                                            |
 | :-------------: | :------------------------------------------------------------------------------------- |
 |       \\f      | Matches a single feed character. Équivalent à **\\x0c** et **\\cL**  |
 |       \\n      | Matches individual line breaks. Équivalent à **\\x0a** et **\\cJ**   |
