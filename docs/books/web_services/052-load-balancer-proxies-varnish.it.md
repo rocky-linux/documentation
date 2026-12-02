@@ -167,7 +167,7 @@ Questo comporta la compilazione del file di configurazione VCL in C. Se la compi
 varnishd -C -f /etc/varnish/default.vcl
 ```
 
-!!! NOTE "Nota"
+!!! NOTE
 
 ```
 È consigliabile controllare la sintassi del VCL prima di riavviare il daemon `varnishd`.
@@ -183,7 +183,7 @@ systemctl reload varnishd
 
 Un `systemctl restart varnishd` svuota la cache di varnish e causa un picco di carico sui backend. Si dovrebbe quindi evitare di ricaricare `varnishd`.
 
-!!! NOTE "Nota"
+!!! NOTE
 
 ```
 Per configurare Varnish, seguire le raccomandazioni riportate in questa pagina: <https://www.getpagespeed.com/server-setup/varnish/varnish-virtual-hosts>.
