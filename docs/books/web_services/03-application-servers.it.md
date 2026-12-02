@@ -1,6 +1,6 @@
 ---
 author: Antoine Le Morvan
-contributors: Steven Spencer, Franco Colussi
+contributors: Steven Spencer, Ganna Zhyrnova
 title: Capitolo 3. Server applicativi
 tags:
   - web
@@ -49,11 +49,11 @@ PHP-FPM, **oltre a prestazioni migliori**, porta:
 - Gestione del registro,
 - Gestione dinamica dei processi e riavvio senza interruzione del servizio ('graceful').
 
-!!! Note "Nota"
+!!! Note
 
-    Poiché Apache ha un modulo PHP, php-fpm è più comunemente usato su un server Nginx.
+    Since Apache has a PHP module, php-fpm is more commonly used on an Nginx server.
 
-### Scegliere una versione PHP
+### Choose a PHP version
 
 Rocky Linux, like its upstream, offers many versions of the language. Some of them have reached the end of their life but are kept to continue hosting historical applications that are not yet compatible with new versions of PHP. Please refer to the [supported versions](https://www.php.net/supported-versions.php) page of the php.net website to choose a supported version.
 
@@ -77,7 +77,7 @@ Ora è possibile attivare un modulo più recente (PHP 8.3) inserendo il seguente
  sudo dnf module enable php:8.3
  ```
 
-Ora si può procedere all'installazione del motore PHP.
+You can now proceed to the installation of the PHP engine.
 
 ### Installazione della PHP CGI mode
 
@@ -103,7 +103,7 @@ Controllare la versione con:
 
 ### Apache Integration
 
-Per servire pagine PHP in modalità CGI, è necessario installare il server Apache, configurarlo, attivarlo e avviarlo.
+To serve PHP pages in CGI mode, you must install the Apache server, configure it, activate it, and start it.
 
 - Installazione:
 
@@ -118,14 +118,14 @@ Per servire pagine PHP in modalità CGI, è necessario installare il server Apac
  sudo systemctl status httpd
  ```
 
-- Non dimenticare di configurare il firewall:
+- Non dimenticate di configurare il firewall:
 
  ```bash
  sudo firewall-cmd --add-service=http --permanent
  sudo firewall-cmd --reload
  ```
 
-Il vhost predefinito dovrebbe funzionare immediatamente. PHP provides a `phpinfo()` function that generates a summary table of its configuration. It is useful to test whether PHP is working well. Tuttavia, fate attenzione a non lasciare tali file di prova sui vostri server. Rappresentano un enorme rischio per la sicurezza della vostra infrastruttura.
+Il vhost predefinito dovrebbe funzionare immediatamente. PHP provides a `phpinfo()` function that generates a summary table of its configuration. It is useful to test whether PHP is working well. However, be careful not to leave such test files on your servers. They represent a huge security risk for your infrastructure.
 
 Creare il file `/var/www/html/info.php` (`/var/www/html` è la cartella vhost della configurazione predefinita di Apache):
 
@@ -139,7 +139,7 @@ Use a web browser to check that the server works properly by going to the page [
 
 !!! Warning "Attenzione"
 
-    Non lasciare il file `info.php` sul tuo server!
+    Non lasciare il file `info.php` sul server!
 
 ### Installation of the PHP cgi mode (PHP-FPM)
 
@@ -170,7 +170,7 @@ error_log = /var/log/php-fpm/error.log
 daemonize = yes
 ```
 
-!!! Note "Nota"
+!!! Note
 
     The php-fpm configuration files are widely commented on. Go and have a look!
 
@@ -202,10 +202,10 @@ php_value[session.save_path]    = /var/lib/php/session
 php_value[soap.wsdl_cache_dir]  = /var/lib/php/wsdlcache
 ```
 
-| Istruzioni | Descrizione                                                                                                                                                                                                 |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `[pool]`   | Nome del pool di processi. Il file di configurazione può comprendere diversi pool di processi (il nome del pool tra parentesi inizia una nuova sezione). |
-| `listen`   | Definisce l'interfaccia di ascolto o il socket unix utilizzato.                                                                                                                             |
+| Istruzioni | Descrizione                                                                                                                                                                                                      |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[pool]`   | Nome del pool di processi. Il file di configurazione può comprendere diversi pool di processi (il nome del pool tra parentesi dà inizio a una nuova sezione). |
+| `listen`   | Definisce l'interfaccia di ascolto o il socket Unix utilizzato.                                                                                                                                  |
 
 #### Configurazione delle modalità di accesso ai processi php-fpm
 
@@ -219,9 +219,9 @@ O con un socket UNIX:
 
 `listen = /run/php-fpm/www.sock`.
 
-!!! Note "Nota"
+!!! Note
 
-    Utilizzando un socket, quando il server web e il server PHP si trovano sulla stessa macchina, si elimina il livello TCP/IP e si ottimizzano le prestazioni.
+    Using a socket when the web server and PHP server are on the same machine removes the TCP/IP layer and optimizes the performance.
 
 Quando si lavora con un'interfaccia, è necessario configurare `listen.owner`, `listen.group`, `listen.mode` per specificare il proprietario, il gruppo di proprietari e i diritti del socket UNIX. **Attenzione:** Entrambi i server (web e PHP) devono avere i diritti di accesso al socket.
 
@@ -260,9 +260,9 @@ By default, the value of `pm.max_requests` is 0, meaning processes are never rec
 
 Una terza modalità di funzionamento è la modalità `ondemand`. Questa modalità avvia un processo solo quando riceve una richiesta. Non è una modalità ottimale per i siti con forti influenze ed è riservata a esigenze specifiche (siti con richieste deboli, backend gestionale, ecc.).
 
-!!! Note "Nota"
+!!! Note
 
-    La configurazione della modalità operativa di PHP-FPM è essenziale per garantire il funzionamento ottimale del server web.
+    The configuration of the operating mode of PHP-FPM is essential to ensure the optimal functioning of your web server.
 
 #### Stato del processo
 
@@ -292,7 +292,7 @@ max children reached: 0
 slow requests:        0
 ```
 
-#### Registrazione di richieste lunghe
+#### Registrazione delle richieste lunghe
 
 La direttiva `slowlog` specifica il file che riceve le richieste di registrazione troppo lunghe (per esempio, il cui tempo supera il valore della direttiva `request_slowlog_timeout`).
 
@@ -418,13 +418,13 @@ con:
 
 La `opcache` (Optimizer Plus Cache) è il primo livello di cache su cui si può intervenire.
 
-Mantiene gli script PHP compilati in memoria, il che ha un forte impatto sull'esecuzione delle pagine web (elimina la lettura su disco degli script + il tempo di compilazione).
+Mantiene gli script PHP compilati in memoria, il che influisce notevolmente sull'esecuzione delle pagine web (elimina la lettura dello script sul disco + il tempo di compilazione).
 
 Per configurarlo, è necessario lavorare su:
 
 - La dimensione della memoria dedicata all'opcache in base al rapporto di hit, configurandola correttamente
-- Il numero di script PHP da mettere in cache (numero di chiavi + numero massimo di script)
-- il numero di stringhe da mettere in cache
+- Numero di script PHP da memorizzare nella cache (numero di chiavi + numero massimo di script)
+- Il numero di stringhe da memorizzare nella cache
 
 Per installarla:
 
@@ -448,11 +448,11 @@ Dove:
 
 Per configurare l'opcache, fare riferimento a una pagina `info.php` (compresa la `phpinfo();`) (si vedano, per esempio, i valori di `Cached scripts` e `Cached strings`).
 
-!!! Note "Nota"
+!!! Note
 
     Ad ogni nuova implementazione di codice, sarà necessario svuotare l'opcache (ad esempio riavviando il processo php-fpm).
 
-!!! Note "Nota"
+!!! Note
 
     Non sottovalutate l'aumento di velocità che si può ottenere impostando e configurando correttamente l'opcache.
 
