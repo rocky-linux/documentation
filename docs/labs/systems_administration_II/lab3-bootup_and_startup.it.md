@@ -221,7 +221,7 @@ La pagina man di "init" lo indica come il genitore di tutti i processi. Per conv
     Description=Multi-User System
     ```
 
-8. Visualizzare i servizi e le risorse che il multi-user.target richiama all'avvio. In altre parole, visualizzare ciò che multi-user.target "vuole". Digita:
+8. Visualizzare i servizi e le risorse che il multi-user.target richiama all'avvio. In altre parole, visualizzare ciò che multi-user.target "vuole". Digitare:
 
     ```bash
     [root@localhost ~]# systemctl show --no-pager -p "Wants"  multi-user.target
@@ -455,7 +455,7 @@ Per molti servizi/daemon, spesso è necessario riavviare o ricaricare il servizi
 
      Perché si pensa che i PID siano diversi ogni volta che si riavvia un servizio?
 
-    !!! Tip "Suggerimento"
+    !!! tip "Suggerimento"
 
      La funzionalità del classico comando del servizio è stata adattata per funzionare senza problemi sui sistemi gestiti da systemd. È possibile utilizzare comandi di servizio come i seguenti per arrestare, avviare, riavviare e visualizzare lo stato del servizio `smartd`.
 
