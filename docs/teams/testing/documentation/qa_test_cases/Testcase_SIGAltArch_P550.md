@@ -1,7 +1,7 @@
 ---
 title: QA:Testcase SIG/AltArch P550
 author: Chris Stackpole
-contributors: 
+contributors: Bryan Zuelly
 tags:
   - testing
   - qa
