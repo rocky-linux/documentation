@@ -208,7 +208,7 @@ sudo firewall-cmd --zone=public --add-service=mysql
 sudo firewall-cmd --reload
 ```
 
-!!! NOTE "Nota"
+!!! NOTE
 
 ```
 La migliore sicurezza consiste nel non aprire il server del database al mondo esterno (se il server delle applicazioni è ospitato sullo stesso server) o nel limitare l'accesso solo agli IP autorizzati.
@@ -230,7 +230,7 @@ mysql -u user -p [base]
 | `-p`      | Richiede la password.                        |
 | `base`    | Il nome del database al quale collegarsi.    |
 
-!!! NOTE "Nota"
+!!! NOTE
 
 ````
 The `mysql` command is now a symlink to the `mariadb` command:
@@ -361,7 +361,7 @@ Durante il processo, l'accesso ai dati è bloccato.
 mariadb-dump -u root -p DATABASE_NAME > backup.sql
 ```
 
-!!! NOTE "Nota"
+!!! NOTE
 
 ```
 Non dimenticare che dopo il ripristino di un backup completo, il ripristino dei file binari (binlog) completa la ricostituzione dei dati.
