@@ -382,6 +382,6 @@ Quando elencherai nuovamente i tuoi container, vedrai il tuo IP statico:
 
 ```
 
-Success!
+Successo!
 
 Negli esempi qui utilizzati, è stato scelto intenzionalmente un container difficile da configurare e due meno difficili. Molte altre versioni di Linux sono presenti nell'elenco delle immagini. Se ne hai una preferita, prova a installarla, assegnando il modello `macvlan` e impostando gli indirizzi IP.
