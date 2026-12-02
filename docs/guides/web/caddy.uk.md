@@ -231,7 +231,7 @@ Open your browser to the file you created, and you should be presented with PHP 
 
 ![Caddy serving our PHP file](../images/caddy_php.png)
 
-## Висновок
+## Conclusion
 
 The basic installation and configuration of Caddy is incredibly easy. Gone are the days when you spent hours configuring Apache. Yes, Nginx is certainly an improvement, but it still lacks modern but essential features such as Let's Encrypt and Kubernetes ingress support that Caddy builds in, whereas on Nginx (and Apache) you must add them separately.
 
