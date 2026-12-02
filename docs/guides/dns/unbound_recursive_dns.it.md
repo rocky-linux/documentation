@@ -1,7 +1,7 @@
 ---
 title: DNS ricorsivo Unbound
 author: Neel Chauhan
-contributors: Steven Spencer, Franco Colussi
+contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 9.4
 tags:
   - dns
@@ -38,7 +38,7 @@ cp /etc/unbound/unbound.conf /etc/unbound/unbound.conf.orig
 
 Questo aiuterà in futuro se si verificano errori nel file di configurazione. È _sempre_ una buona idea fare una copia di backup prima di apportare modifiche.
 
-Modificare il file _unbound.conf_. L'autore usa _vi_, ma potete sostituirlo con il vostro editor a riga di comando preferito:
+Modificare il file _unbound.conf_. L'autore usa _vi_, ma potete sostituirlo con l'editor a riga di comando preferito:
 
 ```bash
 vi /etc/unbound/unbound.conf
@@ -62,7 +62,7 @@ forward-zone:
 
 Sostituire `192.168.0.0/16` e `2001:db8::/64` con le sottoreti per le quali si risolvono le query DNS. Salvare le modifiche.
 
-### Uno sguardo più approfondito
+### Osservare da più vicino
 
 - L'opzione `interface` indica le interfacce (IPv4 o IPv6) su cui si desidera ascoltare le query DNS. Siamo in ascolto su tutte le interfacce con `0.0.0.0` e `::`.
 - L'opzione `access-control` indica le sottoreti (IPv4 o IPv6) da cui si desidera consentire le query DNS. Sono consentite richieste da `192.168.0.0/16` e `2001:db8::/64`.
