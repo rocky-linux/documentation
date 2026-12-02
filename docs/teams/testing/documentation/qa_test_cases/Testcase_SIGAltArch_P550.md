@@ -57,16 +57,6 @@ Description:- `cat ~/README` and verify content and that the correct device is l
 
 Description:-  See README for details for each device. In most cases `sudo rootfs-expand` .
 
-### Can the device connect to a wireless network?
-
-Description:- Verify the wifi works. Generic directions below.
-
-```
-sudo nmcli radio wifi = enabled
-sudo nmcli dev wifi list
-sudo nmcli dev wifi connect network-ssid password "network-password"
-```
-
 ### Can the device connect to ethernet RJ45 network?
 
 Description:- Not valid for every device. Verify with an ethernet cable that an ip is given when running `ip a`.
