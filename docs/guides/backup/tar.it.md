@@ -83,7 +83,7 @@ L'autore consiglia di mantenere il prefisso “-” per preservare le abitudini 
 
 ### Opzioni ausiliarie più comuni
 
-| opzione | descrizione                                                                                                                                    |
+| opzione | Descrizione                                                                                                                                    |
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-z`    | Usa `gzip` come tipo di compressione. E' applicabile sia per la creazione che l'estrazione degli archivi.      |
 | `-v`    | Visualizza i dettagli dell'elaborazione                                                                                                        |
