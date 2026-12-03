@@ -39,7 +39,7 @@ Al finalizar esta guía, comprenderás mejor qué es `slurm`, cómo implementar 
 
 Rocky Linux 8 sigue utilizando `cgroups v1`, por lo que como parte del proceso de instalación, debes habilitar `cgroups v2` en el sistema host.
 
-Un playbook de Ansible se utiliza para el proceso de despliegue.
+Para el proceso de despliegue se utiliza un playbook de Ansible.
 
 Configuración del archivo `hosts` de Ansible:
 
@@ -732,7 +732,7 @@ ansible-galaxy collection install -r requirements.yaml
           msg: "{{ srun_hostname_output_from_compute_node }}"
     ```
 
-### Notas sobre la instalación de Slurm para Rocky Linux 8
+### Notas sobre la instalación de `slurm` para Rocky Linux 8
 
 La tarea `Enable the devel repository for access to the munge-devel package` requiere el repositorio Devel^5 para facilitar el despliegue de munge
 
@@ -1566,7 +1566,7 @@ collections:
 EOF
 ```
 
-??? note "Playbook Ansible para implementar Slurm en Rocky Linux 8"
+??? note "Playbook Ansible para implementar Slurm en Rocky Linux 10"
 
     ```yaml
     ---
@@ -2291,13 +2291,13 @@ EOF
 
 ## Conclusión
 
-Ahora que su clúster `slurm` está funcionando en Rocky Linux, existen casi infinitas posibilidades sobre hacia dónde ir a continuación. Aquí tienes algunas opciones prácticas para tu laboratorio casero:
+Ahora que tu clúster `slurm` está funcionando en Rocky Linux, existen casi infinitas posibilidades sobre hacia dónde ir a continuación. Aquí tienes algunas opciones prácticas para tu laboratorio casero:
 
 - Configura el accounting^1^ de `slurm`, para poder rastrear el envío de cada job y los recursos consumidos.
 
-- Implementa Grafana^3^ en tu clúster `slurm` para tener una confirmación visual de la utilización de GPU, uso de memoria, jobs en ejecución y más.
+- Implementa Grafana^3^ en tu clúster `slurm` para tener una visualización de la utilización de GPU, uso de memoria, jobs en ejecución y más.
 
-- ¿Qué te parece Apptainer^2^ y usarlo para extraer las imágenes de contenedor y enviar jobs de `slurm` que ejecuten las aplicaciones containerizadas?
+- ¿Qué te parece usar Apptainer^2^ para extraer las imágenes de contenedor y enviar jobs de `slurm` que ejecuten las aplicaciones contenerizadas?
 
 - Para un desafío adicional, intenta ejecutar un servidor de Minecraft o un juego similar en tu clúster `slurm`.
 
