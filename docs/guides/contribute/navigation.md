@@ -60,7 +60,7 @@ Doing this effectively requires:
 ### Installing
 
 - Install `mkdocs` with the python environment: `pip install mkdocs`
-- Install needed plugins:  `pip install mkdocs-material mkdocs-localsearch mkdocs-awesome-pages-plugin mkdocs-redirects mkdocs-i18n`
+- Install needed plugins:  `pip install mkdocs-material mkdocs-awesome-nav mkdocs-redirects mkdocs-static-i18n`
 - Clone the repository (noted above)
 
 ### Linking and running `mkdocs`
@@ -79,18 +79,17 @@ Once completed, you can try running `mkdocs serve` to see if you get your desire
 
 ## Navigation and other changes
 
-Mkdocs handles navigation with `.pages` files **OR** by the value of the "title:" meta in the document front matter. The `.pages` files are not terribly complex, BUT, if you leave something out, it can cause the server to fail to load. That is why this procedure is **ONLY** for Managers and Editors. These individuals are going to have the tools in place (local install of mkdocs, plus clones of both documentation and docs.rockylinux.org) so that something pushed and merged to GitHub will not break the serving of the documentation website. A contributor is not expected to have these requirements.
+Mkdocs handles navigation with `.nav.yml` files **OR** by the value of the "title:" meta in the document front matter. The `.nav.yml` files are not terribly complex, BUT, if you leave something out, it can cause the server to fail to load. That is why this procedure is **ONLY** for Managers and Editors. These individuals are going to have the tools in place (local install of mkdocs, plus clones of both documentation and docs.rockylinux.org) so that something pushed and merged to GitHub will not break the serving of the documentation website. A contributor is not expected to have these requirements.
 
-### `.pages` files
+### `.nav.yml` files
 
-As already stated, the `.pages` files are generally pretty simple. They are a YAML formatted file that `mkdocs` reads before rendering the content. To see one of the more complex `.pages` files, let us examine the one created to help format the side navigation:
+As already stated, the `.nav.yml` files are generally pretty simple. They are a YAML formatted file that `mkdocs` reads before rendering the content. To see one of the more complex `.nav.yml` files, let us examine the one created to help format the side navigation:
 
 ```yaml
----
 nav:
-    - ... | index*.md
-    - ... | installation*.md
-    - ... | migrate2rocky*.md
+    - index*.md
+    - installation*.md
+    - migrate2rocky*.md
     - Contribute: contribute
     - Automation: automation
     - Backup & Sync: backup
@@ -107,10 +106,14 @@ nav:
     - Mirror Management: mirror_management
     - Network: network
     - Package Management: package_management
-    - ...
+    - '*'
 ```
 
-Here, the `index*.md` shows the "Guides Home: ", `installation*.md` shows the "Installing Rocky Linux" document link, and the `migrate2rocky*.md` shows the "Migrating To Rocky Linux" document link. The `*` within each link allows that document to be in any language, for example, `index.fr.md`, `index.de.md`, and so on. Finally, by placing "Contribute" next, it falls beneath these items rather than in the normal (alphabetic) sort order. Looking down the list, you can see what each item is doing. Note that after the "Package Management: package_management" entry, two more folders (security and web) exit. These do not require any additional formatting. The `.pages` file tells `mkdocs` to load them normally with the `- ...`.
+Here, the `index*.md` shows the "Guides Home: ", `installation*.md` shows the "Installing Rocky Linux" document link, and the `migrate2rocky*.md` shows the "Migrating To Rocky Linux" document link. The `*` within each entry is a glob pattern, which also allows that document to be in any language, for example, `index.fr.md`, `index.de.md`, and so on. Finally, by placing "Contribute" next, it falls beneath these items rather than in the normal (alphabetic) sort order. Looking down the list, you can see what each item is doing. Note that after the "Package Management: package_management" entry, two more folders (security and web) exit. These do not require any additional formatting. The final `- '*'` tells `mkdocs` to load everything that is left over in the usual order.
+
+!!! warning
+
+    A glob pattern starting with `*` must be quoted. YAML treats a bare `*` as an alias and the build fails to parse the file.
 
 You can also use YAML formatting within an actual file. A reason for doing this might be that the beginning heading of the file is too long and does not display well in the navigation section. As an example, take this document heading "# `mod_ssl` on Rocky Linux in an httpd Apache Web-Server Environment". That is too long. It displays poorly in the side navigation when the "Web" navigation item opens. To fix this, you can work with the author to change their heading, or, you can change how it displays in the menu by adding a title before the heading inside the document. In this example, adding a title to the front matter shortens the title length in the listing:
 
@@ -126,8 +129,8 @@ This changes the title regarding the navigation but leaves the author's original
 
     In most cases, the author's title will be a level 1 heading and the title front matter will ALSO be a level 1 ("#") heading. This introduces a markdown error within the document. To get around this, either delete the author's title completely, or change it to a level 2 heading ("##").
 
-You should use `.pages` files economically, only when necessary.
+You should use `.nav.yml` files economically, only when necessary.
 
 ## Conclusion
 
-While making necessary navigational changes with `.pages` files are not difficult, the potential for breaking the live documentation exists. For this reason, only managers and editors with the appropriate tooling in place should have the permissions to edit these files. Having a full environment available to view what the live web pages display keeps the manager or editor from making a mistake when editing these files.
+While making necessary navigational changes with `.nav.yml` files are not difficult, the potential for breaking the live documentation exists. For this reason, only managers and editors with the appropriate tooling in place should have the permissions to edit these files. Having a full environment available to view what the live web pages display keeps the manager or editor from making a mistake when editing these files.

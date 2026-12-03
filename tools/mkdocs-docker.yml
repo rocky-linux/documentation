@@ -67,7 +67,9 @@ plugins:
   - mike:
       version_selector: true
   - search
-  - awesome-pages
+  - awesome-nav:
+      logs:
+        no_matches: info
   - i18n:
       docs_structure: suffix
       fallback_to_default: true
