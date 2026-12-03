@@ -1,10 +1,13 @@
----
+sort:
+    type: alphabetical
+    ignore_case: false
+
 nav:
-    - ... | index*.md
+    - index*.md
     - Guides: guides
     - Books: books
     - Labs: labs
     - Gemstones: gemstones
     - Desktop: desktop
     - Release Notes: release_notes
-    - Rocky Insights: rocky_insights 
+    - Rocky Insights: rocky_insights

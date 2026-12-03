@@ -1,6 +1,5 @@
----
 nav:
-    - ... | index*.md
+    - index*.md
     - System Administrator's Guide: admin_guide
     - Learning Ansible: learning_ansible
     - Learning Bash: learning_bash
@@ -9,4 +8,4 @@ nav:
     - Incus Server: incus_server
     - DISA STIG: disa_stig
     - Sed, Awk & Grep: sed_awk_grep
-    - ...
+    - '*'
