@@ -78,7 +78,7 @@ EOF
 ansible-galaxy collection install -r requirements.yaml
 ```
 
-??? note "Playbook Ansible para implementar Slurm en Rocky Linux 8"
+??? note "Rocky Linux 8 Slurm Deployment Playbook"
 
     ```yaml
     ---
@@ -792,7 +792,7 @@ collections:
 EOF
 ```
 
-??? note "Playbook Ansible para implementar Slurm en Rocky Linux 9"
+??? note "Rocky Linux 9 Slurm Deployment Playbook"
 
     ```yaml
     ---
@@ -1566,7 +1566,7 @@ collections:
 EOF
 ```
 
-??? note "Playbook Ansible para implementar Slurm en Rocky Linux 10"
+??? note "Rocky Linux 10 Slurm Deployment Playbook"
 
     ```yaml
     ---
