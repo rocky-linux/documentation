@@ -6,7 +6,7 @@ title: Apprendre Linux avec Rocky
 
 # Apprendre Linux avec Rocky
 
-Le Guide d'administration est une collection de documents éducatifs destinés aux administrateurs systèmes. Ils peuvent être utilisés par les futurs administrateurs systèmes qui veulent se mettre à niveau, par les administrateurs systèmes actuels qui souhaitent se rafraîchir la mémoire, ou par tout utilisateur de Linux qui souhaite en savoir plus sur l'environnement, les commandes, les processus etc. de Linux. Comme tous les documents de ce type, il évoluera et sera mis à jour au fil du temps.
+Le Guide d'administration est une collection de documents éducatifs destinés aux administrateurs systèmes. Ces documents peuvent être utilisés par les futurs administrateurs systèmes qui veulent se mettre à niveau, par les administrateurs systèmes actuels qui souhaitent se rafraîchir la mémoire, ou par tout utilisateur de Linux qui souhaite en savoir plus sur l'environnement, les commandes, les processus etc. de Linux. Comme tous les documents de ce type, il évoluera et sera mis à jour au fil du temps.
 
 Dans un premier temps, nous parlerons de Linux, des distributions et de tout l'écosystème autour de notre système d'exploitation.
 
