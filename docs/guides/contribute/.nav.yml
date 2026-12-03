@@ -1,0 +1,9 @@
+nav:
+    - README*.md
+    - beginners*.md
+    - createnew*.md
+    - rockydocs_formatting*.md
+    - Local Documentation: localdocs
+    - navigation*.md
+    - style_guide*.md
+    - '*'

@@ -1,9 +1,9 @@
 nav:
-    - ... | index*.md
-    - ... | 9_6_installation*.md
-    - ... | migrate2rocky*.md
-    - ... | update_versions*.md
-    - ... | custom-linux-kernel*.md
+    - index*.md
+    - 9_6_installation*.md
+    - migrate2rocky*.md
+    - update_versions*.md
+    - custom-linux-kernel*.md
     - Contribute: contribute
     - Automation: automation
     - Backup & Sync: backup
@@ -24,5 +24,4 @@ nav:
     - Mirror Management: mirror_management
     - Network: network
     - Package Management: package_management
-    - ...
-
+    - '*'
