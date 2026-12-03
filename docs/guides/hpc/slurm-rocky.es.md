@@ -2,7 +2,7 @@
 title: Deploying Slurm on Rocky Linux
 author: Howard Van Der Wal
 contributors: Steven Spencer, Ganna Zhyrnova
-ai_contributors: Claude (claude-opus-4-5-20251101), Gemini, 🇨🇭Apertus
+ai_contributors: Claude (claude-opus-4-5-20251101)
 tested with: 10, 9, 8
 tags:
   - despliegue
@@ -11,7 +11,7 @@ tags:
   - slurm
 ---
 
-Translation: <a href="https://crowdin.com/project/rockydocs/activity-stream">🖋activity-stream</a>, <a href="https://crowdin.com/project/rockylinuxorg/activity-stream">🖋rockylinux.org</a>
+**Knowledge**: :star: :star: :star: :star:
 
 **Tiempo de lectura**: 30 minutos
 
@@ -78,7 +78,7 @@ EOF
 ansible-galaxy collection install -r requirements.yaml
 ```
 
-??? note "Playbook Ansible para implementar Slurm en Rocky Linux 8"
+??? note "Rocky Linux 8 Slurm Deployment Playbook"
 
     ```yaml
     ---
@@ -792,7 +792,7 @@ collections:
 EOF
 ```
 
-??? note "Playbook Ansible para implementar Slurm en Rocky Linux 9"
+??? note "Rocky Linux 9 Slurm Deployment Playbook"
 
     ```yaml
     ---
@@ -1566,7 +1566,7 @@ collections:
 EOF
 ```
 
-??? note "Playbook Ansible para implementar Slurm en Rocky Linux 10"
+??? note "Rocky Linux 10 Slurm Deployment Playbook"
 
     ```yaml
     ---

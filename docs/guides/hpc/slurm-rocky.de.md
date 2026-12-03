@@ -2,7 +2,7 @@
 title: Slurm unter Rocky Linux
 author: Howard Van Der Wal
 contributors: Steven Spencer, Ganna Zhyrnova
-ai_contributors: Claude (claude-opus-4-5-20251101), Gemini, 🇨🇭Apertus
+ai_contributors: Claude (claude-opus-4-5-20251101)
 tested with: 10, 9, 8
 tags:
   - deploy
@@ -78,7 +78,7 @@ EOF
 ansible-galaxy collection install -r requirements.yaml
 ```
 
-??? note "Rocky Linux 8 Slurm Deployment Playbook"
+??? note "Rocky Linux 8 Slurm deployment playbook"
 
     ```yaml
     ---
