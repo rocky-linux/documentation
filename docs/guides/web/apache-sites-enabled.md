@@ -1,5 +1,5 @@
 ---
-title: Apache Multiple Site
+title: Apache multiple site
 author: Steven Spencer
 contributors: Ezequiel Bruni, Ganna Zhyrnova
 tested_with: 8.5, 8.6, 9.0
@@ -9,18 +9,23 @@ tags:
   - multiple site
 ---
 
-# Apache web server multiple site setup
+!!! info "Updated for newer versions of Rocky"
+
+    A recent forum post from a user attempting to use this procedure for a multiple site setup, had the author thinking about needed changes to the procedure. To be clear, the argument that `sites-available` and `sites-enabled` is not the Rocky way of configuring a web environment is technically true. That said, this procedure still works very well, and like other non-Rocky specific procedures, actually may be preferable to the Rocky or Red Hat methods. Ease of changes in an emergency is one of those benefits. Still, the author wrote this procedure clear back in 2021. Many things have changed since then. This update attempts to move the procedure into 2027, while maintaining the essential elements.
 
 ## What you need
 
 * A server running Rocky Linux
-* Knowledge of the command-line and text editors. This example uses *vi*, but feel free to use your favorite editor.
 
-    !!! tip
+* Knowledge of the command-line and text editors. This example uses `vi`, but feel free to use your favorite editor.
 
-        If you'd like to learn about the vi text editor, [here's a handy tutorial](https://www.tutorialspoint.com/unix/unix-vi-editor.htm).
+!!! tip
+
+    If you would like to learn about the `vi` text editor, [here is a tutorial](https://www.tutorialspoint.com/unix/unix-vi-editor.htm).
 
 * Basic knowledge of installing and running web services
+
+* The ability to `sudo` to elevate privileges.
 
 ## Introduction
 
@@ -32,69 +37,82 @@ For those looking for a similar setup for Nginx, [examine this guide](nginx-mult
 
 ## Install Apache
 
-You will likely need other packages for your website, such as PHP, database, or other packages. Installing PHP along with `http` will get you the most recent version from the Rocky Linux repositories.
+You will need other packages for your website, such as PHP, a database, or other packages. Installing PHP along with `httpd` will get you the most recent version from the Rocky Linux repositories.
 
-Just remember that you may need modules, such as `php-bcmath` or `php-mysqlind`. Your web application specifications will dictate what you need. You can install these when needed. For now, you will install `http` and PHP, as those are almost a forgone conclusion:
+Just remember that you may need modules, such as `php-bcmath` or `php-mysqlnd`. Your web application specifications will dictate what you need. You can install these when needed. For now, you will install `httpd` and PHP:
 
 From the command-line run:
 
 ```bash
-dnf install httpd php
+sudo dnf install httpd php
 ```
 
 ## Add extra directories
 
-This method uses a couple of additional directories, which do not currently exist on the system. You need to add two directories in */etc/httpd/* called "sites-available" and "sites-enabled."
+This method uses a couple of additional directories, which do not currently exist on the system. You need to add two directories in `/etc/httpd/` called `sites-available` and `sites-enabled`.
 
 From the command-line enter:
 
 ```bash
-mkdir -p /etc/httpd/sites-available /etc/httpd/sites-enabled
+sudo mkdir -p /etc/httpd/sites-available /etc/httpd/sites-enabled
 ```
 
-This will create the needed directories.
+This creates the directories you need.
 
 You also need a directory where our sites are going to be. This can be anywhere, but a good way to keep things organized is to create a "sub-domains" directory. Put this in /var/www: `mkdir /var/www/sub-domains/` to decrease complexity.
 
 ## Configuration
 
-You also need to add a line to the bottom of the `httpd.conf` file. To do this, enter:
+In recent versions of `httpd`, the main configuration normally stays unchanged with the defaults `httpd` provides. Some exceptions exist, but for bigger changes outside of the main configuration file, `httpd` provides a directory that is automatically read when the service starts: `/etc/httpd/conf.d/` To set up your site configurations to load using this directory, create a file called `01_sites-enabled.conf`. The "01" here ensures that this configuration file loads first. From the `/etc/httpd/conf.d/README`:
 
-```bash
-vi /etc/httpd/conf/httpd.conf
+```text
+This directory holds configuration files for the Apache HTTP Server;
+any files in this directory which have the ".conf" extension will be
+processed as httpd configuration files.  The directory is used in
+addition to the directory /etc/httpd/conf.modules.d/, which contains
+configuration files necessary to load modules.
+
+Files are processed in sorted order.  See httpd.conf(5) for more
+information.
 ```
 
-and go to the bottom of the file and add:
+Create the configuration file with:
 
 ```bash
-Include /etc/httpd/sites-enabled
+sudo vi /etc/httpd/conf.d/01_sites-enabled.conf
 ```
 
-Our actual configuration files will be in */etc/httpd/sites-available* and you will symlink to them in */etc/httpd/sites-enabled*.
+Then add a single line to the file that ensures the loading of your `sites-enabled` configuration files:
 
-**Why do you do this?**
+```bash
+Inculde /etc/httpd/sites-enabled
+```
 
-Say you have 10 websites all running on the same server on different IP addresses. Say that site B has some major updates, and you have to make changes to the configuration for that site. Say also that something goes wrong with the changes made, and when you restart `httpd` to read in the changes, `httpd` does not start. Not only will the site you were working on not start, but neither will the rest of them. With this method, you can remove the symbolic link for the site that caused the problem, and restart `httpd`. It will start working again, and you fix the broken site's configuration.
+Your actual configuration files will be in `/etc/httpd/sites-available` and you will symbolically link them in `/etc/httpd/sites-enabled`.
 
-It takes the pressure off, knowing the telephone will not ring with some upset customer or boss because a service is off-line.
+### The reason for doing this
+
+Say you have 10 websites all running on the same server on different IP addresses. Say that site B has some major updates, and you have to make changes to the configuration for that site. Say also that something goes wrong with the changes made, and when you restart `httpd` to read in the changes, `httpd` does not start. Not only will the site you were working on not start, but neither will the rest of them. With this method, you can remove the symbolic link for the site that caused the problem, and restart `httpd`. It will start working again, and you are able fix the broken site's configuration in relative peace.
+
+It takes the pressure off, knowing the telephone will not ring with some upset customer or employer because a service is off-line.
 
 ### The site configuration
 
-The other benefit of this method is that it allows us to fully specify everything outside the default `httpd.conf` file. The default `httpd.conf` file loads the defaults, and your site configurations do everything else. Great, right? Plus again, it makes troubleshooting a broken site configuration less complex.
+The other benefit of this method is that it allows you to fully specify everything outside the default `httpd.conf` file. The default `httpd.conf` file loads the defaults, and your site configurations do everything else. Great, right? Plus again, it makes troubleshooting a broken site configuration less complex.
 
-Say you have a website that loads a wiki. You will need a configuration file, which makes the site available on port 80.
+!!! warning
 
-If you want to serve the website with SSL/TLS (and face it, in most cases you do), you need to add another section to that file to enable port 443.
+    Modern websites will always need SSL/TLS certificates for security. You can use Cerbot (Let's Encrypt) or a purchased SSL/TLS certificate. Use port 80 (`http`) only for testing.
 
-You can examine that below in the "Configuration `https` using An SSL/TLS certificate" section.
+Say you have a website that loads a wiki. You will need a configuration file. For now, use port 80 (`http`) for testing.
 
-You first need to create this configuration file in *sites-available*:
+You first need to create this configuration file in `sites-available`:
 
 ```bash
-vi /etc/httpd/sites-available/com.wiki.www
+sudo vi /etc/httpd/sites-available/com.wiki.www
 ```
 
-The configuration file content will look something like this:
+The configuration file content will look something like this. This is an example only:
 
 ```apache
 <VirtualHost *:80>
@@ -121,20 +139,22 @@ The configuration file content will look something like this:
 </VirtualHost>
 ```
 
-When created, you need to write (save) it with ++shift+colon+w+q++.
+You need to write (save) it with ++shift+colon+"w"+"q"++.
 
-In the example, loading the wiki site happens from the "html" subdirectory of *your-server-hostname*, which means that the path you created in */var/www* (above) will need some additional directories to satisfy this:
+In the example, loading the wiki site happens from the `html` subdirectory of *your-server-hostname*, which means that the path you created in `/var/www` (above) will need some additional directories to satisfy this:
 
 ```bash
-mkdir -p /var/www/sub-domains/your-server-hostname/html
+sudo mkdir -p /var/www/sub-domains/your-server-hostname/html
 ```
+
+For our example wiki configuration, the `your-server-hostname` would be `com.wiki.www`
 
 This will create the entire path with a single command. Next you want to install your files to this directory that will actually run the website. This might be something you made yourself, or an installable web application (in this case a wiki) that you downloaded.
 
 Copy your files to the path you created:
 
 ```bash
-cp -Rf wiki_source/* /var/www/sub-domains/your-server-hostname/html/
+sudo cp -Rf wiki_source/* /var/www/sub-domains/your-server-hostname/html/
 ```
 
 ## Configuration `https` using an SSL/TLS certificate
@@ -149,30 +169,30 @@ You can also use this alternate process, using an [SSL certificate from Let's En
 
 ### Placement of the SSL/TLS keys and certificates
 
-Since you have your keys and certificate files, you need to place them logically in your file system on the web server. As you have seen with the example configuration file, you are placing your web files in `/var/www/sub-domains/your-server-hostname/html`.
+Since you have your keys and certificate files, you need to place them logically in your filesystem on the web server. As you have seen with the example configuration file, you are placing your web files in `/var/www/sub-domains/your-server-hostname/html`.
 
-You want to place your certificate and key files with the domain, but outside of the document root, which in this case is the *html* folder.
+You want to place your certificate and key files with the domain, but outside of the document root, which in this case is the `html` directory.
 
 You never want to risk exposing your certificates and keys to the web. That would be bad!
 
 Instead, you will create a directory structure for our SSL/TLS files, outside the document root:
 
 ```bash
-mkdir -p /var/www/sub-domains/your-server-hostname/ssl/{ssl.key,ssl.crt,ssl.csr}`
+sudo mkdir -p /var/www/sub-domains/your-server-hostname/ssl/{ssl.key,ssl.crt,ssl.csr}`
 ```
 
 If you are new to the "tree" syntax for making directories, what the above says is:
 
-"Make a directory called "ssl" and make three directories inside called ssl.key, ssl.crt, and ssl.csr."
+Make a directory called `ssl` and make three directories inside called `ssl.key`, `ssl.crt`, and `ssl.csr`.
 
-Just a note ahead of time: Storing the certificate signing request (CSR) file in the tree is not necessary, but it simplifies some things. If you ever need to re-issue the certificate from a different provider, having a stored copy of the CSR is a good idea. The question becomes where can you store it so that you will remember, and storing it within the tree of your website is logical.
+Just a note ahead of time: Storing the certificate signing request (CSR) file in the tree is not necessary, but it simplifies some things. If you ever need to reissue the certificate from a different provider, having a stored copy of the CSR is a good idea. The question becomes where can you store it so that you will remember, and storing it within the tree of your website is logical.
 
-Assuming that you have named your key, csr, and crt (certificate) files with the name of your site, and that you have them stored in */root*, you will copy them up to their locations:
+If the name of your `key`, `csr`, and `crt` (certificate) files are the name of your site, and if you have them currently in the `/root` directory, you will copy them up to their locations with:
 
 ```bash
-cp /root/com.wiki.www.key /var/www/sub-domains/your-server-hostname/ssl/ssl.key/
-cp /root/com.wiki.www.csr /var/www/sub-domains/your-server-hostname/ssl/ssl.csr/
-cp /root/com.wiki.www.crt /var/www/sub-domains/your-server-hostname/ssl/ssl.crt/
+sudo cp /root/com.wiki.www.key /var/www/sub-domains/your-server-hostname/ssl/ssl.key/
+sudo cp /root/com.wiki.www.csr /var/www/sub-domains/your-server-hostname/ssl/ssl.csr/
+sudo cp /root/com.wiki.www.crt /var/www/sub-domains/your-server-hostname/ssl/ssl.crt/
 ```
 
 ### The site configuration - `https`
@@ -246,24 +266,28 @@ Next, you need to define the `https` part of the configuration file:
 
 So, breaking down this configuration further, after the normal portions of the configuration and down to the SSL/TLS section:
 
-* SSLEngine on - says to use SSL/TLS
-* SSLProtocol all -SSLv2 -SSLv3 -TLSv1 - says to use all available protocols, except those with vulnerabilities. You should research periodically the protocols currently acceptable for use.
-* SSLHonorCipherOrder on - this deals with the next line regarding the cipher suites, and says to deal with them in the order shown. This is another area where reviewing the cipher suites should occur periodically.
-* SSLCertificateFile - is exactly what it says: the newly purchased and applied certificate file and its location, including the Certificate Authority file (CA) from the provider
-* SSLCertificateKeyFile - the key you generated when creating your certificate signing request
+* `SSLEngine on` - says to use SSL/TLS
+* `SSLProtocol all -SSLv2 -SSLv3 -TLSv1` - says to use all available protocols, except those with vulnerabilities. You should research periodically the protocols currently acceptable for use.
+* If used, `SSLHonorCipherOrder on` - this deals with the next line regarding the cipher suites (if used, `SSLCipherSuite`), and says to deal with them in the order shown. This is another area where reviewing the cipher suites should occur periodically, or removing these lines in favor of allowing the `httpd`
+* `SSLCertificateFile` - is exactly what it says: the newly purchased and applied certificate file and its location, including the Certificate Authority file (CA) from the provider
+* `SSLCertificateKeyFile` - the key you generated when creating your certificate signing request
 
 Take everything live and if no errors exist when starting the web service, and if going to your website reveals `https` without errors, you are ready to go.
 
-## Taking it live
+## Take it live
 
-Remember that our *httpd.conf* file is including */etc/httpd/sites-enabled* at the end of the file. When `httpd` restarts, it will load whatever configuration files are in that *sites-enabled* directory. Thing is, all of our configuration files are in *sites-available*.
+Remember that your custom `/etc/httpd/conf.d/01_sites-enabled.conf` file is including `/etc/httpd/sites-enabled` in the file. When `httpd` restarts, it will load whatever configuration files are in that `sites-enabled` directory. But all of your configuration files are in `sites-available`.
 
-That is by design, so that you can remove things when or if  `httpd` fails to restart. To enable our configuration file, you need to create a symbolic link to that file in *sites-enabled* and start or restart the web service. To do this, you use this command:
+That is by design, so that you can remove things when or if `httpd` fails to restart. To enable your configuration file, you need to create a symbolic link to that file in `sites-enabled` and start or restart the web service. To do this, you use this command:
 
 ```bash
-ln -s /etc/httpd/sites-available/your-server-hostname /etc/httpd/sites-enabled/
+sudo ln -s /etc/httpd/sites-available/your-server-hostname /etc/httpd/sites-enabled/
 ```
 
 This will create the link to the configuration file in *sites-enabled*.
 
-Now just start `httpd` with `systemctl start httpd`. Or restart it if it is already running: `systemctl restart httpd`, and assuming the web service restarts, you can now go and do some testing on your site.
+Now just start `httpd` with `sudo systemctl start httpd`. Or restart it if it is already running: `sudo systemctl restart httpd`, and assuming the web service restarts, you can now go and do some testing on your site.
+
+## Conclusion
+
+While this particular philosophy is not how Rocky or Red Hat Linux normally configures websites, it is still a viable solution that works well and provides a high degree of protection against `httpd` server service failures due to configuration changes.
