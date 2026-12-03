@@ -16,7 +16,7 @@ tags:
 
 Rocky Linux에 `rpaste` 설치:
 
-```
+```bash
 sudo dnf --enablerepo=extras install rpaste
 ```
 
@@ -24,7 +24,7 @@ sudo dnf --enablerepo=extras install rpaste
 
 중요한 시스템 문제의 경우, 문제를 검토하기 위해 시스템의 모든 정보를 보내야 할 수도 있습니다. 이를 위해 다음 명령을 실행합니다:
 
-```
+```bash
 rpaste --sysinfo
 ```
 
@@ -49,7 +49,7 @@ sudo more /var/log/messages | grep 'Mar 10' | rpaste
 
 명령어의 도움말을 얻으려면 간단히 다음을 입력하십시오:
 
-```
+```bash
 rpaste --help
 ```
 
@@ -73,4 +73,3 @@ Usage: rpaste [options] [filepath]
 ## 결론
 
 문제 해결, 코드 또는 텍스트 공유 등의 작업 중에 큰 양의 텍스트를 공유하는 것은 때로 중요합니다. 이를 위해 `rpaste`를 사용하면 다른 사람들이 중요하지 않은 대량의 텍스트 내용을 볼 필요가 없어집니다. 또한 Rocky Linux 채팅 예절에서 중요합니다.
-

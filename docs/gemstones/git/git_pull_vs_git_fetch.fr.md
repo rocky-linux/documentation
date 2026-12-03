@@ -58,12 +58,12 @@ Il est utile pour mettre à jour rapidement votre branche locale avec les modifi
 ## Remarques Complémentaires
 
 - **Utilisez `git fetch`** :
-  \-- Lorsque vous devez vérifier les modifications avant la fusion.
-  \-- Éviter des changements indésirables ou des conflits dans votre branche locale.
+\-- Lorsque vous devez vérifier les modifications avant la fusion.
+\-- Éviter des changements indésirables ou des conflits dans votre branche locale.
 
 - **Utilisez `git pull`** :
-  \-- Lorsque vous souhaitez mettre à jour votre branche locale avec les derniers commits.
-  \-- Pour des mises à jour rapides et simples sans avoir à vérifier les modifications au préalable.
+\-- Lorsque vous souhaitez mettre à jour votre branche locale avec les derniers commits.
+\-- Pour des mises à jour rapides et simples sans avoir à vérifier les modifications au préalable.
 
 ## Conclusion
 

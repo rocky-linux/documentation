@@ -21,7 +21,7 @@ tags:
 
 먼저, 스크립트가 journalctl을 사용하도록 필요한 몇 가지 Python 종속성을 설치해야 합니다.
 
-```
+```bash
 shell > sudo dnf install python36-devel systemd-devel
 shell > sudo pip3 install systemd
 ```
@@ -30,7 +30,7 @@ shell > sudo pip3 install systemd
 
 다음 스크립트 `my_service.py`를 살펴보겠습니다.
 
-```
+```python
 """
 Sample script to run as script
 """
@@ -86,7 +86,7 @@ if __name__ == '__main__':
 
 이 파일 `my_service.service`를 생성하고 `/etc/systemd/system/`에 복사합니다.
 
-```
+```bash
 [Unit]
 Description=My Service
 After=multi-user.target
@@ -109,7 +109,7 @@ WantedBy=multi-user.target
 
 새 서비스를 시작하고 활성화합니다.
 
-```
+```bash
 shell > sudo systemctl daemon-reload
 shell > sudo systemctl enable my_service.service
 shell > sudo systemctl start my_service.service
@@ -119,7 +119,7 @@ shell > sudo systemctl start my_service.service
 
 이제 journalctl을 통해 로그를 볼 수 있습니다.
 
-```
+```bash
 shell > journalctl -f -u my_service
 oct. 14 11:07:48 rocky8 systemd[1]: Started My Service.
 oct. 14 11:07:49 rocky8 __main__[270267]: [INFO] Starting the service
@@ -129,13 +129,13 @@ oct. 14 11:09:49 rocky8 __main__[270267]: [INFO] Total duration: 120
 
 이제 스크립트가 충돌하면 어떻게 되는지 살펴보겠습니다:
 
-```
+```bash
 shell > ps -elf | grep my_service
 4 S root      270267       1  0  80   0 - 82385 -      11:07 ?        00:00:00 /usr/bin/python3 my_service.py
 shell > sudo kill -9 270267
 ```
 
-```
+```bash
 shell > journalctl -f -u my_service
 oct. 14 11:10:49 rocky8 __main__[270267]: [INFO] Total duration: 180
 oct. 14 11:11:49 rocky8 __main__[270267]: [INFO] Total duration: 240
@@ -150,7 +150,7 @@ oct. 14 11:12:19 rocky8 __main__[270863]: [INFO] Starting the service
 
 또한 스크립트가 스스로 충돌하는 것을 5분 동안 기다려 볼 수 있습니다. (실제 운영 환경에서는 이 부분을 제거하세요)
 
-```
+```bash
 oct. 14 11:16:02 rocky8 systemd[1]: Started My Service.
 oct. 14 11:16:03 rocky8 __main__[271507]: [INFO] Starting the service
 oct. 14 11:17:03 rocky8 __main__[271507]: [INFO] Total duration: 60

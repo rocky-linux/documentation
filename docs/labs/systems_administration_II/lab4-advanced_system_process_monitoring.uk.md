@@ -996,7 +996,7 @@ CPU affinity прив’язує конкретні процеси або пот
      sudo schedtool -R -p 50 $MYPID
    ```
 
-4. Перегляньте ефект від змін. Впишіть:
+4. View the effect of the changes. Впишіть:
 
    ```bash
    schedtool $MYPID
@@ -1008,7 +1008,7 @@ CPU affinity прив’язує конкретні процеси або пот
    sudo schedtool -D $MYPID
    ```
 
-6. Перегляньте ефект від змін.
+6. View the effect of the changes.
 
 7. Нарешті, скиньте політику планування процесу назад до початкового стандартного SCHED_NORMAL (N або інше). Впишіть:
 
@@ -1018,7 +1018,7 @@ CPU affinity прив’язує конкретні процеси або пот
 
 #### Щоб завершити та очистити процес `cpu_load_generator.sh`
 
-1. Все готово. Завершіть сценарій і видаліть сценарій `cpu_load_generator.sh`.
+1. All done. Завершіть сценарій і видаліть сценарій `cpu_load_generator.sh`.
 
    ```bash
    kill $MYPID

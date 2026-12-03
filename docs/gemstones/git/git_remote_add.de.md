@@ -23,7 +23,7 @@ Wir verwenden das Repository des Rocky Linux-Dokumentationsprojekts als Beispiel
 ## Prozedur
 
 1. Öffnen Sie ein Terminal und ändern Sie Ihr Arbeitsverzeichnis in den Ordner, der Ihren lokalen Klon des Projekts enthält.
-   Wenn Sie beispielsweise das GitHub-Repository nach `~/path/to/your/rl-documentation-clone` geklont haben, geben Sie Folgendes ein
+  Wenn Sie beispielsweise das GitHub-Repository nach `~/path/to/your/rl-documentation-clone` geklont haben, geben Sie Folgendes ein
 
    ```bash
    cd ~/path/to/your/rl-documentation-clone
@@ -58,7 +58,7 @@ Wir verwenden das Repository des Rocky Linux-Dokumentationsprojekts als Beispiel
    Sie sollten `upstream` zusammen mit seiner URL aufgelistet sehen.
 
 6. Optional können Sie Daten aus dem neu hinzugefügten Remote abrufen, bevor Sie mit Änderungen an Ihrem lokalen Repo beginnen.
-   Rufen Sie mit `fetch` Zweige und Commits vom neu hinzugefügten Remote ab, indem Sie Folgendes ausführen:
+  Rufen Sie mit `fetch` Zweige und Commits vom neu hinzugefügten Remote ab, indem Sie Folgendes ausführen:
 
    ```bash
    git fetch upstream

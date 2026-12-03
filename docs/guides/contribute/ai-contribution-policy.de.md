@@ -52,6 +52,6 @@ Die Richtlinie deckt keine groß angelegten Initiativen ab, die die Arbeitsweise
 - Sie dürfen keine KI-generierten Beiträge einreichen, die hauptsächlich auf der Arbeit anderer Mitwirkender basieren oder im Wesentlichen eine Überarbeitung dieser Arbeit darstellen.
 - KI-gestützte Bearbeitungen _SOLLTEN_ die ursprüngliche Intention, den Stil und die Struktur des Textes des Autors bewahren.
 
-Bedenken hinsichtlich möglicher Richtlinienverstöße sollten als [Problem über diesen Link](https://github.com/rocky-linux/documentation/issues) gemeldet werden
+Bedenken hinsichtlich möglicher Richtlinienverstöße sollten als [Issue über diesen Link](https://github.com/rocky-linux/documentation/issues) gemeldet werden
 
 Die Schlüsselwörter `MAY`, `MUST`, `MUST NOT` und `SHOULD` in diesem Dokument bzw. im Originaldokument sind gemäß der Beschreibung unter folgendem Link auszulegen: <https://datatracker.ietf.org/doc/html/rfc2119>[RFC 2119].

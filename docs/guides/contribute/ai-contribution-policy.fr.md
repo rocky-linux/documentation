@@ -22,7 +22,7 @@ Vous êtes autorisé à utiliser l'assistance de l'IA pour vos contributions au 
 - Vous _DEVEZ_ divulguer l'utilisation d'outils d'IA si la partie substantielle de la contribution provient sans modification d'outil logiciel.
 - Vous _DEVEZ_ divulguer les autres utilisations des outils d'IA, là où ils pourraient s'avérer utiles.
 - L'utilisation habituelle d'outils pour corriger la grammaire et l'orthographe ou pour clarifier les formulations ne nécessite pas de déclaration. Les informations relatives à l'utilisation des outils d'IA nous aideront à évaluer leur impact, à développer de nouvelles pratiques exemplaires et à adapter les processus existants. Les auteurs font des déclarations là où ils indiquent normalement leur contribution en tant qu'auteurs.
-- Pour les contributions suivies dans Git, il est recommandé d'utiliser un pied de page de message de commit avec le préfixe `Assisted-by:`.
+- Pour les contributions gérées sous Git, la méthode recommandée est d'utiliser la balise `Assisted-by:` en fin du message de commit.
 - Les contributions de tiers doivent inclure une note correspondante dans le préambule du document ou dans une autre section des métadonnées du document.
 
 Exemples :
@@ -52,6 +52,6 @@ Cette directive ne couvre pas les initiatives de grande envergure susceptibles d
 - Vous _NE DEVRIEZ PAS_ soumettre du contenu généré par IA qui est principalement dérivé du travail d'autres participants ou qui le remanie substantiellement.
 - Les modifications automatisées par l'IA _DOIVENT_ préserver l'intention originale de l'auteur, le style et la structure du texte.
 
-Les préoccupations concernant d'éventuelles violations de politique doivent être signalées comme [problème via ce lien](https://github.com/rocky-linux/documentation/issues)
+Les préoccupations concernant d'éventuelles violations de politique doivent être signalées comme [billet (issue) via ce lien](https://github.com/rocky-linux/documentation/issues)
 
 Les mots-clés `MAY`, `MUST`, `MUST NOT` et `SHOULD` dans ce document ou dans le document original doivent être interprétés conformément à la description du lien suivant : <https://datatracker.ietf.org/doc/html/rfc2119>[RFC 2119].

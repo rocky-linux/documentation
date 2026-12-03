@@ -1,7 +1,7 @@
 ---
 title: Bash - 연습 문제
 author: Antoine Le Morvan
-contributors: Steven Spencer
+contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
   - 교육
@@ -41,7 +41,7 @@ tags:
 
 :heavy_check_mark: 다음 조건부 구조의 구문이 올바른 것 같나요? 왜 그런지 설명해주세요.
 
-```
+```bash
 if command
     command if $?=0
 else
@@ -60,7 +60,7 @@ fi
 
 :heavy_check_mark: 다음 조건부 대체 구조의 구문이 올바른 것 같나요? 왜 그런지 설명해주세요.
 
-```
+```bash
 case $variable in
   value1)
     commands if $variable = value1

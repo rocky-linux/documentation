@@ -996,7 +996,7 @@ Questo esercizio dimostra l'uso di `schedtool` per comprendere e manipolare la s
    sudo schedtool -R -p 50 $MYPID
    ```
 
-4. Visualizzare l'effetto delle modifiche. Digitare:
+4. View the effect of the changes. Digitare:
 
    ```bash
    schedtool $MYPID
@@ -1008,7 +1008,7 @@ Questo esercizio dimostra l'uso di `schedtool` per comprendere e manipolare la s
    sudo schedtool -D $MYPID
    ```
 
-6. Visualizzare l'effetto delle modifiche.
+6. View the effect of the changes.
 
 7. Infine, ripristinare la politica di schedulazione del processo al valore predefinito originale SCHED_NORMAL (N o altro). Digitare:
 
@@ -1018,7 +1018,7 @@ Questo esercizio dimostra l'uso di `schedtool` per comprendere e manipolare la s
 
 #### Arresto e puliza del processo `cpu_load_generator.sh`
 
-1. Tutto fatto. Terminare lo script e cancellare lo script `cpu_load_generator.sh`.
+1. All done. Terminare lo script e cancellare lo script `cpu_load_generator.sh`.
 
    ```bash
    kill $MYPID

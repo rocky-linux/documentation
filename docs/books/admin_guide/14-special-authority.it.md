@@ -585,7 +585,7 @@ Shell > chattr -i /tmp/filei /tmp/diri
 |   file    |                         ×                         |                 ×                  |                 √                  |                 √                  |     -     |
 | directory | x <br>(Directory e file sotto la directory) | √ <br>(File nella directory) | √ <br>(File nella directory) | √ <br>(File nella directory) |     √     |
 
-Esempi per i file:
+Examples for files:
 
 ```bash
 Shell > touch /etc/tmpfile1
@@ -607,7 +607,7 @@ zxcv
 new line
 ```
 
-Esempi per le directory:
+Examples for directories:
 
 ```bash
 Shell > mkdir /etc/dira

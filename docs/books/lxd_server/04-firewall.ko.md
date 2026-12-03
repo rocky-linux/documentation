@@ -1,7 +1,7 @@
 ---
 title: 4 방화벽 설정
 author: Steven Spencer
-contributors: Ezequiel Bruni
+contributors: Ezequiel Bruni, Ganna Zhyrnova
 tested_with: 8.5, 8.6, 9.0
 tags:
   - lxd
@@ -25,13 +25,13 @@ tags:
 
 _firewalld_규칙을 사용하려면 이 [기본 절차](../../guides/security/firewalld.md)를 사용하거나 해당 개념에 익숙해야 합니다. 우리의 가정은 다음과 같습니다: LAN 네트워크는 192.168.1.0/24이고 브리지는 lxdbr0입니다. 명확하게 말하자면, LXD 서버에는 WAN을 바라보는 인터페이스를 포함하여 여러 인터페이스가 있을 수 있습니다. 또한 브리지 및 로컬 네트워크를 위한 영역을 생성할 것입니다. 이는 단순히 영역을 명확하게 구분하기 위한 것입니다. 다른 영역 이름은 실제로 적용되지 않습니다. 이 절차는 이미 firewalld의 기본 개념을 알고 있다고 가정합니다.
 
-```
+```bash
 firewall-cmd --new-zone=bridge --permanent
 ```
 
 영역을 추가한 후 방화벽을 다시 로드해야 합니다.
 
-```
+```bash
 firewall-cmd --reload
 ```
 
@@ -45,18 +45,20 @@ firewall-cmd --reload
 
     인터페이스 또는 소스에 대한 모든 액세스를 허용하려면 프로토콜이나 서비스를 지정하지 않으려면 대상을 "default"에서 "ACCEPT"로 변경해야 합니다. 사용자 정의 영역에 대한 특정 IP 블록의 경우 "DROP" 및 "REJECT"도 마찬가지입니다. 명확히 말하면, 사용자 정의 영역을 사용하지 않는 한 "drop" 영역이 자동으로 처리해줄 것입니다.
 
-```
+```bash
 firewall-cmd --zone=bridge --add-interface=lxdbr0 --permanent
 firewall-cmd --zone=bridge --set-target=ACCEPT --permanent
 ```
+
 오류가 없고 모든 것이 여전히 작동한다고 가정하면 새로고침을 수행합니다.
 
-```
+```bash
 firewall-cmd --reload
 ```
+
 이제 `firewall-cmd --zone=bridge --list-all`을 사용하여 규칙을 나열하면 다음과 같이 표시됩니다.
 
-```
+```bash
 bridge (active)
   target: ACCEPT
   icmp-block-inversion: no
@@ -72,22 +74,25 @@ bridge (active)
   icmp-blocks:
   rich rules:
 ```
+
 참고로 로컬 인터페이스도 허용해야 합니다. 위에서 설명한 것과 같이 내장된 영역 이름은 이에 적합하지 않습니다. 로컬 인터페이스에 대한 소스 IP 범위를 사용하여 영역을 생성하고 액세스를 보장하기 위해 다음 명령어를 실행합니다.
 
-```
+```bash
 firewall-cmd --new-zone=local --permanent
 firewall-cmd --reload
 ```
+
 로컬 인터페이스의 소스 IP를 추가하고 대상을 "ACCEPT"로 변경합니다.
 
-```
+```bash
 firewall-cmd --zone=local --add-source=127.0.0.1/8 --permanent
 firewall-cmd --zone=local --set-target=ACCEPT --permanent
 firewall-cmd --reload
 ```
+
 계속해서 "로컬" 영역을 나열하여 `firewall-cmd --zone=local --list all`과 함께 규칙이 있는지 확인하면 다음과 같이 표시됩니다.
 
-```
+```bash
 local (active)
   target: ACCEPT
   icmp-block-inversion: no
@@ -106,23 +111,26 @@ local (active)
 
 신뢰하는 네트워크에서 SSH를 허용해야 합니다. 여기에서 소스 IP와 기본 "trusted" 영역을 사용합니다. 이 영역의 대상은 기본적으로 "ACCEPT"로 설정되어 있습니다.
 
-```
+```bash
 firewall-cmd --zone=trusted --add-source=192.168.1.0/24
 ```
+
 영역에 서비스를 추가합니다.
 
-```
+```bash
 firewall-cmd --zone=trusted --add-service=ssh
 ```
+
 모든 것이 작동하는 경우 규칙을 영구적으로 이동하고 규칙을 다시 로드합니다.
 
-```
+```bash
 firewall-cmd --runtime-to-permanent
 firewall-cmd --reload
 ```
+
 "trusted" 영역을 나열하여 다음과 같은 결과가 나오는지 확인합니다.
 
-```
+```bash
 trusted (active)
   target: ACCEPT
   icmp-block-inversion: no
@@ -141,13 +149,13 @@ trusted (active)
 
 기본적으로 "public" 영역은 활성 상태이며 SSH가 허용되어 있습니다. 보안을 위해 "public" 영역에서 SSH를 허용하지 않아야 합니다. 서버에 대한 액세스가 LAN IP 중 하나로 이루어지고 있는지 확인하여 올바른 영역을 사용하는지 확인하세요 (우리 예제에서는). 계속하기 전에 이를 확인하지 않으면 서버에서 잠금이 발생할 수 있습니다. 올바른 인터페이스로부터 액세스할 수 있는지 확실할 때, "public" 영역에서 SSH를 제거하세요.
 
-```
+```bash
 firewall-cmd --zone=public --remove-service=ssh
 ```
 
 액세스를 테스트하고 잠금 상태가 아닌지 확인합니다. 그렇지 않은 경우 규칙을 영구적으로 설정하고 다시 로드하고 "public" 영역을 나열하여 SSH가 제거되었는지 확인합니다.
 
-```
+```bash
 firewall-cmd --runtime-to-permanent
 firewall-cmd --reload
 firewall-cmd --zone=public --list-all

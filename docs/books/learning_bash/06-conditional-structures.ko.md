@@ -1,7 +1,7 @@
 ---
 title: Bash - 조건문 구조 if 및 case
 author: Antoine Le Morvan
-contributors: Steven Spencer
+contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
   - 교육
@@ -35,7 +35,7 @@ tags:
 
 조건문 `if`의 구문은 다음과 같습니다:
 
-```
+```bash
 if command
 then
     command if $?=0
@@ -50,7 +50,7 @@ fi
 
 예시:
 
-```
+```bash
 if [[ -e /etc/passwd ]]
 then
     echo "The file exists"
@@ -66,7 +66,7 @@ fi
 
 `else` 블록이 새로운 `if` 구조로 시작하는 경우 `else` 및 `if`를 아래처럼 `elif`로 병합할 수 있습니다.
 
-```
+```bash
 [...]
 else
   if [[ -e /etc/ ]]
@@ -97,7 +97,7 @@ elif [[ -e /etc ]]
 
 예시:
 
-```
+```bash
 [[ -e /etc/passwd ]] && echo "The file exists" || echo "The file does not exist"
 mkdir dir && echo "The directory is created".
 ```
@@ -107,21 +107,26 @@ mkdir dir && echo "The directory is created".
 다음 구문은 중괄호를 구현한 것입니다:
 
 * 변수가 비어 있는 경우 대체 값을 표시합니다.
-    ```
+
+    ```bash
     ${variable:-value}
     ```
+
 * 변수가 비어 있지 않은 경우 대체 값을 표시합니다.
-    ```
+
+    ```bash
     ${variable:+value}
     ```
+
 * 변수가 비어있는 경우 변수에 새 값을 할당합니다:
-    ```
+
+    ```bash
     ${variable:=value}
     ```
 
 예시:
 
-```
+```bash
 name=""
 echo ${name:-linux}
 linux
@@ -157,7 +162,7 @@ linux
 
 조건문 case의 구문은 다음과 같습니다:
 
-```
+```bash
 case $variable in
   value1)
     commands if $variable = value1
@@ -174,7 +179,7 @@ esac
 
 값이 변동될 수 있는 경우, 가능성을 지정하기 위해 와일드카드 `[]`를 사용하는 것이 좋습니다:
 
-```
+```bash
 [Yy][Ee][Ss])
   echo "yes"
   ;;
@@ -182,7 +187,7 @@ esac
 
 `|` 문자를 사용하면 값 또는 다른 값을 지정할 수도 있습니다.
 
-```
+```bash
 "yes" | "YES")
   echo "yes"
   ;;

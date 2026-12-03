@@ -41,7 +41,7 @@ Se puede cambiar el contenido de una variable durante el script, ya que la varia
 
 La noción de un tipo de variable en un script de shell es posible, pero es muy raramente usada. El contenido de una variable es siempre un carácter o una cadena.
 
-```
+```bash
 #!/usr/bin/env bash
 
 #
@@ -76,7 +76,7 @@ Por convención, las variables creadas por un usuario tienen el nombre en minús
 
 El carácter `=` asigna contenido a una variable:
 
-```
+```bash
 variable=value
 rep_name="/home"
 ```
@@ -85,14 +85,14 @@ No hay espacio antes o después del signo `=`.
 
 Una vez creada la variable, puede utilizarse anteponiéndole un dólar $.
 
-```
+```bash
 file=file_name
 touch $file
 ```
 
 Se recomienda encarecidamente proteger las variables con comillas, como en el siguiente ejemplo:
 
-```
+```bash
 file=file name
 touch $file
 touch "$file"
@@ -102,7 +102,7 @@ Como el contenido de la variable contiene un espacio, el primer `touch` creará 
 
 Para aislar el nombre de la variable del resto del texto, debe utilizar comillas o llaves:
 
-```
+```bash
 file=file_name
 touch "$file"1
 touch ${file}1
@@ -112,7 +112,7 @@ touch ${file}1
 
 El uso de apóstrofes inhibe la interpretación de caracteres especiales.
 
-```
+```bash
 message="Hello"
 echo "This is the content of the variable message: $message"
 Here is the content of the variable message: Hello
@@ -126,7 +126,7 @@ El comando `unset` permite eliminar una variable.
 
 Ejemplo:
 
-```
+```bash
 name="NAME"
 firstname="Firstname"
 echo "$name $firstname"
@@ -140,7 +140,7 @@ El comando `readonly` o `typeset -r` bloquea una variable.
 
 Ejemplo:
 
-```
+```bash
 name="NAME"
 readonly name
 name="OTHER NAME"
@@ -181,7 +181,7 @@ Una variable sólo es válida en el entorno del proceso del script de shell. Par
 
 La modificación de una variable exportada en un proceso hijo no se puede trazar hasta el proceso padre.
 
-!!! note
+!!! note "Nota"
 
     Sin ninguna opción, el comando `export` muestra el nombre y los valores de las variables exportadas en el entorno.
 
@@ -195,21 +195,21 @@ Es posible almacenar el resultado de un comando en una variable.
 
 La sintaxis para subejecutar un comando es la siguiente:
 
-```
+```bash
 variable=`command`
 variable=$(command) # Preferred syntax
 ```
 
 Ejemplo:
 
-```
-$ day=`date +%d`
-$ homedir=$(pwd)
+```bash
+day=`date +%d`
+homedir=$(pwd)
 ```
 
 Con todo lo que acabamos de ver, nuestro script de copia de seguridad podría verse así:
 
-```
+```bash
 #!/usr/bin/env bash
 
 #
@@ -257,13 +257,13 @@ logger "Backup of system files by ${USER} on ${HOSTNAME} in the folder ${DESTINA
 
 Al ejecutar nuestro script de copia de seguridad:
 
-```
-$ sudo ./backup.sh
+```bash
+sudo ./backup.sh
 ```
 
 obtendremos:
 
-```
+```bash
 ****************************************************************
      Backup Script - Backup on desktop                      
 ****************************************************************

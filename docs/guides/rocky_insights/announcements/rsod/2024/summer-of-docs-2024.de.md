@@ -14,14 +14,14 @@ Inspired by the highly esteemed and eponymous Google Season of Docs project, thi
 
 By developing comprehensive, user-friendly, and multilingual desktop user guides, we can expand RL's user base and improve its usability. This will make Rocky Linux more appealing to a wider audience and strengthen its position in the enterprise Linux market.
 
-## Scope
+## Geltungsbereich
 
 - Develop a framework and template for contributing desktop-focused documentation.
 - Create user-friendly guides for desktop users.
 - Anleitungen, die sowohl für den allgemeinen als auch für den barrierefreien Gebrauch zugeschnitten sind.
 - Dokumentation in mehrere Sprachen übersetzen.
 
-## Kalender
+## Timeline
 
 - **15. Juni – 30. Juni**: Erste Bewertung, Sprintplanung, Teilnehmerauswahl, Onboarding, Themenauswahl und Einrichtung einer virtuellen Desktop-Umgebung.
 - **July 1 - August 30**: Content creation and translations.

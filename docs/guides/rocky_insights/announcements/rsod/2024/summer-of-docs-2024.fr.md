@@ -21,7 +21,7 @@ By developing comprehensive, user-friendly, and multilingual desktop user guides
 - Créez des guides adaptés à une utilisation générale et axée sur l’accessibilité.
 - Translate documentation into multiple languages.
 
-## Timeline
+## Calendrier
 
 - **June 15 - June 30**: Initial assessment, sprint planning, participant selection, onboarding, topic selection, and set up for virtual desktop environment.
 - **July 1 - August 30**: Content creation and translations.

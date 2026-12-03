@@ -14,7 +14,7 @@ GNOME Tweaks 是一款用于个性化桌面体验的工具，它允许用户自�
 
 ## 安装 GNOME Tweaks
 
-GNOME Tweaks 可以直接从 "appstream" 仓库获取，无需额外配置仓库。 使用以下命令安装：
+GNOME Tweaks 可以直接从 "appstream" 仓库获取，无需额外配置仓库。使用以下命令安装：
 
 ```bash
 sudo dnf install gnome-tweaks 

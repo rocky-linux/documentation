@@ -1,7 +1,7 @@
 ---
 title: 5 이미지 설정 및 관리
 author: Steven Spencer
-contributors: Ezequiel Bruni
+contributors: Ezequiel Bruni, Ganna Zhyrnova
 tested_with: 8.5, 8.6, 9.0
 tags:
   - lxd
@@ -17,7 +17,7 @@ tags:
 
 서버 환경이 설정되면 컨테이너를 시작하고 싶을 것입니다. 컨테이너 OS의 가능성은 매우 _많습니다_. 얼마나 많은 가능성이 있는지 알아보려면 다음 명령을 입력하십시오.
 
-```
+```bash
 lxc image list images: | more
 ```
 
@@ -25,13 +25,13 @@ lxc image list images: | more
 
 마지막으로 수행할 작업은 특히 생성하려는 이미지를 알고 있는 경우 설치할 컨테이너 이미지를 찾는 것입니다. Rocky Linux 설치 옵션만 표시하도록 위의 명령을 수정해 보겠습니다.
 
-```
+```bash
 lxc image list images: | grep rocky
 ```
 
 이렇게 하면 훨씬 더 관리하기 쉬운 목록이 나타납니다.
 
-```
+```bash
 | rockylinux/8 (3 more)                    | 0ed2f148f7c6 | yes    | Rockylinux 8 amd64 (20220805_02:06)          | x86_64       | CONTAINER       | 128.68MB  | Aug 5, 2022 at 12:00am (UTC)  |
 | rockylinux/8 (3 more)                    | 6411a033fdf1 | yes    | Rockylinux 8 amd64 (20220805_02:06)          | x86_64       | VIRTUAL-MACHINE | 643.15MB  | Aug 5, 2022 at 12:00am (UTC)  |
 | rockylinux/8/arm64 (1 more)              | e677777306cf | yes    | Rockylinux 8 arm64 (20220805_02:29)          | aarch64      | CONTAINER       | 124.06MB  | Aug 5, 2022 at 12:00am (UTC)  |
@@ -50,7 +50,7 @@ lxc image list images: | grep rocky
 
 첫 번째 컨테이너로 rockylinux/8을 선택하겠습니다. 설치하려면 다음을 *사용할 수 있습니다* .
 
-```
+```bash
 lxc launch images:rockylinux/8 rockylinux-test-8
 ```
 
@@ -58,19 +58,19 @@ lxc launch images:rockylinux/8 rockylinux-test-8
 
 컨테이너를 수동으로 시작하려면 다음을 사용하십시오.
 
-```
+```bash
 lxc start rockylinux-test-8
 ```
 
 이 이미지의 이름을 변경하려면(여기서는 이 작업을 수행하지 않지만 이렇게 수행됨) 먼저 컨테이너를 중지합니다:
 
-```
+```bash
 lxc stop rockylinux-test-8
 ```
 
 그런 다음 컨테이너를 새 이름으로 이동하기만 하면 됩니다.
 
-```
+```bash
 lxc move rockylinux-test-8 rockylinux-8
 ```
 
@@ -78,25 +78,25 @@ lxc move rockylinux-test-8 rockylinux-8
 
 이 가이드의 목적을 위해 지금은 두 개의 이미지를 더 설치하십시오.
 
-```
+```bash
 lxc launch images:rockylinux/9 rockylinux-test-9
 ```
 
 및
 
-```
+```bash
 lxc launch images:ubuntu/22.04 ubuntu-test
 ```
 
 이제 이미지를 나열하여 지금까지 가지고 있는 것을 살펴보겠습니다.
 
-```
+```bash
 lxc list
 ```
 
 다음과 같은 결과를 반환해야 합니다.
 
-```
+```bash
 +-------------------+---------+----------------------+------+-----------+-----------+
 |       NAME        |  STATE  |         IPV4         | IPV6 |   TYPE    | SNAPSHOTS |
 +-------------------+---------+----------------------+------+-----------+-----------+
@@ -106,6 +106,4 @@ lxc list
 +-------------------+---------+----------------------+------+-----------+-----------+
 | ubuntu-test       | RUNNING | 10.146.84.181 (eth0) |      | CONTAINER | 0         |
 +-------------------+---------+----------------------+------+-----------+-----------+
-
 ```
-

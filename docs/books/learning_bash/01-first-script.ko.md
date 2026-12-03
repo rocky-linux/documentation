@@ -1,7 +1,7 @@
 ---
 title: Bash - 첫 번째 스크립트
 author: Antoine Le Morvan
-contributors: Steven Spencer
+contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
   - 교육
@@ -21,8 +21,8 @@ tags:
 
 :checkered_flag: **linux**, **스크립트**, **bash**
 
-**지식**: :star:     
-**복잡성**: :star:
+**Knowledge**: :star:  
+**Complexity**: :star:
 
 **소요 시간**: 10분
 
@@ -44,7 +44,7 @@ tags:
 
     이 문서에서는 사용자의 커맨드 프롬프트를 나타내기 위해 "$" 기호를 사용합니다.
 
-```
+```bash
 #!/usr/bin/env bash
 #
 # Author : Rocky Documentation Team
@@ -59,14 +59,14 @@ echo "Hello world!"
 
 이 스크립트를 실행하려면 bash의 인수로 다음과 같이 호출해야 합니다.
 
-```
+```bash
 $ bash hello-world.sh
 Hello world !
 ```
 
 또는 더 간단하게, 실행 권한을 부여한 후에 다음과 같이 실행합니다.
 
-```
+```bash
 $ chmod u+x ./hello-world.sh
 $ ./hello-world.sh
 Hello world !
@@ -81,19 +81,19 @@ Hello world !
 
 어떤 스크립트든지 첫 번째로 작성해야 할 줄은 스크립트를 실행하기 위해 사용할 셸 바이너리의 이름을 지정하는 것입니다. `ksh` 셸 또는 인터프리터 언어인 `python`을 사용하려면 다음 줄을 대체합니다.
 
-```
+```bash
 #!/usr/bin/env bash
 ```
 
 그리고 :
 
-```
+```bash
 #!/usr/bin/env ksh
 ```
 
 또는 다음과 같이 대체합니다.
 
-```
+```bash
 #!/usr/bin/env python
 ```
 
@@ -114,7 +114,7 @@ Hello world !
 
 예시:
 
-```
+```bash
 # 이 프로그램은 날짜를 표시합니다
 date # 이 줄은 날짜를 표시하는 줄입니다!
 ```

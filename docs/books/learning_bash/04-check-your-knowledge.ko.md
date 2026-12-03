@@ -1,7 +1,7 @@
 ---
 title: Bash - 연습 문제
 author: Antoine Le Morvan
-contributors: Steven Spencer
+contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
   - 교육
