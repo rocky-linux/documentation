@@ -78,7 +78,7 @@ EOF
 ansible-galaxy collection install -r requirements.yaml
 ```
 
-??? note "Rocky Linux 8 Slurm Deployment Playbook"
+??? note "Rocky Linux 8 Slurm deployment playbook"
 
     ```yaml
     ---
