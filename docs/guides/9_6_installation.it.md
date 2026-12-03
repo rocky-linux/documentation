@@ -78,7 +78,7 @@ Se il computer è impostato per l'avvio dal supporto che contiene il file ISO, p
    È anche possibile premere ++enter++ in qualsiasi momento per avviare immediatamente il processo.
 
 4. Viene eseguita una rapida fase di verifica dei supporti.  
-   Questa fase di verifica del supporto può evitare di avviare l'installazione per poi scoprire a metà strada che il programma di installazione deve essere interrotto a causa di un supporto di installazione difettoso.
+Questa fase di verifica del supporto può evitare di avviare l'installazione per poi scoprire a metà strada che il programma di installazione deve essere interrotto a causa di un supporto di installazione difettoso.
 
 5. Una volta completato il controllo del supporto e verificata la sua utilizzabilità, il programma di installazione passa automaticamente alla schermata successiva.
 
@@ -184,7 +184,7 @@ La seguente importante operazione di configurazione riguarda le interfacce di re
 
 1. Verificare che nel riquadro di sinistra sia elencata una scheda Ethernet (o qualsiasi altra scheda di rete)
 2. Fare clic su uno qualsiasi dei dispositivi di rete rilevati nel riquadro di sinistra per selezionarlo.  
-   Le proprietà configurabili dell'adattatore di rete selezionato appaiono nel riquadro destro della schermata.
+Le proprietà configurabili dell'adattatore di rete selezionato appaiono nel riquadro destro della schermata.
 
 !!! Note
 
@@ -222,7 +222,7 @@ Utilizzare questa sezione per creare una password per l'account utente `root` e 
 Per creare l'utente:
 
 1. Fare clic sul campo _User Creation_ in _User Settings_ per avviare la schermata dell'attività _Create User_.  
-   Quest'area operativa consente di creare un account utente privilegiato (amministrativo) o non privilegiato (non amministrativo).
+Quest'area operativa consente di creare un account utente privilegiato (amministrativo) o non privilegiato (non amministrativo).
 
    !!! Info
 
@@ -233,17 +233,17 @@ Per creare l'utente:
 2. Completate i campi della schermata _Create User_ con le seguenti informazioni:
 
    - **Full name**:
-     `rockstar`
+    `rockstar`
    - **Username**:
-     `rockstar`
+    `rockstar`
    - **Make this user administrator**:
-     Selezionato
+    Selezionato
    - **Require a password to use this account**:
-     Selezionato
+    Selezionato
    - **Password**:
-     `04302021`
+    `04302021`
    - **Confirm password**:
-     `04302021`
+    `04302021`
 
 3. Fare clic su ++"done"++.
 
@@ -281,6 +281,6 @@ Per accedere al sistema:
 2. Al prompt della password, digitate `04302021` (la password di Rockstar) e premete ++invio++ (la password non verrà riecheggiata sullo schermo, è normale).
 
 3. Eseguire il comando `whoami` dopo il login.  
-   Questo comando mostra il nome dell'utente attualmente collegato.
+Questo comando mostra il nome dell'utente attualmente collegato.
 
 ![Login Screen](images/installation_9.0_F03.png)

@@ -76,7 +76,7 @@ tags:
 
 !!! tip "WSL vs. WSL 2"
 
-    Загалом кажучи, WSL 2 має бути швидшим за WSL, хоча це може відрізнятися залежно від випадку використання.
+    Generally speaking, WSL 2 should be faster than WSL, although this may vary depending on the use case.
 
 !!! tip "Термінал Windows"
 
