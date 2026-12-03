@@ -2,7 +2,7 @@
 title: Slurm unter Rocky Linux
 author: Howard Van Der Wal
 contributors: Steven Spencer, Ganna Zhyrnova
-ai_contributors: Claude (claude-opus-4-5-20251101)
+ai_contributors: Claude (claude-opus-4-5-20251101), Gemini, 🇨🇭Apertus
 tested with: 10, 9, 8
 tags:
   - deploy
