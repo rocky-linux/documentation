@@ -24,15 +24,18 @@ render_macros: true
 
 Any element in the installer which contains a “help” text must display the appropriate help documentation when selected.
 
+!!! info "NOTE"
+The help function in the installer was removed in 10.
+
 * ⬇️ - Low priority. It would be good to have this tested, but if it isn't or if it fails then it is inconsequential. 
 * ❗ - Important. It is best to have this tested, but if it isn't or if it fails then it won't block the release.
 
 ## Releases, Architectures, and ISO's
 
 | Distro         | aarch64 | ppc64le | riscv64 | s390x | x86_64 |
-| -------------- | ------- | -------- | ------ | ----- | ------ |
-| Rocky Linux  9 | ❗       | ⬇️        | N/A    | ⬇️     | ❗      |
-| Rocky Linux 10 | ❗       | ⬇️        | ⬇️      | ⬇️     | ❗      |
+| -------------- | ------- | ------- | ------- | ----- | ------ |
+| Rocky Linux  9 | ❗      | ⬇️       | N/A     | ⬇️     | ❗     |
+| Rocky Linux 10 | N/A     | N/A     | N/A     | N/A   | N/A    |
 
 ## Setup
 
