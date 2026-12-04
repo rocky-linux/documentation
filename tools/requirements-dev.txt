@@ -10,7 +10,7 @@ mike>=2.0.0
 mkdocs-static-i18n>=1.2.0
 
 # Content and navigation plugins
-mkdocs-awesome-pages-plugin>=2.9.0
+mkdocs-awesome-nav>=3.3.0
 mkdocs-redirects>=1.2.0
 
 # Git integration and timestamps
