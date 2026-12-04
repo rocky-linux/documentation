@@ -52,6 +52,9 @@ This test case will verify that release-blocking installers function as intended
 !!! error "DATA LOSS"
     If you choose to complete the installation of the test system any/all data on the system may be lost. Please do not install on a system whose contents you need to keep.
 
+!!! info "NOTE"
+    The s390x installer is different. There isn't a graphical installer option. Instead, it will boot into a choice for either RDP or text install. Select RDP and enter the user/password at the prompt.
+
 ## Expected Results
 
 1. Connection to (with direct mode) or from (in connect mode) to the Anaconda installer using RDP is possible.
