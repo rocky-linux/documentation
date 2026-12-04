@@ -31,14 +31,20 @@ This is to verify that the Anaconda installer starts correctly when booting iso'
 1. For each ISO in a release architecture, download the corresponding ISO. Due to the size of the ISO's, thumbdrives over 16GB are adviced.
 2. The only supported method for test verification is using [Fedora Media Writer](https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/). Please use upstream documentation for installation and use details.
 
+!!! info "NOTE"
+    The goal is to have physical testing on all platforms. However, Risc-V, PPC64le, and S390x are uncommon. If physical machines are not available, a virtual machine test is valid to ensure that the ISO's can be used to start and complete the install.
+
 ## How to test
 
 1. Boot the system from the prepared thumbdrive.
-2. In the boot menu select the appropriate option to boot the installer.
+2. Select the option to "Test this media and install".
 
 ## Expected Results
 
 1. Graphical boot menu is displayed for users to select install options. Navigating the menu and selecting entries must work. If no option is selected, the installer should load after a reasonable timeout.
 2. System boots into the Anaconda installer.
+
+!!! info "NOTE"
+    A complete install is preferred to ensure completeness of the install, but other tests should catch any errors here and is not strictly necessary. Simply preferred.
 
 {% include 'teams/testing/qa_testcase_bottom.md' %}
