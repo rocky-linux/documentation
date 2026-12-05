@@ -1,13 +1,18 @@
 ---
 title: Beginner Contributors Guide
 author: Krista Burdine
-contributors: Ezequiel Bruni, Steven Spencer, Ganna Zhyrnova
+contributors: Ezequiel Bruni, Steven Spencer, Ganna Zhyrnova, Sid Madireddy
+ai-contributors: ChatGPT (GPT-6.2)
 tags:
   - contributing
   - documentation
   - beginners
   - howto
 ---
+
+## AI usage
+
+This document adheres to the [AI contribution policy found here.](ai-contribution-policy.md) If you find any errors in the instructions, please let us know.
 
 # First-Time Contributor Guide
 
@@ -53,6 +58,65 @@ Once you have an IDE installed, follow its instructions to connect it to your Gi
 7. Within GitHub, find the updated document in your fork and create a Pull Request to merge it with the main document.
 
 If you're using the `git` command instead of an IDE, you can download the Rocky Linux documentation to a local directory with `git clone https://github.com/rocky-linux/documentation`.
+
+## Using Git from the command line
+
+You can also contribute to the documentation using Git from a terminal. Make sure Git is installed on your computer before following these steps.
+
+### Fork and clone the repository
+
+Open the Rocky Linux documentation repository on GitHub and select **Fork**. Clone your fork to your local machine, replacing `YOUR_USERNAME` with your GitHub username.
+
+```bash
+git clone https://github.com/YOUR_USERNAME/documentation.git
+cd documentation
+```
+
+### Configure your remotes
+
+Add the original repository as an upstream remote so you can retrieve the latest changes.
+
+```bash
+git remote add upstream https://github.com/rocky-linux/documentation.git
+git remote -v
+```
+
+The `origin` remote points to your fork, while `upstream` points to the original repository.
+
+### Synchronize and create a branch
+
+Update your local repository before starting a new contribution.
+
+```bash
+git switch main
+git pull --ff-only upstream main
+git switch -c update-documentation
+```
+
+Creating a separate branch keeps your changes independent of the main branch.
+
+### Edit and review your changes
+
+Open the Markdown file you want to update in an editor such as VS Code. Save your changes and review them using the following commands:
+
+```bash
+git status
+git diff
+```
+
+Follow the [contribution guidelines](expert_contributing.md) to validate your changes before committing.
+
+### Commit and push your changes
+
+Stage the file you modified, replacing the example path with the actual file path.
+
+```bash
+git add docs/guides/example.md
+git commit -m "Update documentation"
+git push -u origin update-documentation
+```
+
+Open your fork on GitHub and select **Compare & pull request**. Review your changes and provide a description of your contribution before submitting the pull request.
 
 ## Submit an update
 
