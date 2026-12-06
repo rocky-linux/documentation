@@ -156,7 +156,7 @@ cf27112 rename
 8d28ba6 Create a new blank file tmp-file.txt
 ```
 
-**Step 6: Delete source branch that are no longer needed**
+**Step 6: Delete the source branch that is no longer needed**
 
 ```
 PS > git branch -d features
