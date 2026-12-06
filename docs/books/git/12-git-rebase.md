@@ -74,7 +74,7 @@ Disadvantages of "merge":
 
 Using the sandbox module of [this web tool](https://learngitbranching.js.org/?locale=en_US&NODEMO=), you can quickly understand "rebase":
 
-![Learn Git 01](./images/Learn-Git-01.png)
+![Learn Git 01](./images/learn-git-01.png)
 
 Notes:
 
@@ -92,7 +92,7 @@ The current issue is that the "main" branch does not point to the `C2'` commit r
 git switch main && git rebase dev
 ```
 
-![Learn Git 02](./images/Learn-Git-02.png)
+![Learn Git 02](./images/learn-git-02.png)
 
 Advantages of "rebase": 
 
@@ -114,7 +114,7 @@ The requirements are as follows:
 * All branches must use the "main" branch as the baseline branch
 * The order of commits cannot be changed, that is, execute `git rebase` in the chronological order of the commits
 
-![Learn Git 03](./images/Learn-Git-03.png)
+![Learn Git 03](./images/learn-git-03.png)
 
 Less error prone method:
 
