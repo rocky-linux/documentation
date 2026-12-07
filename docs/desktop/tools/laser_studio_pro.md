@@ -11,7 +11,7 @@ tags:
 
 ## Introduction
 
-Laser engraving uses a focused beam of light to burn, darken or vaporize the surface of a material. A hobby laser engraver is a small CNC machine: a laser module (often a blue diode of 5 to 40 W) moves over a bed along the X and Y axes, and switches on and off following a program written in G-code. Depending on the power, the speed and the number of passes, the same machine can **engrave** (photos, text, logos), **mark** (a fine line) or **cut** (plywood, MDF, acrylic, leather, cardboard).
+Laser engraving uses a focused beam of light to burn, darken or vaporize the surface of a material. A hobby laser engraver is a small CNC (Computer Numerical Control) machine: a laser module (often a blue diode of 5 to 40 W) moves over a bed along the X and Y axes, and switches on and off following a program written in G-code. Depending on the power, the speed and the number of passes, the same machine can **engrave** (photos, text, logos), **mark** (a fine line) or **cut** (plywood, MDF (Medium Density Fiberboard), acrylic, leather, or cardboard).
 
 Most hobby engravers run the open source firmware [GRBL](https://github.com/gnea/grbl). The computer sends the G-code over USB, line by line, and GRBL drives the motors and the laser.
 
@@ -36,7 +36,7 @@ Most hobby engravers run the open source firmware [GRBL](https://github.com/gnea
 [Laser Studio Pro](https://github.com/Jgood3d/laser-studio-pro) is a GRBL control software for laser engravers and cutters, written in Python with Qt 6. It covers the whole workflow, from the design to the engraving:
 
 - engraving of images (photos, logos) with several dithering methods
-- vector cutting, marking and engraving: SVG and DXF import, or vectorization of an image
+- vector cutting, marking and engraving: SVG (Scalable Vector Graphics) and DXF (Drawing Exchange Format) import, or vectorization of an image
 - a vector editor with generators: finger-jointed box, keychain, puzzle, Christmas ornament, coaster
 - a layer system, with settings stored per machine and per material
 - guided calibration: test matrix, forward and return offset
@@ -44,13 +44,13 @@ Most hobby engravers run the open source firmware [GRBL](https://github.com/gnea
 - machine profiles from a built-in catalog
 - an interface in English, French, German and Spanish
 
-The project is developed by laser engraving enthusiasts, and its source code is hosted on GitHub: [https://github.com/Jgood3d/laser-studio-pro](https://github.com/Jgood3d/laser-studio-pro). Bug reports and contributions are welcome there.
+The development of the project is by laser engraving enthusiasts, and the hosting of its source code is on GitHub: [https://github.com/Jgood3d/laser-studio-pro](https://github.com/Jgood3d/laser-studio-pro). Bug reports and contributions are welcome there.
 
-Laser Studio Pro is free software, distributed under the [GNU General Public License version 3 or later](https://www.gnu.org/licenses/gpl-3.0.html) (GPL-3.0-or-later). You can use it for free, for all your projects, study and change its code, and share your changes, as long as modified versions stay under the same license.
+Laser Studio Pro is free software, distributed under the [GNU General Public License version 3 or later](https://www.gnu.org/licenses/gpl-3.0.html) (GPL-3.0-or-later). You can use it for free, for all your projects, study and change its code, and share your changes, provided modified versions stay under the same license.
 
 ## Installing Laser Studio Pro
 
-Laser Studio Pro is packaged in a [Copr repository](https://copr.fedorainfracloud.org/coprs/alemorvan/laser-studio-pro/), built for Fedora and for Enterprise Linux 10 (x86_64 and aarch64). The package uses the libraries of the system (PyQt6, OpenCV, NumPy), some of which come from EPEL.
+You can find Laser Studio Pro packaged in a [Copr repository](https://copr.fedorainfracloud.org/coprs/alemorvan/laser-studio-pro/), built for Fedora and for Enterprise Linux 10 (x86_64 and aarch64). The package uses the libraries of the system (PyQt6, OpenCV, NumPy), some of which come from EPEL.
 
 Enable the EPEL repository and the CRB repository it depends on:
 
@@ -70,7 +70,7 @@ Updates of Laser Studio Pro will then arrive with the usual system updates (`sud
 
 ### Access to the serial port
 
-The engraver appears as a serial device (`/dev/ttyUSB0` or `/dev/ttyACM0`). Only members of the `dialout` group can use it. Add your user to this group:
+The engraver shows as a serial device (`/dev/ttyUSB0` or `/dev/ttyACM0`). Only members of the `dialout` group can use it. Add your user to this group:
 
 ```bash
 sudo usermod -aG dialout $USER
@@ -80,7 +80,7 @@ Log out and back in for the change to take effect, then check with the `groups` 
 
 ### Starting the application
 
-Laser Studio Pro appears in the applications menu. You can also start it from a terminal:
+Laser Studio Pro shows up in the applications menu. You can also start it from a terminal:
 
 ```bash
 laser-studio-pro
@@ -90,7 +90,7 @@ The interface follows the language of your desktop. To change it, use **File ›
 
 ## Your first engraving: a wooden keychain
 
-This example engraves a first name on a keychain and cuts its outline, in 3 mm birch plywood. It goes through the three things to set once and for all: the engraver, the layers and the material.
+This example engraves a "first name" on a "key chain" and cuts its outline, in 3 mm birch plywood. It goes through the three things to set once and for all: the engraver, the layers and the material.
 
 ### Setting up the engraver
 
@@ -104,13 +104,13 @@ Click **Open the catalog**. Find the brand and the model of your engraver (the s
 
 ![The machine catalog](images/laser_studio_pro_machine_catalog.png)
 
-Your engraver is not in the catalog? Open **File › Settings… › Engraver Settings**, click **+ New machine**, and type the **Bed Width (X)** and **Bed Depth (Y)** of the work area, and the **Spot Size** of your laser, given by the manufacturer (often 0.08 to 0.1 mm for a diode).
+Your engraver is not in the catalog? Select **File › Settings… › Engraver Settings**, click **+ New machine**, and type the **Bed Width (X)** and **Bed Depth (Y)** of the work area, and the **Spot Size** of your laser, given by the manufacturer (often 0.08 to 0.1 mm for a diode).
 
 ![The engraver settings](images/laser_studio_pro_engraver_settings.png)
 
 #### 2. Connect
 
-Switch the engraver on, plug it in over USB, and click **Connect**. The **Engraver** panel at the bottom of the window shows the connection: once connected, the state reads **Idle** and the position of the head appears on the right.
+Switch the engraver on, plug it in over USB, and click **Connect**. The **Engraver** panel at the bottom of the window shows the connection. When connected, the state reads **Idle** and the position of the head shows on the right.
 
 ![The engraver connected and idle](images/laser_studio_pro_engraver_connected.png)
 
@@ -135,11 +135,14 @@ Before each job, also adjust the **focus** (the height of the laser above the ma
 ### Creating the keychain
 
 1. Open the **Engrave a Vector Image** tab. On the empty canvas, click **Keychain** (it is also in the generators at the top of the toolbar on the right of the canvas).
-2. Type the first name in **Text or name(s)** (here, `Steven`), then choose the **Font** and the **Text height**.
+
+2. Type the first name in **Text or name(s)** (here, `Steven`), then select the **Font** and the **Text height**.
+
 3. Choose the **Ring position** and the diameters of the ring and of its hole.
+
 4. The preview on the right shows the result and its size: red is cut, blue is engraved.
 
-    ![The keychain generator](images/laser_studio_pro_keychain_generator.png)
+   ![The keychain generator](images/laser_studio_pro_keychain_generator.png)
 
 5. Click **Import**. The name goes on the **Engraving** layer, the outline and the ring on the **Cut** layer.
 
@@ -175,15 +178,17 @@ Click **GENERATE G-CODE** (or press ++f5++). The **2D G-Code Preview** tab shows
 ### Framing and engraving
 
 1. Lay the plywood on the bed and adjust the focus.
+
 2. Press ++shift+f6++ to **frame the outline**: the head goes around the real outline of the keychain with the laser at 0.5 %, just enough to see the dot without marking the material. Move the material (or the job) if the keychain goes past its edge, and frame again.
+
 3. Put on your safety glasses, and press ++ctrl+enter++ (**Send to laser**). Laser Studio Pro asks for a last confirmation, lists anything that looks wrong in the job, then counts down a few seconds before starting.
 
-    ![The confirmation before engraving](images/laser_studio_pro_confirm_before_engraving.png)
+   ![The confirmation before engraving](images/laser_studio_pro_confirm_before_engraving.png)
 
-4. **Stay next to the machine** until the end. To stop at once, press ++f9++ or click the red **Emergency stop** button of the toolbar: the laser switches off immediately.
+4. **Stay next to the machine** until the end. To stop immediately, press ++f9++ or click the red **Emergency stop** button of the toolbar: the laser switches off immediately.
 
-Once the cut is done, wait a few seconds for the smoke to clear before you open the cover and take the keychain out.
+Once you have completion of the cut, wait a few seconds for the smoke to clear before you open the cover and take the keychain out.
 
 ## Conclusion
 
-Laser Studio Pro brings a complete laser engraving workflow to Rocky Linux, from the design to the G-code, with packages that follow the system updates. The engraver, the layers and the material profiles are set once: the next keychain only takes a name, a click on **Import** and a framing. The **Tools** menu offers other generators built on the same principle, and the **Engrave an Image** tab engraves your photos.
+Laser Studio Pro brings a complete laser engraving workflow to Rocky Linux, from the design to the G-code, with packages that follow the system updates. You set the engraver, the layers and the material profiles, one time. The next keychain only takes: a name, a click of **Import**, and a select of a framing. The **Tools** menu offers other generators built on the same principle, and the **Engrave an Image** tab engraves your photos.
