@@ -1,13 +1,13 @@
 ---
 title: The basic theory and project creation of Git
 author: tianci li
-contributors: 
+contributors: Steven Spencer, Serge Croisé 
 update: 2026-11-27
 ---
 
 ## Basic theory
 
-Before learning Git, readers need to understand its structure, as the vast majority of Git commands used by users revolve around these structures:
+Before learning Git, readers need to understand its structure, as the vast majority of Git commands that users use revolve around these structures:
 
 ```mermaid
 flowchart TB
@@ -29,8 +29,8 @@ style d fill:#8080ff
 
 There are three regions in the local computer:
 
-* **Workspace/Work directory** - A directory for storing Git projects
-* **Stage/Index** - A temporary storage area for project content changes, essentially a simple index file
+* **Workspace or Work directory** - A directory for storing Git projects
+* **Stage or Index** - A temporary storage area for project content changes, essentially a simple index file
 * **Local repository** - Local storage area for all modified data
 
 There is a region on the remote server:
@@ -67,15 +67,15 @@ style d fill:#8080ff
 
 There are three ways:
 
-1. **New project** - Create a new Git project with the owner being myself.
-2. **Existing open source project** - Contribute to the project by performing a "Fork" operation or by becoming a member of the project team. At the end of the document, the meaning of "Fork" will be explained.
+1. **New project** - Create a new Git project with the owner being yourself.
+2. **Existing open source project** - Contribute to the project by performing a "Fork" operation (explained later) or by becoming a member of the project team.
 3. **Existing closed source project** - Become a member of the project team through invitation or other means. Each project member has one or more role permissions.
 
 ### Create a brand new Git project
 
 Taking the Windows operating system as an example, suppose you need to create a **git-test** directory on drive E and initialize it as a Git project:
 
-```
+```text
 PS > cd E:\
 
 PS > mkdir git-test
@@ -101,6 +101,6 @@ Notes:
 
 ### Perform "Fork" operations on GitHub
 
-**Fork**: It refers to copying a copy of a project whose owner is yourself. After "Fork" is completed, you will own the ownership of this copy project. That is, under the condition of complying with the open-source license agreement, you can make any modifications without being restricted by permissions.
+**Fork**: It refers to copying a copy of a project whose owner is yourself. After completing the "Fork", you will own the copy of this project. That is, under the condition of complying with the open source license agreement, you can make any modifications without being restricted by permissions.
 
-On GitHub, there is a "Fork" icon in the upper right corner of each open source project, click on it to copy a copy of the project to your remote repository.
+On GitHub, there is a "Fork" icon in the upper right corner of each open source project, click it to copy a copy of the project to your remote repository.
