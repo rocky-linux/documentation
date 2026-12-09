@@ -1,7 +1,7 @@
 ---
 title: The basic theory and project creation of Git
 author: tianci li
-contributors: 
+contributors: Steven Spencer, Serge Croisé 
 update: 2026-11-27
 ---
 
