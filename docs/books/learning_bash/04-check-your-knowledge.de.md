@@ -33,7 +33,7 @@ tags:
 - [ ] `file = $(ls)`
 - [ ] `file=${ls}`
 
-:heavy_check_mark: Der read-Befehl erlaubt es Ihnen, den Inhalt einer Datei zu lesen:
+:heavy_check_mark: Der `read`-Befehl erlaubt es Ihnen, den Inhalt einer Datei zu lesen:
 
 - [ ] richtig
 - [ ] falsch
