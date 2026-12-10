@@ -1,0 +1,70 @@
+# rumdl configuration file for the Marklite project
+# Docs: https://rumdl.dev
+# Markdown flavor/dialect (uncomment to enable)
+# Options: mkdocs, gfm, commonmark
+flavor = "mkdocs"
+
+[global]
+# Scan only project documentation
+include = ["**/*.md", "**/*.markdown"]
+
+# Never lint third-party or generated content
+exclude = [
+    "node_modules/**",
+    ".git/**",
+    "doc/**",          # Neovim generated help files (:helptags output)
+]
+
+# Rules disabled: opinionated or conflicting with project style
+disable = [
+    "MD013", # line-length: guides keep 80-100 but tables/URLs may exceed
+    "MD033", # inline HTML: callouts like <kbd> or HTML notes are allowed
+    "MD041", # first-line-heading: frontmatter is not used in every file
+    "MD036", # emphasis-as-heading: bold used for callout labels ("Note:")
+    "MD059", # image alt fragments: not enforced
+    "MD077", # continuation line rule breaks numbered lists
+]
+
+# Rule-specific configurations
+[MD003] # heading style
+style = "atx" # only # headings, no setext (=== / ---)
+
+[MD004] # list style
+style = "dash" # "-" for unordered lists
+
+[MD007] # list indentation
+indent = 2 # matches the two-space Lua/Markdown convention
+
+[MD024] # duplicate headings
+siblings_only = true # allows repeated "## Verifica"/"## Troubleshooting" sections
+
+[MD025] # single H1 per file
+front_matter_title = "" # title in body only
+
+[MD026] # trailing punctuation in headings
+punctuation = ".,;:!" # no colons in headings
+
+[MD029] # ordered list prefix
+style = "ordered" # 1., 2., 3. (procedure numerate)
+
+[MD035] # horizontal rule style
+style = "---"
+
+[MD040] # fenced code language
+allowed-languages = [
+    "Lua",
+    "Vim script",
+    "Shell",
+    "Markdown",
+    "TOML",
+    "JSON",
+    "YAML",
+    "Text",
+    "conf",
+    "INI",
+]
+# Labels not in GitHub Linguist, matched case-insensitively
+custom-languages = ["conf"]
+
+[MD046] # code block style
+style = "fenced"
