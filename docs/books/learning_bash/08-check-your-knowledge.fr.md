@@ -1,5 +1,5 @@
 ---
-title: Bash - Vérifiez vos connaissances
+title: Bash - Vérification de vos connaissances
 author: Antoine Le Morvan
 contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
@@ -9,7 +9,7 @@ tags:
   - bash
 ---
 
-# Bash - Vérifiez vos connaissances
+# Bash - Vérification de vos connaissances
 
 :heavy_check_mark: Chaque commande doit retourner un code retour à la fin de son exécution :
 

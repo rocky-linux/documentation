@@ -1,7 +1,7 @@
 ---
 title: Méthode Docker
 author: Wale Soyinka
-contributors: Steve Spencer, Ganna Zhyrnova
+contributors: Steven Spencer, Ganna Zhyrnova, Serge
 update: 2022-02-27
 ---
 
