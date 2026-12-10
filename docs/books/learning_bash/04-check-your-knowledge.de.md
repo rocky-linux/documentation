@@ -4,14 +4,14 @@ author: Antoine Le Morvan
 contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
-  - Schulung
-  - bash-Skripting
+  - Tutorial
+  - bash-Scripting
   - bash
 ---
 
 # Bash - Testen Sie Ihr Wissen
 
-:heavy_check_mark: Unter diesen 4 Shells, welche existieren nicht:
+:heavy_check_mark: Unter diesen vier Shells, welche existieren nicht:
 
 - [ ] bash
 - [ ] ksh
