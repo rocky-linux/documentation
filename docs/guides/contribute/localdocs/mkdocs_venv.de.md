@@ -25,7 +25,7 @@ Ein Problem, das bei der Entwicklung einer Python-Anwendung auftritt, ist die Is
 
 Es gibt bereits hervorragende Anleitungen, die **Container** zur Isolierung des Python-Interpreters verwenden. Allerdings setzen diese Anleitungen Kenntnisse über verschiedene Containerisierungstechniken voraus.
 
-In dieser Anleitung wird das `venv` Modul, das vom *python* Paket von Rocky Linux zur Isolierung verwendet. Dieses Modul ist seit Version 3.6 auf allen neuen Versionen von *Python* verfügbar. Dadurch wird die Isolierung des Python-Interpreters auf dem System direkt erreicht, ohne dass neue "**Systeme**" installiert und konfiguriert werden müssen.
+In dieser Anleitung wird das `venv`-Modul, das vom *Python*-Paket von Rocky Linux zur Isolierung verwendet wird, genutzt. Dieses Modul ist seit Version 3.6 auf allen neuen Versionen von *Python* verfügbar. Dadurch wird die Isolierung des Python-Interpreters auf dem System direkt erreicht, ohne dass neue "**Systeme**" installiert und konfiguriert werden müssen.
 
 ### Voraussetzungen
 
@@ -85,7 +85,7 @@ env/
 
 Wie Sie sehen können, ist der von der virtuellen Umgebung verwendete Python-Interpreter immer noch derjenige, der auf dem System verfügbar ist `python -> /usr/bin/python`. Der Virtualisierungsprozess kümmert sich nur um die Isolierung Ihrer Instanz.
 
-#### Aktivierung der Virtuelle Umgebung
+#### Aktivierung der virtuellen Umgebung
 
 Unter den in der Struktur aufgelisteten Dateien befinden sich mehrere Dateien mit dem Namen **activate**, die diesem Zweck dienen. Das Suffix jeder Datei gibt die entsprechende *Shell* an.
 
@@ -143,7 +143,7 @@ Nachfolgend ein Beispiel, wie dies in Ihrer Shell aussehen könnte.
 
 Wie Sie sehen können, ist die Terminal-Eingabeaufforderung nach der Deaktivierung wieder auf die Systemeingabeaufforderung zurückgesetzt worden. Sie sollten die Eingabeaufforderung immer sorgfältig prüfen, bevor Sie die *MkDocs*-Installation und nachfolgende Befehle ausführen. Durch diese Überprüfung werden unnötige und unerwünschte globale Anwendungsinstallationen sowie verpasste Ausführungen von `mkdocs serve` verhindert.
 
-### Herunterladen der Repositorys
+### Herunterladen der Repositories
 
 Nachdem Sie nun gesehen haben, wie Sie Ihre virtuelle Umgebung erstellen und verwalten, können Sie mit der Vorbereitung aller notwendigen Dinge beginnen.
 
@@ -159,7 +159,7 @@ cd ~/lab/rockydocs/
 git clone https://github.com/rocky-linux/docs.rockylinux.org.git
 ```
 
-In diesem Ordner befinden sich zwei Dateien, die Sie zum Erstellen der lokalen Dokumentation verwenden werden. Es handelt sich um **mkdocs.yml**, die Konfigurationsdatei, die zur Initialisierung von MkDocs verwendet wird, und **requirement.txt**, die alle für die Installation von *mkdocs* benötigten Python-Pakete enthält.
+In diesem Ordner befinden sich zwei Dateien, die Sie zum Erstellen der lokalen Dokumentation verwenden werden. Es handelt sich um **mkdocs.yml**, die Konfigurationsdatei, die zur Initialisierung von MkDocs verwendet wird, und **requirements.txt**, die alle für die Installation von *mkdocs* benötigten Python-Pakete enthält.
 
 Nach Abschluss der Arbeiten müssen Sie auch das Dokumentations-Repository herunterladen:
 
@@ -244,7 +244,7 @@ Nachdem nun alles verfügbar ist, müssen Sie das Dokumentations-Repository inne
 docs_dir: 'docs/docs'
 ```
 
-Sie müssen zunächst einen Ordner namens **docs** im Verzeichnis **docs.rockylinux.org** erstellen und anschließend von dort aus Ihren **docs**-Ordner aus dem **documentation-**-Repository verknüpfen.
+Sie müssen zunächst einen Ordner namens **docs** im Verzeichnis **docs.rockylinux.org** erstellen und anschließend von dort aus Ihren **docs**-Ordner aus dem **documentation**-Repository verknüpfen.
 
 ```bash
 cd ~/lab/rockydocs/docs.rockylinux.org/configs
@@ -277,14 +277,14 @@ cd ~/lab/rockydocs/env/
 ```
 
 ```bash
-source .bin/activate
+source ./bin/activate
 ```
 
 ```bash
 mkdocs serve -f ../docs.rockylinux.org/configs/mkdocs.yml --theme material
 ```
 
-Sie sollten in Ihrem Terminal den Beginn der Baustellenerstellung sehen. Das Display zeigt alle von MkDocs gefundenen Fehler an, wie z. B. fehlende Verknüpfungen oder Ähnliches:
+In Ihrem Terminal sollte nun zu sehen sein, wie die Website generiert wird. Das Display zeigt alle von MkDocs gefundenen Fehler an, wie z. B. fehlende Verknüpfungen oder Ähnliches:
 
 ```text
 INFO     -  Building documentation...
@@ -334,7 +334,7 @@ Sie können einen Bash-Alias ​​erstellen, um den Prozess der Bereitstellung 
 Führen Sie den folgenden Befehl aus, um den Alias ​​`venv` zu Ihrer `.bash_profile` hinzuzufügen:
 
 ```bash
-printf "# mkdocs alias\nalias venv='source $HOME/lab/rockydocs/env/bin/activate && mkdocs serve -f $HOME/lab/rockydocs/docs.rockylinux.org/configs/mkdocs.yml --theme material'" >> ~/.bash_profile
+printf "# mkdocs alias\nalias venv='source $HOME/lab/rockydocs/env/bin/activate && mkdocs serve -f $HOME/lab/rockydocs/docs.rockylinux.org/configs/mkdocs.yml --theme material'\n" >> ~/.bash_profile
 ```
 
 Aktualisieren Sie die Shell-Umgebung mit Ihrem neu erstellten Alias:
