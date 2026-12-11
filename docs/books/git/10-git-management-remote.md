@@ -36,10 +36,10 @@ ID4([Local repository of team member C])
 
 ID1 --> |pull| ID2
 ID2 --> |push| ID1
-ID3 --> |pull| ID1
-ID1 --> |push| ID3
-ID4 --> |pull| ID1
-ID1 --> |push| ID4
+ID1 --> |pull| ID3
+ID3 --> |push| ID1
+ID1 --> |pull| ID4
+ID4 --> |push| ID1
 
 style ID1 fill:yellow
 ```
