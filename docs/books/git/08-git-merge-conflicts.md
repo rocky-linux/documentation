@@ -1,13 +1,13 @@
 ---
 title: Git merge conflicts
 author: tianci li
-contributors: 
+contributors: Steven Spencer, Serge Croisé 
 update: 2026-12-02
 ---
 
 ## Overview
 
-In this chapter, you will learn how to resolve content conflicts that occur when performing merge operations in Git.
+Here you will learn how to resolve content conflicts that occur when performing merge operations in Git.
 
 ## Demonstrate merge conflicts in the local repository
 
@@ -103,9 +103,9 @@ Macos
 
 As shown in the file content:
 
-* Separate the modified content of two branches using "=========="
-* Use "<<<<<<<" to indicate the target branch
-* Use ">>>>>>>" to indicate the source branch
+- Separate the modified content of two branches with "=========="
+- Use "<<<<<<<" to indicate the target branch
+- Use ">>>>>>>" to indicate the source branch
 
 **Step 5: Manually resolve the conflicts that arise during the merge process**
 

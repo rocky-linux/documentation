@@ -1,7 +1,7 @@
 ---
 title: Log management and version rollback in Git
 author: tianci li
-contributors: 
+contributors: Steven Spencer, Serge Croisé 
 update: 2026-11-30
 ---
 
