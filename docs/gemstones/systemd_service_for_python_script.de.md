@@ -9,13 +9,13 @@ tags:
   - cron
 ---
 
-# `systemd` Dienst für ein Python-Skript
+# `systemd`-Dienst für ein Python-Skript
 
-Wenn Sie wie viele Sysadmins ein Fan von Cron-Skripten sind, die mit `* * * * * * /I/launch/my/script.sh` gestartet werden, sollte dieser Artikel Sie an eine andere Möglichkeit erinnern, dies mit der ganzen Leichtigkeit des `systemd` zu tun.
+Falls Sie – wie viele Systemadministratoren – ein Liebhaber von Cron-Skripten sind, die mittels `* * * * * /I/launch/my/script.sh` aufgerufen werden, dürfte dieser Artikel Sie dazu anregen, eine Alternative in Betracht zu ziehen: Nutzen Sie die Möglichkeiten und den Komfort, die `systemd` bietet.
 
 Wir schreiben ein Python-Skript, das eine Endlosschleife zur Ausführung der von Ihnen definierten Aktionen bereitstellt.
 
-Wir werden sehen, wie dieses Skript als `systemd` Dienst ausgeführt wird, wie die Protokolle in Journalctl anzeigt werden können, was passiert, wenn das Skript abstürzt.
+Wir werden sehen, wie dieses Skript als `systemd`-Dienst ausgeführt wird, wie die Protokolle in `journalctl` angezeigt werden können und was passiert, wenn das Skript abstürzt.
 
 ## Voraussetzungen
 
@@ -28,7 +28,7 @@ shell > sudo pip3 install systemd
 
 ## Skript entwerfen
 
-Lass uns das folgende Skript `my_service.py` anschauen:
+Als Beispiel dient das folgende Skript `my_service.py`:
 
 ```python
 """
@@ -64,7 +64,7 @@ class Service(): # pylint: disable=too-few-public-methods
             time.sleep(60)
             duration += 60
             LOGGER.info("Total duration: %s", str(duration))
-            # will failed after 4 minutes
+            # will fail after 4 minutes
             if duration > 240:
                 sys.exit(1)
 
@@ -78,13 +78,13 @@ Wir beginnen damit, die notwendigen Variablen zu instanziieren, um Logs dem Jour
 
 !!! note "Anmerkung"
 
-    Der Autor benutzt dieses Skript in einer fortgeschrittenen Form, die kontinuierlich eine Datenbank abfragt und Jobs basierend auf den über die Rundeck API abgerufenen Informationen ausführt
+    Der Autor benutzt dieses Skript in einer fortgeschrittenen Form, die kontinuierlich eine Datenbank abfragt und Jobs basierend auf den über die Rundeck-API abgerufenen Informationen ausführt
 
 ## Integration in Systemd
 
-Jetzt, da wir ein Skript haben, das als Grundlage für Ihre Phantasie dienen kann, können wir es als System-Dienst installieren.
+Mit diesem Basisskript als Ausgangspunkt lässt sich nun der zugehörige systemd-Dienst einrichten.
 
-Lass uns die Datei `my_service.service` erstellen und sie nach `/etc/systemd/system/` kopieren.
+Legen Sie die Datei `my_service.service` an und kopieren Sie sie nach `/etc/systemd/system/`.
 
 ```bash
 [Unit]
@@ -127,7 +127,7 @@ oct. 14 11:08:49 rocky8 __main__[270267]: [INFO] Total duration: 60
 oct. 14 11:09:49 rocky8 __main__[270267]: [INFO] Total duration: 120
 ```
 
-Lass uns nun sehen, was passiert, wenn das Skript abgestürzt ist:
+Verhalten bei einem Absturz des Skripts:
 
 ```bash
 shell > ps -elf | grep my_service
@@ -167,10 +167,10 @@ oct. 14 11:21:03 rocky8 systemd[1]: Started My Service.
 oct. 14 11:21:03 rocky8 __main__[271993]: [INFO] Starting the service
 ```
 
-Wie Sie sehen können, ist die Neustartfunktion von systemd sehr nützlich.
+Wie Sie sehen können, ist die Neustartfunktion von `systemd` sehr nützlich.
 
 ## Zusammenfassung
 
-`systemd` und `journald` stellen uns die Werkzeuge zur Verfügung, um robuste und leistungsstarke Skripte so einfach wie möglich zu machen, dass sie unsere alten zuverlässigen Crontab-Skripte ersetzen.
+`systemd` und `journald` stellen uns die Werkzeuge an die Hand, mit denen wir robuste und leistungsfähige Skripte erstellen können – und zwar so einfach, dass sie unsere bewährten alten Crontab-Skripte ersetzen können.
 
 Wir hoffen, dass dieser Vorschlag für Sie nützlich sein wird.
