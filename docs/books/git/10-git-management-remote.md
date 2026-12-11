@@ -117,7 +117,7 @@ PS > git remote show
 origin
 
 # Syntax for changing the name of a remote repository
-PS > gut remote rename <Old> <New>
+PS > git remote rename <Old> <New>
 
 # All branches of the local repository will correspond one-to-one with all branches of the remote repository
 PS > git branch -a
