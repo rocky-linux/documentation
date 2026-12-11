@@ -20,7 +20,7 @@ Der Stub ist gut dokumentiert, aber beachten Sie, dass dies keineswegs ein volls
 export PATH="$PATH:/bin:/usr/bin:/usr/local/bin"
 
 # Determine and save absolute path to program directory.
-# Achtung! In bash, the ' 'represents the string itself; But " " is a little different. $, ` `, and \ represent call variable values, reference commands, and escape characters, respectively
+# Attention! In bash, the ' 'represents the string itself; But " " is a little different. $, ` `, and \ represent call variable values, reference commands, and escape characters, respectively
 # When done will be in same directory as script:
 
 PGM=`basename $0` # Name of the program
