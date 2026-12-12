@@ -11,7 +11,7 @@ Dans ce chapitre, vous apprendrez à travailler avec Ansible.
 
 ****
 
-**Objectifs** : Dans ce chapitre, vous apprendrez à :
+**Objectifs** : ce chapitre traite les sujets suivants :
 
 :heavy_check_mark: Mettre en place Ansible ;  
 :heavy_check_mark: Appliquer des changements de configuration à des serveurs ;  
@@ -70,13 +70,13 @@ Pour offrir une interface graphique à votre utilisation quotidienne d'Ansible, 
 
     Dans les exemples ci-dessous, la station d'administration a l'adresse IP 172.16.1.10, la station gérée l’adresse IP 172.16.1.11. Il vous appartient d'adapter les exemples en fonction de votre plan d'adressage IP.
 
-## Le vocabulaire Ansible
+## Le vocabulaire d'Ansible
 
 * La **machine de gestion** : la machine sur laquelle Ansible est installé. Ansible étant **sans agent**, aucun logiciel n'est déployé sur les serveurs gérés.
-* Les **managed nodes** : les machines cibles gérées par Ansible sont aussi appelées "hôtes". Il peut s'agir de serveurs, composants du réseau ou n'importe quel autre ordinateur.
+* Les **managed node**s : les machines cibles gérées par Ansible sont aussi appelées "hôtes". Il peut s'agir de serveurs, composants du réseau ou n'importe quel autre ordinateur.
 * L'**inventaire**: un fichier contenant des informations sur les serveurs gérés.
-* Les **tâches** : une tâche est un bloc définissant une procédure à exécuter (par exemple, créer un utilisateur ou un groupe, installer un logiciel, etc.).
-* Un **module** : un module représente une tâche. De nombreux modules sont fournis avec Ansible.
+* Les **tâche**s : une tâche est un bloc définissant une procédure à exécuter (par exemple, créer un utilisateur ou un groupe, installer un logiciel, etc.).
+* Les **module**s : un module représente une tâche. De nombreux modules sont fournis avec Ansible.
 * Les **playbooks** : un simple fichier au format yaml définissant les serveurs cibles et les tâches à effectuer.
 * Un **rôle** : un rôle permet d'organiser les playbooks et tous les autres fichiers nécessaires (modèles, scripts, etc.) pour faciliter le partage et la réutilisation du code.
 * Une **collection** : une collection comprend un ensemble logique de playbooks, de rôles, de modules et de plugins.
