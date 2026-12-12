@@ -10,7 +10,7 @@ Dans ce chapitre vous allez apprendre comment transformer les données grâce au
 
 ****
 
-**Objectifs** : ce chapitre traite les thèmes suivants :
+**Objectifs** : ce chapitre traite des thèmes suivants :
 
 :heavy_check_mark: Transformer les structures de données en dictionnaires ou en listes ;   
 :heavy_check_mark: Transformer des variables ;
