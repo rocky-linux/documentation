@@ -1,5 +1,5 @@
 ---
-title: Travailler avec les Filtres
+title: Travailler avec les filtres
 author: Antoine Le Morvan
 contributors: Steven Spencer, Ganna Zhyrnova
 ---
@@ -10,7 +10,7 @@ Dans ce chapitre vous allez apprendre comment transformer les données grâce au
 
 ****
 
-**Objectifs** : Dans ce chapitre, vous apprendrez à :
+**Objectifs** : ce chapitre traite les thèmes suivants :
 
 :heavy_check_mark: Transformer les structures de données en dictionnaires ou en listes ;   
 :heavy_check_mark: Transformer des variables ;
