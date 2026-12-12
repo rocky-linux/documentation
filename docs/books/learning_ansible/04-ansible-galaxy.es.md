@@ -8,17 +8,17 @@ En este capítulo aprenderá a utilizar, instalar y gestionar los roles y colecc
 
 ****
 
-**Objetivos** : En este capítulo aprenderá a:
+**Objetivos**: En este capítulo aprenderá como:
 
 :heavy_check_mark: instalar y gestionar colecciones;       
-:heavy_check_mark: instalar y gestionar roles;.
+:heavy_check_mark: instalar y gestionar roles.
 
 :checkered_flag: **ansible**, **ansible-galaxy**, **roles**, **colecciones**
 
-**Conocimiento**: :star: :star:      
+**Conocimiento**: :star: :star:  
 **Complejidad**: :star: :star: :star:
 
-**Tiempo de lectura**: 40 minutos
+**Tiempo de lectura**: 41 minutos
 
 ****
 
@@ -32,11 +32,11 @@ El comando `ansible-galaxy` gestiona los roles y las colecciones utilizando [gal
 
 * Para gestionar los roles:
 
-```
+```bash
 ansible-galaxy role [import|init|install|login|remove|...]
 ```
 
-| Sub-comandos | Observaciones                                                                   |
+| Sub-comandos | Funcionalidad                                                                   |
 | ------------ | ------------------------------------------------------------------------------- |
 | `install`    | instalar un rol.                                                                |
 | `remove`     | elimina uno o más roles.                                                        |
@@ -47,11 +47,11 @@ ansible-galaxy role [import|init|install|login|remove|...]
 
 * Para gestionar las colecciones:
 
-```
+```bash
 ansible-galaxy collection [import|init|install|login|remove|...]
 ```
 
-| Sub-comandos | Observaciones                                                 |
+| Sub-comandos | Funcionalidad                                                 |
 | ------------ | ------------------------------------------------------------- |
 | `init`       | genera la estructura básica de una nueva colección.           |
 | `install`    | instala una colección.                                        |
@@ -73,13 +73,13 @@ Puedes consultar el código en el repo de github del rol \[aquí\](https://githu
 
 * Instalar el rol. Para ello, sólo es necesario un comando:
 
-```
+```bash
 ansible-galaxy role install alemorvan.patchmanagement
 ```
 
 * Cree un playbook para incluir el rol:
 
-```
+```bash
 - name: Start a Patch Management
   hosts: ansible_clients
   vars:
@@ -98,13 +98,13 @@ Vamos a crear tareas que se ejecutarán antes y después del proceso de actualiz
 
 * Cree la carpeta `custom_tasks`:
 
-```
+```bash
 mkdir custom_tasks
 ```
 
 * Cree el archivo `custom_tasks/pm_before_update_tasks_file.yml` (siéntase libre de cambiar el nombre y el contenido de este archivo)
 
-```
+```bash
 ---
 - name: sample task before the update process
   debug:
@@ -113,7 +113,7 @@ mkdir custom_tasks
 
 * Cree el archivo `custom_tasks/pm_after_update_tasks_file.yml` (siéntase libre de cambiar el nombre y el contenido de este archivo)
 
-```
+```bash
 ---
 - name: sample task after the update process
   debug:
@@ -122,7 +122,7 @@ mkdir custom_tasks
 
 Y lance su primera gestión de parches:
 
-```
+```bash
 ansible-playbook patchmanagement.yml
 
 PLAY [Start a Patch Management] *************************************************************************
@@ -210,14 +210,14 @@ También puede crear sus propios roles para cubrir sus propias necesidades y pub
 
 La estructura básica de un rol, sirve como punto de partida para el desarrollo de roles personalizados, puede ser generada mediante el comando `ansible-galaxy`:
 
-```
+```bash
 $ ansible-galaxy role init rocky8
 - Role rocky8 was created successfully
 ```
 
 El comando generará la siguiente estructura de árbol para contener el rol `rocky8`:
 
-```
+```bash
 tree rocky8/
 rocky8/
 ├── defaults
@@ -260,7 +260,7 @@ Implementemos esto con un rol que creará un usuario por defecto e instalará pa
 
 Crearemos un usuario `rockstar` en todos nuestros servidores. Como no queremos que este usuario sea reemplazado, vamos a definirlo en el `vars/main.yml`:
 
-```
+```bash
 ---
 rocky8_default_group:
   name: rockstar
@@ -273,7 +273,7 @@ rocky8_default_user:
 
 Ahora podemos usar esas variables dentro de nuestro archivo `tasks/main.yml` sin ninguna inclusión.
 
-```
+```bash
 ---
 - name: Create default group
   group:
@@ -289,7 +289,7 @@ Ahora podemos usar esas variables dentro de nuestro archivo `tasks/main.yml` sin
 
 Para probar su nuevo rol, vamos a crear un playbook `test-role.yml` en el mismo directorio que su rol:
 
-```
+```bash
 ---
 - name: Test my role
   hosts: localhost
@@ -303,7 +303,7 @@ Para probar su nuevo rol, vamos a crear un playbook `test-role.yml` en el mismo 
 
 y ejecútelo:
 
-```
+```bash
 ansible-playbook test-role.yml
 
 PLAY [Test my role] ************************************************************************************
@@ -327,7 +327,7 @@ Veamos el uso de las variables por defecto.
 
 Cree una lista de paquetes para instalar por defecto en sus servidores y una lista vacía de paquetes para desinstalar. Edite los archivos `defaults/main.yml` y añada esas dos listas:
 
-```
+```bash
 rocky8_default_packages:
   - tree
   - vim
@@ -336,7 +336,7 @@ rocky8_remove_packages: []
 
 y utilícelos en tu archivo `tasks/main.yml`:
 
-```
+```bash
 - name: Install default packages (can be overridden)
   package:
     name: "{{ rocky8_default_packages }}"
@@ -350,7 +350,7 @@ y utilícelos en tu archivo `tasks/main.yml`:
 
 Pruebe su rol con la ayuda del playbook creado anteriormente:
 
-```
+```bash
 ansible-playbook test-role.yml
 
 PLAY [Test my role] ************************************************************************************
@@ -376,7 +376,7 @@ localhost                  : ok=5    changed=0    unreachable=0    failed=0    s
 
 Ahora puede anular el valor de la variable `rocky8_remove_packages` en su playbook y desinstalar por ejemplo `cockpit`:
 
-```
+```bash
 ---
 - name: Test my role
   hosts: localhost
@@ -391,7 +391,7 @@ Ahora puede anular el valor de la variable `rocky8_remove_packages` en su playbo
       become_user: root
 ```
 
-```
+```bash
 ansible-playbook test-role.yml
 
 PLAY [Test my role] ************************************************************************************
@@ -417,7 +417,7 @@ localhost                  : ok=5    changed=1    unreachable=0    failed=0    s
 
 Evidentemente, no hay límite a la hora de mejorar su rol. Imagine que para uno de sus servidores, necesita un paquete que está en la lista de los que hay que desinstalar. A continuación, podría, por ejemplo, crear una nueva lista que puede ser anulada y luego eliminar de la lista de paquetes a desinstalar los de la lista de paquetes específicos a instalar mediante el filtro de jinja `difference()`.
 
-```
+```bash
 - name: "Uninstall default packages (can be overridden) {{ rocky8_remove_packages }}"
   package:
     name: "{{ rocky8_remove_packages | difference(rocky8_specifics_packages) }}"
@@ -434,13 +434,13 @@ Las colecciones son un formato de distribución para contenido de Ansible que pu
 
 Para instalar o actualizar una colección:
 
-```
+```bash
 ansible-galaxy collection install namespace.collection [--upgrade]
 ```
 
 A continuación, puede utilizar la colección recién instalada utilizando su espacio de nombres y su nombre antes del nombre del módulo o del rol:
 
-```
+```bash
 - import_role:
     name: namespace.collection.rolename
 
@@ -452,7 +452,7 @@ Puede encontrar un índice de la colección [aquí](https://docs.ansible.com/ans
 
 Vamos a instalar la colección `community.general`:
 
-```
+```bash
 ansible-galaxy collection install community.general
 Starting galaxy collection install process
 Process install dependency map
@@ -464,7 +464,7 @@ community.general:3.3.2 was installed successfully
 
 Ahora podemos utilizar el nuevo módulo disponible `yum_versionlock`:
 
-```
+```bash
 - name: Start a Patch Management
   hosts: ansible_clients
   become: true
@@ -487,7 +487,7 @@ Ahora podemos utilizar el nuevo módulo disponible `yum_versionlock`:
         var: locks.meta.packages                            
 ```
 
-```
+```bash
 ansible-playbook versionlock.yml
 
 PLAY [Start a Patch Management] *************************************************************************
@@ -517,12 +517,12 @@ PLAY RECAP *********************************************************************
 
 Al igual que con los roles, puede crear su propia colección con la ayuda del comando `ansible-galaxy`:
 
-```
+```bash
 ansible-galaxy collection init rocky8.rockstarcollection
 - Collection rocky8.rockstarcollection was created successfully
 ```
 
-```
+```bash
 tree rocky8/rockstarcollection/
 rocky8/rockstarcollection/
 ├── docs
