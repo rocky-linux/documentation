@@ -1,7 +1,7 @@
 ---
 title: The rebase feature in Git
 author: tianci li
-contributors: 
+contributors: Steven Spencer, Serge Croisé 
 update: 2026-12-06
 ---
 
@@ -9,7 +9,7 @@ update: 2026-12-06
 
 The "[Git branch management](./07-git-branch-management.md)" document mentions that there are two ways to merge content in Git:
 
-* **"merge"** - When using the "merge" merging method, the branch that provides modifications is called the source branch, while the branch that receives modifications is called the target branch. In other words, you need to first switch to the target branch before you can perform the merge operation for the next step. It should be noted that a commit record will also be generated after a successful merge
+* **"merge"** - When using the "merge" merging method, you call the branch that provides modifications the source branch, while the branch that receives modifications is the target branch. So, you need to first switch to the target branch before you can perform the merge operation for the next step. Note that, when you have a successful merge, there is a commit record generated
 * **"rebase"** - The commit records have been completely rewritten and the baseline has been reset. When using this method, you need to first switch to the source branch that provides the modifications, and then perform the merge operation
 
 !!! tip "Friendly Reminder"
@@ -18,8 +18,8 @@ The "[Git branch management](./07-git-branch-management.md)" document mentions t
 
 Terminology specification:
 
-* Source branch - To avoid ambiguity and confusion, it is recommended that the term "downstream branch" should not be used
-* Target branch - To avoid ambiguity and confusion, it is recommended that the term "upstream branch" should not be used
+* Source branch - To avoid ambiguity and confusion, the author recommends that you should not use the term "downstream branch"
+* Target branch - To avoid ambiguity and confusion, the author recommends that you should not use the term "upstream branch"
 
 ## "merge" vs "rebase"
 
@@ -83,7 +83,7 @@ Notes:
 * Switch to the "dev" branch and commit a C2 record
 * Switch to the "main" branch and commit a C3 record
 * Switch to the source branch "dev" and perform `git rebase main` operation
-* `git rebase main` indicates that the "main" branch is used as the base branch
+* `git rebase main` indicates that the use of the "main" branch as the base branch
 * `C2'` represents a copy of C2
 
 The current issue is that the "main" branch does not point to the `C2'` commit record. Just reset the base branch:
@@ -104,15 +104,15 @@ Disadvantages of "rebase":
 
 1. Raised higher requirements for the team's Git skills
 2. Incorrect use of `git rebase` can disrupt the entire team's project collaboration
-3. Conflicts must be resolved commit-by-commit. If multiple commits touch the same files, you may face repeated conflicts, whereas "merge" resolves them all at once
-4. Loss of historical timeline, in other words, it cannot intuitively reflect the true chronological order in which the code was originally written
+3. You must resolve conflicts commit-by-commit. If multiple commits touch the same files, you might face repeated conflicts, whereas "merge" resolves them all at once
+4. Loss of historical timeline, that is, it cannot intuitively reflect the true chronological order in which the code was originally written
 
 #### Multi-branch sequential execution "rebase"
 
 The requirements are as follows:
 
 * All branches must use the "main" branch as the baseline branch
-* The order of commits cannot be changed, that is, execute `git rebase` in the chronological order of the commits
+* You cannot change the order of commits, that is, run`` `git rebase` in the chronological order of the commits
 
 ![Learn Git 03](./images/learn-git-03.png)
 
@@ -150,7 +150,7 @@ git rebase another main
 
 ## Resolve content conflicts
 
-Just like with the "merge" method, you also need to handle conflicts when using the "rebase" method. You have three options to resolve content conflicts:
+Just as with the "merge" method, you also need to handle conflicts when using the "rebase" method. You have three options to resolve content conflicts:
 
 1. Run `git rebase --abort` to cancel the rebase operation (that is, to restore the branch state to before `git rebase`)
 2. Manually resolve content conflicts
