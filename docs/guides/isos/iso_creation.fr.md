@@ -18,7 +18,7 @@ tags:
 
 ## Introduction
 
-Il y a plusieurs raisons de créer une ISO. Vous voulez peut-être modifier le processus de démarrage, ajouter des paquets spécifiques lors de l'installation ou mettre à jour certains fichiers de configuration.
+Il existe de nombreuses raisons de créer une ISO. Vous voulez peut-être modifier le processus de démarrage, ajouter des paquets spécifiques lors de l'installation ou mettre à jour certains fichiers de configuration.
 
 Ce guide vous expliquera comment créer votre propre image ISO de Rocky Linux.
 
