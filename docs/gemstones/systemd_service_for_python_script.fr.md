@@ -11,9 +11,9 @@ tags:
 
 # Service `systemd` pour un Script Python
 
-Si, comme beaucoup de sysadmins, vous êtes un passionné de scripts cron lancés avec `* * * * * * * * * /I/launch/my/script. h`, cet article devrait vous faire réfléchir à une autre façon de le faire en utilisant toute la puissance et le confort offerts par `systemd`.
+Si, comme bien des administrateurs système, vous êtes un adepte des scripts `cron` lancés par la commande `* * * * * /I/launch/my/script.sh`, cet article devrait vous amener à envisager une autre approche, en tirant parti de toute la puissance et de la simplicité qu’offre `systemd`.
 
-Vous allez écrire un script python qui fournira une boucle infinie pour exécuter les actions que vous définissez.
+Vous allez écrire un script Python qui va assurer une boucle continue pour exécuter les actions que vous définirez.
 
 Nous allons voir comment exécuter ce script en tant que service `systemd`, examiner les journaux de journalctl et voir ce qui se passe si le script plante.
 
@@ -64,7 +64,7 @@ class Service(): # pylint: disable=too-few-public-methods
             time.sleep(60)
             duration += 60
             LOGGER.info("Total duration: %s", str(duration))
-            # will failed after 4 minutes
+            # will fail after 4 minutes
             if duration > 240:
                 sys.exit(1)
 
@@ -82,7 +82,7 @@ Nous commençons par instancier les variables nécessaires pour envoyer les logs
 
 ## Intégration de `systemd`
 
-Maintenant que nous avons un script qui peut servir de base à votre imagination, vous pouvez l'installer en tant que service système.
+Maintenant que nous avons un script qui peut servir de base à votre imagination, vous pouvez l'installer en tant que service `systemd`.
 
 Créons ce fichier `my_service.service` et copions-le dans le répertoire `/etc/systemd/system/`.
 

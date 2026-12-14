@@ -8,7 +8,7 @@ contributors: Ezequiel Bruni
 
 Wo der Autor zuvor beschäftigt war, gab es einen Top-Programmierer, der eine Reihe von Sprachen kannte. Er war auch DIE Anlaufstelle, wenn man Fragen hatte, wie man etwas mit einem Skript erledigen kann. Er hat schließlich einen kleinen Stub, eine Datei voller Skriptbeispiele, die wir einfach nach Bedarf anpassen und bearbeiten konnten. Letztendlich haben wir diese Routinen gut genug gemacht, dass wir nicht mehr auf den Stub schauen mussten, aber es war ein gutes Lernwerkzeug, und etwas, das andere für nützlich halten könnten.
 
-## Der Aktuelle Stub
+## Die aktuelle Vorlage
 
 Der Stub ist gut dokumentiert, aber beachten Sie, dass dies keineswegs ein vollständiges Skript ist! Es gibt noch viel mehr Routinen, die hinzugefügt werden könnten. Wenn **Sie** Beispiele haben, die gut in diesen Stub passen würden, dann fügen bitte Ihre Änderungen hinzu:
 
@@ -20,7 +20,7 @@ Der Stub ist gut dokumentiert, aber beachten Sie, dass dies keineswegs ein volls
 export PATH="$PATH:/bin:/usr/bin:/usr/local/bin"
 
 # Determine and save absolute path to program directory.
-# Achtung! In bash stellt die beiden Apostrophen ' ' die Zeichenkette selbst dar; aber " " ist etwas anders. $, ` `, and \ represent call variable values, reference commands, and escape characters, respectively
+# Attention! In bash, the ' 'represents the string itself; But " " is a little different. $, ` `, and \ represent call variable values, reference commands, and escape characters, respectively
 # When done will be in same directory as script:
 
 PGM=`basename $0` # Name of the program

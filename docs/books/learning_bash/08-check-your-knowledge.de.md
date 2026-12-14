@@ -4,14 +4,14 @@ author: Antoine Le Morvan
 contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
 tags:
-  - Bildung
+  - Tutorial
   - bash scripting
   - bash
 ---
 
 # Bash - Testen Sie Ihr Wissen
 
-:heavy_check_mark: Jede Befehl muss einen Rückgabewert am Ende seiner Ausführung zurückgeben:
+:heavy_check_mark: Jeder Befehl muss einen Rückgabewert am Ende der Ausführung zurückgeben:
 
 - [ ] wahr
 - [ ] falsch
@@ -21,7 +21,7 @@ tags:
 - [ ] wahr
 - [ ] falsch
 
-:heavy_check_mark: Der Rückgabewert wird in der Variable `$@` gespeichert:
+:heavy_check_mark: Der Rückgabewert wird in der Variable `$?` gespeichert:
 
 - [ ] wahr
 - [ ] falsch

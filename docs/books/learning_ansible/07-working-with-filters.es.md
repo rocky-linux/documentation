@@ -10,7 +10,7 @@ En este capítulo aprenderá a transformar datos mediante filtros de Jinja.
 
 ****
 
-**Objetivos**: En este capítulo aprenderá a:
+**Objetivos**: En este capítulo aprenderá como:
 
 :heavy_check_mark: Transformar estructuras de datos como diccionarios o listas;   
 :heavy_check_mark: Transformar variables;
@@ -20,7 +20,7 @@ En este capítulo aprenderá a transformar datos mediante filtros de Jinja.
 **Conocimiento**: :star: :star: :star:  
 **Complejidad**: :star: :star: :star: :star:
 
-**Tiempo de lectura**: 20 minutos
+**Tiempo de lectura**: 23 minutos
 
 ****
 
