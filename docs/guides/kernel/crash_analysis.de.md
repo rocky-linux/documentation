@@ -23,14 +23,14 @@ Dieses Dokument entspricht der [Richtlinie für KI-Beiträge, die Sie hier finde
 
 Wenn ein Linux-Kernel abstürzt, erzeugt das System eine Speicherabbilddatei namens `vmcore`. Die Analyse dieses Speicherabbilds ist oft die einzige Möglichkeit, die Ursache für den Ausfall eines Produktionsservers zu ermitteln. Rocky Linux wird mit zwei unverzichtbaren Tools für diesen Workflow ausgeliefert: `kdump`, das den vmcore zum Zeitpunkt des Absturzes erfasst, und das Dienstprogramm `crash`, das den Dump zur anschließenden Analyse öffnet.
 
-Dieser Leitfaden führt Sie durch den gesamten Prozess – von der Konfiguration von kdump zum Erfassen von vmcores bis hin zur Verwendung von Crash-Befehlen zur Identifizierung häufiger Absturzmuster wie blockierte Task-Paniken, Mutex-Beschädigung und Cgroup-Deadlocks. Außerdem umfasst es die sichere Sammlung von `sosreport`-Berichten während der Untersuchung von Abstürzen sowie Hinweise darauf, wann ein Kernel-Upgrade sinnvoll ist und wann Workarounds angewendet werden sollten. Grundlegende Informationen zur Behandlung von Kernel-Panics, bevor Sie sich mit der `vmcore`-Analyse befassen, finden Sie unter [How to deal with a kernel panic](../troubleshooting/kernel_panic.md).
+Diese Anleitung beschreibt den gesamten Ablauf – angefangen bei der Konfiguration von `kdump` zur Erfassung von `vmcores` bis hin zur Anwendung von `crash`-Befehlen für die Analyse typischer Absturzursachen wie Kernel-Panics aufgrund blockierter Tasks, Mutex-Beschädigungen sowie cgroup-Deadlocks. Außerdem umfasst es die sichere Sammlung von `sosreport`-Berichten während der Untersuchung von Abstürzen sowie Hinweise darauf, wann ein Kernel-Upgrade sinnvoll ist und wann Workarounds angewendet werden sollten. Grundlegende Informationen zur Behandlung von Kernel-Panics, bevor Sie sich mit der `vmcore`-Analyse befassen, finden Sie unter [How to deal with a kernel panic](../troubleshooting/kernel_panic.md).
 
 ## Voraussetzungen
 
 - Ein Rocky Linux 8-, 9- oder 10-System.
 - Root- oder `sudo`-Zugriff.
 - Mindestens 2 GB freier Speicherplatz im Verzeichnis `/var/crash` für vmcore-Dumps.
-- Netzwerkzugriff zum Installieren von Paketen aus den Rocky Linux-Repositorys.
+- Netzwerkzugriff zum Installieren von Paketen aus den Rocky Linux-Repositories.
 
 ## Einrichten von `kdump` für die `vmcore`-Erfassung
 
