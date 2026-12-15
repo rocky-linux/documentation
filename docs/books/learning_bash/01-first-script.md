@@ -49,12 +49,12 @@ The name of the script should respect some rules:
 ```bash
 #!/usr/bin/env bash
 #
-# Author : Rocky Documentation Team
+# Author: Rocky Documentation Team
 # Date: March 2022
 # Version 1.0.0: Displays the text "Hello world!"
 #
 
-# Displays a text on the screen :
+# Displays a text on the screen:
 echo "Hello world!"
 ```
 
@@ -87,13 +87,13 @@ If you want to use the `ksh` shell or the interpreted language `python`, you wou
 #!/usr/bin/env bash
 ```
 
-with :
+with:
 
 ```bash
 #!/usr/bin/env ksh
 ```
 
-or with :
+or with:
 
 ```bash
 #!/usr/bin/env python
