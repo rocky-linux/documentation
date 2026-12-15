@@ -17,7 +17,7 @@ Le but de ce chapitre est de vous aider à réaliser votre premier script en `ba
 
 **Objectifs** : Dans ce chapitre, vous apprendrez à :
 
-:heavy_check_mark: Écrire votre premier script en base ;  
+:heavy_check_mark: Écrire votre premier script en `bash` ;  
 :heavy_check_mark: Exécuter votre premier script ;  
 :heavy_check_mark: Spécifier quel `shell` utiliser avec le dénommé `shebang`.
 
@@ -62,7 +62,7 @@ Pour pouvoir exécuter ce script, comme argument de bash :
 
 ```bash
 $ bash hello-world.sh
-Hello world !
+Hello world!
 ```
 
 Ou, plus simplement, après lui avoir donné le droit d'exécuter :
@@ -70,7 +70,7 @@ Ou, plus simplement, après lui avoir donné le droit d'exécuter :
 ```bash
 $ chmod u+x ./hello-world.sh
 $ ./hello-world.sh
-Hello world !
+Hello world!
 ```
 
 !!! note "Remarque"
@@ -86,13 +86,13 @@ La première ligne à écrire dans n'importe quel script est d'indiquer le nom d
 #!/usr/bin/env bash
 ```
 
-avec :
+par :
 
 ```bash
 #!/usr/bin/env ksh
 ```
 
-ou avec :
+ou :
 
 ```bash
 #!/usr/bin/env python
