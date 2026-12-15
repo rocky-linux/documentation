@@ -734,15 +734,15 @@ ansible-galaxy collection install -r requirements.yaml
 
 ### Hinweise zur Slurm-Installation für Rocky Linux 8
 
-Die Aufgabe „Aktivieren des Entwickler-Repositorys für den Zugriff auf das Paket munge-devel“ erfordert das Devel^5^-Repository, um die Bereitstellung von `munge` zu ​​vereinfachen.
+Die Aufgabe `Enable the devel repository for access to the munge-devel package` erfordert das Devel^5^-Repository, um die Bereitstellung von `munge` zu ​​vereinfachen.
 
 Sobald der Build des `munge`-Pakets abgeschlossen ist, sollten Sie das Devel-Repository mit
 `dnf config-manager --set-disabled devel`
 wieder deaktivieren.
 
-Anmerkung: Es empfiehlt sich, `munge` aus dem Quellcode^4^ zu kompilieren
+Anmerkung: Es empfiehlt sich, `munge` aus dem Quellcode^4^ zu kompilieren.
 
-Die Aufgabe „Erstelle die slurm.conf-Konfigurationsdatei auf jedem Knoten“ verwendet eine Konfiguration, die vom Slurm Configurator Tool^6^ generiert wurde. Die wichtigsten Punkte sind:
+Die Aufgabe `Create the slurm.conf configuration file on each node` verwendet eine Konfiguration, die vom Slurm Configurator Tool^6^ generiert wurde. Die wichtigsten Punkte sind:
 
 ```text
 ClusterName=rocky-linux8-slurm-cluster
