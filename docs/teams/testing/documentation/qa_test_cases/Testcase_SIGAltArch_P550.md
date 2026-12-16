@@ -5,7 +5,7 @@ contributors: Bryan Zuelly
 tags:
   - testing
   - qa
-revision_date: 2026-10-09
+revision_date: 2026-12-16
 rc:
   prod: Rocky Linux
   level: Final
@@ -18,7 +18,7 @@ This is to ensure that the SiFive HiFive P550 has been tested.
 
 All items in this category are considered ⬇️ - Low priority. It would be good to have this tested, but if it isn't or if it fails then it is inconsequential. 
 
-## Releases, Architectures, and ISO's
+## Releases, Architectures, and ISOs
 
 | Distro         | aarch64 | ppc64le | riscv64 | s390x | x86_64 |
 | -------------- | ------- | ------- | ------ | ----- | ------ |
@@ -28,7 +28,7 @@ All items in this category are considered ⬇️ - Low priority. It would be goo
 ## Setup
 
 1. A P550
-2. A 16G+ sized USB thumbdrive formated EXT4
+2. A 16G+ sized USB thumbdrive formatted EXT4
 
 ## How to test
 
@@ -38,13 +38,13 @@ All items in this category are considered ⬇️ - Low priority. It would be goo
     Before you begin, it really helps at least looking at and getting familiar with the official documentation. Even though it's not the most clear at times. Especially the [update guide](https://www.sifive.com/document-file/hifive-premier-p550-image-update-procedure).
 
 !!! info "NOTE"
-    When plugging in the USBA-USBC serial connection, there are MULTIPLE tty serial consoles!! That is NOT obvious from their docs. So pay very close attention to dmesg when plugging in the cable. For the testing below, /dev/ttyUSB3 is the serial connection of the chip while /dev/ttyUSB5 was the serial connection to the BMC board. Both can be connected to via `screen /dev/ttyUSBX 115200`.
+    When plugging in the USBA-USBC serial connection, there are MULTIPLE tty serial consoles!! That is NOT obvious from their docs. So pay very close attention to `dmesg` when plugging in the cable. For the testing below, `/dev/ttyUSB3` is the serial connection of the chip while `/dev/ttyUSB5` was the serial connection to the BMC board. Both can be connected to via `screen /dev/ttyUSBX 115200`.
 
-!!! warn "Careful!"
-    When the docs say to format the USB ext4... they mean it... Don't waste time with a FAT32 USB drive!
+!!! warning "Careful!"
+    When the docs say to format the USB ext4... they mean it... Do not waste time with a FAT32 USB drive!
 
-1. Grab the latest firmware from [the upstream Github repo](https://github.com/sifiveinc/freedom-u-sdk/releases). You MUST use the $(date)-HFP550 firmware. At the 10.3 release, the firmware used is 2026.08.00-HFP550.
-2. Download the latest Risc-V image. The latest version as of this writing is [Rocky-10-SBC-Generic-10.3-20261112.0.riscv64](https://rocky.deadbatteries.work/10.3/images/riscv64/Rocky-10-SBC-Generic-10.3-20261112.0.riscv64.raw.xz).
+1. Grab the latest firmware from [the upstream GitHub repo](https://github.com/sifiveinc/freedom-u-sdk/releases). You MUST use the $(date)-HFP550 firmware. At the 10.3 release, the firmware used is 2026.08.00-HFP550.
+2. Download the latest RISC-V image. The latest version as of this writing is [Rocky-10-SBC-Generic-10.3-20261112.0.riscv64](https://rocky.deadbatteries.work/10.3/images/riscv64/Rocky-10-SBC-Generic-10.3-20261112.0.riscv64.raw.xz).
 3. Put the bootloader_ddr5_secboot.bin from #1 onto the USB drive. Put the uncompressed Rocky image onto the drive. You will need a 16GB+ sized USB drive!
 4. When the docs tell you to "Hit any key to stop autoboot" to interrupt the boot process, they mean that first serial connection to the chip (ttyUSB3 on the test system), NOT the serial connection to the BMC (ttyUSB5 on the test system).
 5. Once you have the shell `=> `, follow these steps:-
@@ -93,20 +93,20 @@ Description:-  See README for details for each device. In most cases `sudo root
 
 ### Can the device connect to ethernet RJ45 network?
 
-Description:- Not valid for every device. Verify with an ethernet cable that an ip is given when running `ip a`.
+Description:- Not valid for every device. Verify with an ethernet cable that an IP is given when running `ip a`.
 
 ### Can the device get package updates?
 
 Description:- Update to latest packages. `sudo dnf clean all && sudo dnf update`
 
-Note: depending on when this test is run, you may have to switch to the testing repos first. See channel for details.
+Note:- depending on when this test is run, you may have to switch to the testing repos first. See channel for details.
 
 ### Do all USB ports work on the device?
 
 Description:- Please check every USB port. Using a keyboard is the quick/easy test.
 
-### Can you upgrade from previous version to latest?
+### Can you upgrade from a previous version to the latest?
 
-Description:- This requires starting with a fresh install of a previous version then manually updating to the latest. Primary concern is kernel installs and boots after upgrade.
+Description:- This requires starting with a fresh install of a previous version then manually updating to the latest. The primary concern is that the kernel installs and boots properly after the upgrade.
 
 Note:- depending on when this test is run, you may have to switch to the testing repos first. See channel for details.
