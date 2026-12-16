@@ -23,7 +23,9 @@ Pour générer les playbooks pour Rocky Linux 8, 9 et 10, l'auteur (humain) a ut
 
 `slurm` est une technologie essentielle dans le monde du calcul haute performance (HPC). Elle constitue une base de l'expérimentation scientifique, allant de l'exploration spatiale aux prévisions météorologiques. `slurm` permet le déploiement facile de charges de travail sur une grappe de centaines, voire de milliers de nœuds de calcul.
 
-À la fin de ce guide, vous comprendrez mieux ce qu'est `slurm`, comment déployer `slurm` sur une configuration de nœud de calcul de base et comment exécuter une tâche de base sur un nœud de calcul.
+À la fin de ce guide, vous comprendrez mieux ce qu'est `slurm`, comment déployer `slurm`
+sur une configuration de base avec un nœud contrôleur et un nœud de calcul
+et comment exécuter une tâche de base sur un nœud de calcul.
 
 ## Contexte
 
@@ -51,7 +53,7 @@ rocky-linux8-slurm-compute-node ansible_ssh_host=192.168.1.121
 EOF
 ```
 
-Ansible `group_vars` setup :
+Configuration du fichier `group_vars` d'Ansible :
 
 ```bash
 cat << "EOF" | sudo tee /etc/ansible/group_vars/all
@@ -734,13 +736,13 @@ ansible-galaxy collection install -r requirements.yaml
 
 ### Notes sur l'installation de Slurm pour Rocky Linux 8
 
-La tâche `Activer le dépôt de développement pour accéder au paquet munge-devel` nécessite le dépôt Devel^5^ pour faciliter le déploiement de `munge`.
+La tâche `Enable the devel repository for access to the munge-devel package` nécessite le dépôt Devel^5^ pour faciliter le déploiement de `munge`.
 
 Une fois la compilation du paquet `munge` terminée, vous devez désactiver à nouveau le dépôt Devel avec `dnf config-manager --set-disabled devel`.
 
-À noter, il est préférable de compiler `munge` à partir du code source^4^
+Es una mejor práctica compilar munge desde el código fuente^4^.
 
-La tâche « Créer le fichier de configuration `slurm.conf` sur chaque nœud » utilise une configuration générée par l’outil Slurm Configurator^6^. Les principales lignes à retenir sont :
+La tâche `Create the slurm.conf configuration file on each node` utilise une configuration générée par l’outil Slurm Configurator^6^. Les principales lignes à retenir sont :
 
 ```text
 ClusterName=rocky-linux8-slurm-cluster
@@ -751,7 +753,7 @@ NodeName=rocky-linux8-slurm-compute-node NodeAddr={{ rocky_linux8_slurm_compute_
 
 Modifiez chacune des valeurs ci-dessus en fonction de votre cluster.
 
-En général, il est préférable de laisser l'utilisateur `SlurmUser` comme `slurm`, car vous n`allez pas exécuter vos charges de travail en tant que `root\` pour des raisons de sécurité^8^.
+En général, il est préférable de laisser l'utilisateur `SlurmUser` comme `slurm`, car vous n'allez pas exécuter vos charges de travail en tant que `root` pour des raisons de sécurité^8^.
 
 ## Mise en place de `slurm` sous Rocky Linux 9
 
@@ -1542,7 +1544,7 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
 EOF
 ```
 
-Ansible `group_vars` setup :
+Configuration du fichier `group_vars` d'Ansible :
 
 ```bash
 cat << "EOF" | sudo tee /etc/ansible/group_vars/all
@@ -2294,7 +2296,7 @@ Maintenant que votre grappe `slurm` fonctionne sous Rocky Linux, les possibilit�
 
 - Configurez la comptabilité `slurm` accounting^1^, afin de pouvoir suivre la soumission de chaque tâche et les ressources consommées.
 
-- Déployez Grafana^3^ sur votre grappe `slurm` pour obtenir une confirmation visuelle de l'utilisation de votre GPU, de l'utilisation de la mémoire, des tâches en cours d'exécution, et plus encore.
+- Déployez Grafana^3^ sur votre grappe `slurm` pour obtenir une visualisation de l'utilisation de votre GPU, de l'utilisation de la mémoire, des tâches en cours d'exécution, et plus encore.
 
 - Qu'en est-il d'Apptainer^2^ et de son utilisation pour récupérer vos images de conteneurs et soumettre des tâches `slurm` qui exécutent les applications conteneurisées ?
 
