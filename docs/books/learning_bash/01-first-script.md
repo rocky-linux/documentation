@@ -19,7 +19,7 @@ In this chapter you will learn how to write your first script in bash.
 
 :heavy_check_mark: Write your first script in bash;  
 :heavy_check_mark: Execute your first script;  
-:heavy_check_mark: Specify which shell to use with the so-called shebang;  
+:heavy_check_mark: Specify which shell to use with the so-called shebang.  
 
 :checkered_flag: **linux**, **script**, **bash**
 
@@ -39,7 +39,7 @@ To start writing a shell script, it is convenient to use a text editor that supp
 The name of the script should respect some rules:
 
 * no names of existing commands;
-* only alphanumeric characters, i.e. no accented characters or spaces;
+* only alphanumeric characters, dashes, or underscores (no spaces, special or accented characters);
 * extension .sh to indicate that it is a shell script.
 
 !!! note
@@ -49,12 +49,12 @@ The name of the script should respect some rules:
 ```bash
 #!/usr/bin/env bash
 #
-# Author : Rocky Documentation Team
+# Author: Rocky Documentation Team
 # Date: March 2022
 # Version 1.0.0: Displays the text "Hello world!"
 #
 
-# Displays a text on the screen :
+# Displays a text on the screen:
 echo "Hello world!"
 ```
 
@@ -62,20 +62,20 @@ To be able to run this script, as an argument to bash:
 
 ```bash
 $ bash hello-world.sh
-Hello world !
+Hello world!
 ```
 
-Or, more simply, after having given it the right to execute:
+Or, more simply, after giving it execute permissions:
 
 ```bash
 $ chmod u+x ./hello-world.sh
 $ ./hello-world.sh
-Hello world !
+Hello world!
 ```
 
 !!! note
 
-    To execute the script, it needs to be called with `./` before its name when you are in the directory where the script resides. If not in that directory, you will need to call it with the entire path to the script, OR place it in a directory that is within your PATH environment variable: (Examples: `/usr/local/sbin`, `/usr/local/bin`, etc.)
+    To execute the script, it needs to be called with `./` before its name when you are in the directory where the script resides. If not in that directory, you will need to call it with the entire path to the script, OR place it in a directory that is within your PATH environment variable (Examples: `/usr/local/sbin`, `/usr/local/bin`, etc.)
     The interpreter will refuse to execute a script present in the current directory without indicating a path (here with `./` before it).
 
     The `chmod` command is to be passed only once on a newly created script.
@@ -87,13 +87,13 @@ If you want to use the `ksh` shell or the interpreted language `python`, you wou
 #!/usr/bin/env bash
 ```
 
-with :
+with:
 
 ```bash
 #!/usr/bin/env ksh
 ```
 
-or with :
+or with:
 
 ```bash
 #!/usr/bin/env python
