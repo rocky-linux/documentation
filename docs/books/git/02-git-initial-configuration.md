@@ -1,24 +1,24 @@
 ---
 title: Git initial configuration
 author: tianci li
-contributors: Steven Spencer, Serge Croisé 
+contributors: Steven Spencer, Serge Croisé, Ganna Zhyrnova 
 update: 2026-11-26
 ---
 
 ## Overview
 
-After the installation of Git on the operating system, users need to perform some basic configurations to be able to use it properly. You only need to perform these basic configurations once.
+After installing Git on your operating system, you need to perform some basic configurations to use it properly. You only need to perform these basic configurations once.
 
 ## Initial configuration
 
 After Git installation, you can use the `git config` command to set Git configuration items. The common options for this command are:
 
-* `--system` - Write configuration items to the system configuration file, which is effective for any user logging into the operating system. In Windows operating system, configuration modification refers to the contents of the **/etc/gitconfig** file in the Git installation directory; In GNU/Linux, if installing Git from a repository, the configuration modification corresponds to the contents of the **/etc/gitconfig** file.
-* `--global` - Write configuration items to the global configuration file, which only applies to the user currently logged into the operating system. The configuration modification here corresponds to the contents of the **.gitconfig** file in the current user's home directory (also known as the primary directory).
-* `--local` - Write configuration items to the project configuration file, which only applies to a Git project directory. The configuration modification here corresponds to the content of the git/config file in the project.
-* `--list` - List relevant information.
+* `--system` - Writes configuration items to the system configuration file, which is effective for any user logging into the operating system. In Windows, configuration modification refers to the contents of the **/etc/gitconfig** file in the Git installation directory; in GNU/Linux, if you install Git from a repository, configuration modification corresponds to the contents of the **/etc/gitconfig** file.
+* `--global` - Writes configuration items to the global configuration file, which only applies to the user currently logged into the operating system. This corresponds to the contents of the **.gitconfig** file in the current user's home directory (also known as the primary directory).
+* `--local` - Writes configuration items to the project configuration file, which only applies to a Git project directory. The configuration modification here corresponds to the content of the git/config file in the project.
+* `--list` - Lists relevant information.
 * `--show-origin` - Output specific configuration items and their file paths.
-* `--unset <name>` - Delete certain configurations from the system configuration file, global configuration file, or project configuration file.
+* `--unset <name>` - Deletes certain configurations from the system configuration file, global configuration file, or project configuration file.
 
 The sequence in which Git reads configuration files:
 
@@ -107,8 +107,8 @@ The content of Git configuration files follows the INI format, for example:
     gpgsign = true
 ```
 
-* Use "[ ]" to include section name.
-* Key value pairs follow the "Key = Value" format
-* A section can contain one or more key value pairs
+* Use "[ ]" to include a section name.
+* Key-value pairs follow the "Key = Value" format
+* A section can contain one or more key-value pairs
 * Lines starting with ";" or "#" are comment lines
-* Whether you indent key value pairs or not does not affect Git reading
+* Whether you indent key-value pairs or not does affect Git's reading
