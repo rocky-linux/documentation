@@ -13,7 +13,7 @@ After installing Git on your operating system, you need to perform some basic co
 
 After Git installation, you can use the `git config` command to set Git configuration items. The common options for this command are:
 
-* `--system` - Writes configuration items to the system configuration file, which is effective for any user logging into the operating system. In Windows, configuration modification refers to the contents of the **/etc/gitconfig** file in the Git installation directory; in GNU/Linux, if Git is installed from a repository, configuration modification corresponds to the contents of the **/etc/gitconfig** file.
+* `--system` - Writes configuration items to the system configuration file, which is effective for any user logging into the operating system. In Windows, configuration modification refers to the contents of the **/etc/gitconfig** file in the Git installation directory; in GNU/Linux, if you install Git from a repository, configuration modification corresponds to the contents of the **/etc/gitconfig** file.
 * `--global` - Writes configuration items to the global configuration file, which only applies to the user currently logged into the operating system. This corresponds to the contents of the **.gitconfig** file in the current user's home directory (also known as the primary directory).
 * `--local` - Writes configuration items to the project configuration file, which only applies to a Git project directory. The configuration modification here corresponds to the content of the git/config file in the project.
 * `--list` - Lists relevant information.
