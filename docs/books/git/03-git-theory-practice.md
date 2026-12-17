@@ -1,11 +1,11 @@
 ---
-title: The basic theory and project creation of Git
+title: The basic knowledge and project creation of Git
 author: tianci li
-contributors: Steven Spencer, Serge Croisé 
+contributors: Steven Spencer, Serge Croisé, Ganna Zhyrnova 
 update: 2026-11-27
 ---
 
-## Basic theory
+## Basic knowledge
 
 Before learning Git, readers need to understand its structure, as the vast majority of Git commands that users use revolve around these structures:
 
@@ -27,15 +27,15 @@ style c fill:#ffa500
 style d fill:#8080ff
 ```
 
-There are three regions in the local computer:
+There are three main areas on the local computer:
 
-* **Workspace or Work directory** - A directory for storing Git projects
-* **Stage or Index** - A temporary storage area for project content changes, essentially a simple index file
-* **Local repository** - Local storage area for all modified data
+* **Working directory (or workspace)** - A directory where you view and edit your Git project files.
+* **Staging area (or index)** - A temporary storage area (essentially an index file) that holds changes before they are committed.
+* **Local repository** - The local storage area (.git directory) where Git permanently stores your committed changes and project history.
 
-There is a region on the remote server:
+There is also one main area on a remote server:
 
-* **Remote repository** - Refers to platforms that host code, such as GitHub, GitLab, Gitee, etc.
+* **Remote repository** - A version of your project hosted on the internet or a network (on platforms such as GitHub, GitLab, or Gitee) that enables collaboration and remote backup.
 
 You can easily understand the basic operations of Git through the following flowchart:
 
@@ -63,13 +63,13 @@ style c fill:#ffa500
 style d fill:#8080ff
 ```
 
-## Create or join a Git project
+## Creating or Joining a Git Project
 
-There are three ways:
+There are three ways to get started with a Git project:
 
 1. **New project** - Create a new Git project with the owner being yourself.
-2. **Existing open source project** - Contribute to the project by performing a "Fork" operation (explained later) or by becoming a member of the project team.
-3. **Existing closed source project** - Become a member of the project team through invitation or other means. Each project member has one or more role permissions.
+2. **Existing open-source project** - Contribute to the project by performing a "Fork" operation (explained later) or by becoming a member of the project team.
+3. **Existing closed-source project** - Become a member of the project team through invitation or other means. Each project member has one or more role permissions.
 
 ### Create a brand new Git project
 
@@ -101,6 +101,6 @@ Notes:
 
 ### Perform "Fork" operations on GitHub
 
-**Fork**: It refers to copying a copy of a project whose owner is yourself. After completing the "Fork", you will own the copy of this project. That is, under the condition of complying with the open source license agreement, you can make any modifications without being restricted by permissions.
+**Fork**: It refers to copying a project so you own it. After completing the "Fork", you will own the copy of this project. That is, as long as you comply with the open source license agreement, you can make any modifications without permission restrictions.
 
-On GitHub, there is a "Fork" icon in the upper right corner of each open source project, click it to copy a copy of the project to your remote repository.
+On GitHub, there is a "Fork" icon in the upper-right corner of each open-source project; click it to copy the project to your remote repository.
