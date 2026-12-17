@@ -36,7 +36,7 @@ class s4 color4
 ```
 
 * **Untracked** - The Git project directory stores one or more files that are not recognized or tracked by Git. You can use `git add` to change the status of these files to "Staged".
-* **Unmodified** - Git recognizes and tracks one or more files, but there is no modification of the file contents. If the content of one or more files is modified, their status changes to "Modified".
+* **Unmodified** - Git recognizes and tracks one or more files, but there is no modification of the file contents. If there is modification to the content of one or more files, their status changes to "Modified".
 * **Modified** - There is a modification to the content of one or more files. You can use `git restore` to undo the modifications made.
 * **Staged** - There is a modification and storage of one or more files in a temporary area. You can use the `git commit` command to change the status of these files to "Unmodified". For newly tracked files, you can use `git rm --cached` to change the status of these files to "Untracked".
 
