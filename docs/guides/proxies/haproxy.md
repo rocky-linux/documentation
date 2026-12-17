@@ -8,7 +8,7 @@ tags:
 
 ## Introduction
 
-[HAProxy](https://www.haproxy.org/) is a high-performance TCP and HTTP reverse proxy load balancer used by major websites including GitHub, Stack Overslow, Reddit, Slack and Tumblr. It is considered the *de-facto* open source load balancer.
+[HAProxy](https://www.haproxy.org/) is a high-performance TCP and HTTP reverse proxy load balancer used by major websites including GitHub, Stack Overslow, Reddit, Slack, and Tumblr. Most consider it the *de-facto* open source load balancer.
 
 ## Prerequisites and assumptions
 
@@ -52,7 +52,7 @@ backend www_back
     server server2 10.0.0.3:22 check
 ```
 
-Change the IP addresses and port number for each backend TCP server on your LAN. The `server` directive can be used as many times for each server.
+Change the IP addresses and port number for each backend TCP server on your LAN. You can use the `server` directive as many times for each server as you need to.
 
 ## Listening on non-HTTP ports
 
@@ -62,10 +62,9 @@ If HAProxy is proxying a non-HTTP service (e.g. SSH), set the `haproxy_connect_a
 setsebool -P haproxy_connect_any 1
 ```
 
-
 ## Enabling HAProxy
 
-We can now enable HAProxy:
+You can now enable HAProxy:
 
 ```bash
 systemctl enable --now haproxy
@@ -75,6 +74,6 @@ systemctl enable --now haproxy
 
 Modern web applications often use more capacity than what a single server or cloud instance can handle, making load balancing tools necessary.
 
-While select cloud providers offer managed load balancers, running HAProxy often saves money and gives the flexibility to also use non-cloud servers. This was done by companies such as 37signals and Dropbox.
+While select cloud providers offer managed load balancers, running HAProxy often saves money and gives the flexibility to also use non-cloud servers. Companies such as 37signals and Dropbox do this.
 
-In addition, even if you don't have a viral website or mobile app, HAProxy is still useful. For instance, the author uses HAProxy as a SSH proxy on a VPS between his business and home connection due to direct connections being slow.
+In addition, even if you do not have a viral website or mobile app, HAProxy is still useful. For example, the author uses HAProxy as a SSH proxy on a VPS between his business and home connection due to direct connections being slow.
