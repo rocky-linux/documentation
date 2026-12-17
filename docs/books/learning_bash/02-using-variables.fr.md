@@ -1,5 +1,5 @@
 ---
-title: Bash - Utilisation de Variables
+title: Bash - Utilisation de variables
 author: Antoine Le Morvan
 contributors: Steven Spencer, Ganna Zhyrnova
 tested_with: 8.5
@@ -33,7 +33,7 @@ Le but de ce chapitre est de vous aider à utiliser des variables dans vos scrip
 
 ## Stockage des informations pour une utilisation ultérieure
 
-Comme dans n'importe quel langage de programmation, le script shell utilise des variables. Elles sont utilisées pour stocker des informations en mémoire pour être réutilisées au besoin au cours de l'exécution du script.
+Comme dans n'importe quel langage de programmation, le script shell utilise des variables. Elles sont destinées pour stocker des informations en mémoire pour être réutilisées au besoin au cours de l'exécution du script.
 
 Une variable est créée quand son contenu lui est assigné. Elle demeure valide jusqu’à la fin de l’exécution du script ou sur demande explicite de l’auteur du script. Comme le script est exécuté de manière séquentielle, du début à la fin, il est impossible d’appeler une variable avant qu’elle ne soit créée.
 
