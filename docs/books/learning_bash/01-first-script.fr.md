@@ -39,7 +39,7 @@ Pour commencer à écrire un script shell, il est commode d'utiliser un éditeur
 Le nom du script doit respecter certaines règles importantes :
 
 * aucun nom de commandes existantes ;
-* uniquement des caractères alphanumériques, c'est-à-dire sans caractères accentués, spéciaux ou espaces ;
+* uniquement des caractères alphanumériques, des traits d’union ou des traits de soulignement (aucun espace, caractère spécial ou accentué) ;
 * extension .sh pour indiquer qu'il s'agit d'un script shell.
 
 !!! note "Remarque"
@@ -49,12 +49,12 @@ Le nom du script doit respecter certaines règles importantes :
 ```bash
 #!/usr/bin/env bash
 #
-# Author : Rocky Documentation Team
+# Author: Rocky Documentation Team
 # Date: March 2022
 # Version 1.0.0: Displays the text "Hello world!"
 #
 
-# Displays a text on the screen :
+# Displays a text on the screen:
 echo "Hello world!"
 ```
 
@@ -65,7 +65,7 @@ $ bash hello-world.sh
 Hello world!
 ```
 
-Ou, plus simplement, après lui avoir donné le droit d'exécuter :
+Ou, plus simplement, après lui avoir accordé les permissions d’exécution :
 
 ```bash
 $ chmod u+x ./hello-world.sh
@@ -75,7 +75,7 @@ Hello world!
 
 !!! note "Remarque"
 
-    Pour exécuter le script, il doit être lancé avec `./` devant son nom lorsque vous êtes dans le répertoire où se trouve le script. S’il ne se trouve pas dans ce répertoire, vous devrez l’appeler en indiquant le chemin d’accès complet au script, OU le placer dans un répertoire inclus dans votre variable d’environnement PATH : (exemples : `/usr/local/sbin`, `/usr/local/bin`, etc.)
+    Pour exécuter le script, il doit être lancé avec `./` devant son nom lorsque vous êtes dans le répertoire où se trouve le script. S’il ne se trouve pas dans ce répertoire, vous devrez l’appeler en indiquant le chemin d’accès complet au script, OU le placer dans un répertoire inclus dans votre variable d’environnement PATH (exemples : `/usr/local/sbin`, `/usr/local/bin`, etc.)
     L'interpréteur refusera d'exécuter un script présent dans le répertoire courant sans indiquer un chemin (ici avec `./` devant lui).
     
     La commande `chmod` ne doit être appliquée qu'une seule fois sur un script nouvellement créé.
