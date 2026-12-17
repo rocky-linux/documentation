@@ -2,7 +2,7 @@
 title: Tor Relay
 author: Neel Chauhan
 contributors: Steven Spencer
-tested_with: 8.7, 9.2
+tested_with: 8.7, 9.8, 10.3
 tags:
   - proxy
   - proxies
@@ -32,7 +32,7 @@ To install Tor, you need to first install the EPEL (Extra Packages for Enterpris
 dnf -y install epel-release && dnf -y update
 ```
 
-If you're on Rocky Linux 10, you need to add the RPM repository. The author uses `vi` for this, but if you prefer `nano` or something else, go ahead and substitute that in:
+To get the latest security updates for Tor, you need to add the Tor Project's RPM repository. The author uses `vi` for this, but if you prefer `nano` or something else, go ahead and substitute that in:
 
 ```bash
 vi /etc/yum.repos.d/tor.repo
