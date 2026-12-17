@@ -7,7 +7,7 @@ update: 2026-11-29
 
 ## File status
 
-Before officially using Git related commands, it is necessary for readers to understand the file status in Git:
+Before officially using Git related commands, readers must understand the file status in Git:
 
 ```mermaid
 stateDiagram-v2
@@ -35,18 +35,18 @@ class s3 color3
 class s4 color4
 ```
 
-* **Untracked** - The Git project directory stores one or more files but that are not recognized or tracked by Git. You can use `git add` to change the status of these files to "Staged".
-* **Unmodified** - Git recognizes and tracks one or more files, but there is no modification of the file contents. If there is modification to the content of one or more files, their status will change to "Modified".
-* **Modified** - There is modification to the content of one or more files. You can use `git restore` to undo the modifications made.
-* **Staged** - There is modification and storing of one or more files in a temporary area. You can use the `git commit` command to change the status of these files to "Unmodified". For newly tracked files, you can use `git rm --cached` to change the status of these files to "Untracked".
+* **Untracked** - The Git project directory stores one or more files that are not recognized or tracked by Git. You can use `git add` to change the status of these files to "Staged".
+* **Unmodified** - Git recognizes and tracks one or more files, but there is no modification of the file contents. If there is modification to the content of one or more files, their status changes to "Modified".
+* **Modified** - There is a modification to the content of one or more files. You can use `git restore` to undo the modifications made.
+* **Staged** - There is a modification and storage of one or more files in a temporary area. You can use the `git commit` command to change the status of these files to "Unmodified". For newly tracked files, you can use `git rm --cached` to change the status of these files to "Untracked".
 
-For those who are not familiar with Git, you might not understand these concepts. The author uses the following examples to illustrate.
+If you're not familiar with Git, you might not understand these concepts. The author uses the following examples to illustrate the point.
 
 ## Command description
 
 * `git add` - Store newly added files or modifications to existing files in the temporary storage area
 * `git status` - View the status of files in the current project directory
-* `git commit` - Commit to local repository
+* `git commit` - Commit to the local repository
 * `git rm` - Delete files from the workspace or temporary storage area
 * `git log` - Query log content other than version rollback
 
@@ -54,7 +54,7 @@ For those who are not familiar with Git, you might not understand these concepts
 
 In an earlier document in this series, the author used `E:\git-test\` as the Git project directory.
 
-In PowerShell, `new-Item` represents creating a file with blank content, partially similar to the `touch` command in GNU/Linux. Add a new file to the project directory, and the file status is "Untracked" at this time:
+In PowerShell, `new-Item` creates a file with blank content, similar to the `touch` command in GNU/Linux. Add a new file to the project directory, and the file status is "Untracked" at this time:
 
 ```text
 PS > cd E:\git-test\
@@ -104,9 +104,9 @@ Changes to be committed:
     There are two path reference symbols in GNU/Linux and Windows:
 
     - `.` - Indicates referencing the current directory
-    - `..` - Indicate the higher-level directory that references the current directory
+    - `..` - Indicates the higher-level directory that references the current directory
 
-At this point, the status of **tmp-file.txt** is "Staged". As needed, you can use `git rm --cached` to change the file status to "Untracked", or use `git commit` to change the file status to "Unmodified".
+At this point, **tmp-file.txt** is "Staged". As needed, you can use `git rm --cached` to change the file status to "Untracked", or use `git commit` to change the file status to "Unmodified".
 
 ```text
 PS > git commit -m "Create a new blank file tmp-file.txt"
@@ -119,7 +119,7 @@ On branch master
 nothing to commit, working tree clean
 ```
 
-If there is modification of content of the **tmp-file.txt** file, it will change from the "Unmodified" state to the "Modified" state:
+If there is a modification to the content of the **tmp-file.txt** file, it will change from the "Unmodified" state to the "Modified" state:
 
 ```text
 PS > echo "This is a text content" > E:\git-test\tmp-file.txt
@@ -134,7 +134,7 @@ Changes not staged for commit:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
-As needed, you can use `git add` to keep the modified content in the temporary storage area, or use `git restore` to undo the modifications:
+As needed, you can use `git add` to keep the modified content in the staging area, or use `git restore` to undo the modifications:
 
 ```text
 PS > git restore .\tmp-file.txt
@@ -150,7 +150,7 @@ Notes:
 
 * Considering that most people use Windows OS, this document prioritizes using Windows OS as a demonstration. If using GNU/Linux, the specific operation is also similar
 * In Windows, you can use either a forward slash (`/`) to represent a path or a backward slash (`\`) to represent a path
-* The Windows PowerShell, and Bash, support command alias functionality, such as the example `cat` (`Get-Content`) and `echo` (`Write-Output`) commands
+* Windows PowerShell and Bash support command alias functionality, such as the example `cat` (`Get-Content`) and `echo` (`Write-Output`) commands
 * Windows' PowerShell does not distinguish between uppercase and lowercase commands
 
 !!! question "Path to local repository"
@@ -161,13 +161,13 @@ Notes:
 
 ### Modify the last commit
 
-If after executing a `git commit`, you find that some files are missing from the commit, or that you wrote the information for the previous commit incorrectly, you can use the `--amend` option to recommit:
+If, after executing a `git commit`, you find that some files are missing from the commit, or that you wrote the information for the previous commit incorrectly, you can use the `--amend` option to recommit:
 
 ```text
 PS > git commit --amend -m "The commit information to be entered"
 ```
 
-Regarding the writing error of commit information:
+Regarding the writing error in the commit information:
 
 * If you made no modifications since the last commit, using `git commit --amend -m "new commit"` will keep the snapshot unchanged and only modify the commit information
 
@@ -181,7 +181,7 @@ PS > git add forgotten_file
 PS > git commit --amend -m "new commit"
 ```
 
-Although you ran two commit operations, git will only record the information of one commit in the log.
+Although you ran two commit operations, Git will record only one commit in the log.
 
 ### Delete
 
@@ -191,7 +191,7 @@ The relevant usage is:
 git rm [ options ] FILE ...
 ```
 
-Delete the file from the working area or the staging area. If it is a recursive operation, add the `-r` option. If you only want to delete the files in the staging area, use `git rm --cached FILE ...`.
+Delete the file from the working area or the staging area. For recursive operations, add the `-r` option. If you only want to delete the files in the staging area, use `git rm --cached FILE ...`.
 
 ### File or directory renaming
 
@@ -219,9 +219,9 @@ Changes to be committed:
         renamed:    tmp-file.txt -> Tmp-File.txt
 ```
 
-According to the output information, the renamed file is in the "Staged" state.
+Based on the output, the renamed file is in the "Staged" state.
 
-Commit to local repository:
+Commit to the local repository:
 
 ```text
 PS > git commit -m "Rename tmp-file.txt to Tmp-File.txt"
