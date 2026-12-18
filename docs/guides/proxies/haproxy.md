@@ -1,5 +1,5 @@
 ---
-title: HAProxy TCP Load Banancer and Reverse Proxy
+title: HAProxy TCP Load Balancer and Reverse Proxy
 author: Neel Chauhan
 tags:
   - proxy
@@ -8,7 +8,7 @@ tags:
 
 ## Introduction
 
-[HAProxy](https://www.haproxy.org/) is a high-performance TCP and HTTP reverse proxy load balancer used by major websites including GitHub, Stack Overslow, Reddit, Slack, and Tumblr. Most consider it the *de-facto* open source load balancer.
+[HAProxy](https://www.haproxy.org/) is a high-performance TCP and HTTP reverse proxy load balancer used by major websites including GitHub, Stack Overflow, Reddit, Slack, and Tumblr. Most consider it the *de-facto* open source load balancer.
 
 ## Prerequisites and assumptions
 
@@ -76,4 +76,4 @@ Modern web applications often use more capacity than what a single server or clo
 
 While select cloud providers offer managed load balancers, running HAProxy often saves money and gives the flexibility to also use non-cloud servers. Companies such as 37signals and Dropbox do this.
 
-In addition, even if you do not have a viral website or mobile app, HAProxy is still useful. For example, the author uses HAProxy as a SSH proxy on a VPS between his business and home connection due to direct connections being slow.
+In addition, even if you do not have a viral website or mobile app, HAProxy is still useful. For example, the author uses HAProxy as an SSH proxy on a VPS between his business and home connection due to direct connections being slow.
