@@ -125,6 +125,14 @@ Laut den Versionshinweisen zu Rocky Linux 10.0 unterstützt RL10 offiziell die 
 
 ---
 
-**Update**: 2025-06-30  
+<br/>
+<small>
+**Update**: 2025-06-30
+<br/>
 **Betrifft**: Rocky Linux 10 Initial Release
-**Übersetzung**: <a href="https://crowdin.com/project/rockydocs/activity-stream">2026-12-17 20h25</a>
+<br/>
+**Übersetzungen**: [rockydocs](https://crowdin.com/project/rockydocs/de)
+<br/>
+**Übersetzer**: [Ganna Zhyrnova](https://crowdin.com/profile/anna_zhy/activity), [Serge](https://crowdin.com/profile/serge.croise/activity)  
+</small>
+<br/>
