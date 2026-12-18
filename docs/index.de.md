@@ -14,18 +14,18 @@ Diese Seite bietet Ihnen eine Einführung in die Dokumentations-Website und zeig
 
 ## Navigation auf der Website
 
-### Tour d'horizon
+### Orientierung
 
-Sie befinden sich gerade auf der Startseite der Dokumentation. Ein Blick auf das obere Menü offenbart die grundlegende Struktur, die die übergeordneten Abschnitte der Dokumentation aufzeigt. Wenn Sie auf jeden oberen Menüpunkt klicken (versuchen Sie zum Beispiel `Guides`), dann sehen Sie auf der linken Seite die Liste von *Unterabschnitten* für jeden Hauptabschnitt. "Anleitungen" enthält viele interessante Themen.
+Sie befinden sich gerade auf der Startseite der Dokumentation. Ein Blick auf das obere Menü offenbart die grundlegende Struktur, die die übergeordneten Abschnitte der Dokumentation aufzeigt. Wenn Sie auf einen oberen Menüpunkt klicken (versuchen Sie zum Beispiel „Guides“) dann sehen Sie auf der linken Seite die Liste von *Unterabschnitten* für jeden Hauptabschnitt. „Guides“ umfasst viele interessante Themen.
 
-Wenn Sie ein Dokument öffnen, werden Sie auf der rechten Seite ein 'Inhaltsverzeichnis' mit anklickbaren Navigationslinks für dieses Dokument sehen (für mobile Geräte sollten die horizontale Ausrichtung einstellen). Für lange Dokumente, wie die [Versionshinweise](release_notes/8_10.md), erleichtert das Inhaltsverzeichnis die Navigation im Dokument. Wenn Sie ein langes Dokument lesen und zum Anfang zurückgehen möchten, drücken Sie ++page-up++. Oben auf dem Bildschirm wird die Schaltfläche `Zurück zum Anfang` angezeigt.
+Wenn Sie ein Dokument öffnen, sehen Sie auf der rechten Seite ein „Inhaltsverzeichnis“ mit anklickbaren Navigationslinks für das jeweilige Dokument (auf Mobilgeräten empfiehlt sich die Verwendung im Querformat). Für lange Dokumente, wie die [Versionshinweise](release_notes/8_10.md), erleichtert das Inhaltsverzeichnis die Navigation im Dokument. Wenn Sie ein langes Dokument lesen und zum Anfang zurückgehen möchten, drücken Sie ++page-up++. Oben auf dem Bildschirm wird die Schaltfläche `Zurück zum Seitenanfang` angezeigt.
 
-Die Hauptbereiche der Dokumentationseite sind:
+Die Hauptbereiche der Dokumentationsseite sind:
 
 * **Guides**: die bestimmte Themen zum Einrichten und Benutzen von Rocky Linux abdecken.
-* **Bücher**: enthalten detailliertere Informationen rund um einen bestimmten Bereich.
+* **Books**: enthalten detailliertere Informationen rund um einen bestimmten Bereich.
 * **Labs**: „Zurück auf die Schulbank“, aber mit Tutorials, die richtig Spaß machen.
-* **Gems**: Hier werden nützliche Skripte und Tipps zur Verwendung von Befehlen vorgestellt.
+* **Gemstones**: Hier werden nützliche Skripte und Tipps zur Verwendung von Befehlen vorgestellt.
 * **Desktop**: Desktop-Anwendungen
 * **Releases**: behandelt Rocky-Linux-Releases, Release-Notes und Informationen zu Versionsaktualisierungen.
 * **Teams**: öffentlich zugängliche Leitfäden der verschiedenen Rocky-Linux-Teams.
@@ -36,7 +36,7 @@ Die Hauptbereiche der Dokumentationseite sind:
 Bei Rocky Linux möchten wir die Dokumentations-Website für alle so zugänglich wie möglich gestalten – *die Übersetzung in verschiedene Sprachen ist dabei ein wichtiger Bestandteil*. Wenn Sie im oberen Menü die Sprachauswahl (erkennbar an dem `wén A`-Symbol 文A) anklicken, sehen Sie, in welchen Sprachen die Website verfügbar ist. Dazu gibt es zwei Teile:
 
 1. Lokalisierung der Website-Benutzeroberfläche: Wenn Sie eine andere Sprache wählen – beispielsweise „Français“ –, werden Sie feststellen, dass die Benutzeroberfläche, etwa die Navigationselemente „Weiter“ und „Zurück“, entsprechend lokalisiert ist.
-2. Inhalt: Das Übersetzen von Inhalten ist eine [laufende](https://crowdin.com/project/rockydocs/activity-stream) (https://crowdin.com/project/rockydocs/activity-stream) [Aufgabe](https://crowdin.com/project/rockydocs). Der Übersetzungsprozess erfordert Übersetzer für alle einbezogenen Sprachen; Sie erhalten die Dokumente in die jeweils ausgewählte Sprache übersetzt. Alle Seiten, die in die ausgewählte Sprache übersetzt wurden, werden in dieser Sprache angezeigt. Diejenigen, bei denen dies nicht der Fall ist, greifen auf die Standardsprache Englisch zurück. Wenn Sie durch Übersetzungen einen Beitrag zur Community leisten möchten, würde sich das Dokumentationsteam freuen, von Ihnen zu hören.
+2. Inhalt: Die Übersetzung von Inhalten ist eine [fortlaufende](https://crowdin.com/project/rockydocs/activity-stream) (und bedeutende) [Aufgabe](https://crowdin.com/project/rockydocs). Der Übersetzungsprozess erfordert Übersetzer für alle einbezogenen Sprachen; Sie erhalten die Dokumente in die jeweils ausgewählte Sprache übersetzt. Alle Seiten, die in die ausgewählte Sprache übersetzt wurden, werden in dieser Sprache angezeigt. Diejenigen, bei denen dies nicht der Fall ist, greifen auf die Standardsprache Englisch zurück. Wenn Sie durch Übersetzungen einen Beitrag zur Community leisten möchten, würde sich das Dokumentationsteam freuen, von Ihnen zu hören.
 
 !!! note "Anmerkung"
 
@@ -44,7 +44,7 @@ Bei Rocky Linux möchten wir die Dokumentations-Website für alle so zugänglich
 
 ### Suche in den Dokumenten
 
-Wenn Sie schnell spezifische Informationen finden möchten, verfügt die Dokumentationsseite über eine Volltextsuche. Geben Sie einfach im Eingabefeld 'Suchen' in der oberen Menüleiste etwas ein und die Seite gibt Suchergebnisse zurück.
+Wenn Sie schnell spezifische Informationen finden möchten, verfügt die Dokumentationsseite über eine Volltextsuche. Geben Sie einen Suchbegriff in das Eingabefeld „Suche“ in der oberen Menüleiste ein; die Website liefert daraufhin detaillierte Suchergebnisse.
 
 Um eine Seite in den Suchergebnissen zu öffnen, wählen Sie die gewünschte Seite aus.
 
