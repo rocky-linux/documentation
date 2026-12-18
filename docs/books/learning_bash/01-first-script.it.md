@@ -17,9 +17,9 @@ In questo capitolo imparerete a scrivere il vostro primo script in bash.
 
 **Obiettivi**: In questo capitolo imparerete a:
 
-:heavy_check_mark: Scrivere il tuo primo script in bash;  
-:heavy_check_mark: Eseguire il tuo primo script;  
-:heavy_check_mark: Specificare quale shell usare con il cosiddetto shebang;
+:heavy_check_mark: Scrivere il vostro primo script in bash;  
+:heavy_check_mark: Eseguire il vostro primo script;  
+:heavy_check_mark: Specificare quale shell usare con il cosiddetto shebang.
 
 :checkered_flag: **linux**, **script**, **bash**
 
@@ -39,7 +39,7 @@ Per iniziare a scrivere uno script di shell, è conveniente utilizzare un editor
 Il nome dello script deve rispettare alcune regole:
 
 * nessun nome di comandi esistenti;
-* solo caratteri alfanumerici, cioè senza caratteri accentati o spazi;
+* solo caratteri alfanumerici, trattini o trattini bassi (no spazi, caratteri speciali o accentati);
 * estensione .sh per indicare che si tratta di uno script di shell.
 
 !!! note "Nota"
@@ -49,28 +49,28 @@ Il nome dello script deve rispettare alcune regole:
 ```bash
 #!/usr/bin/env bash
 #
-# Autore : Team di documentazione Rocky
-# Data: Marzo 2022
-# Versione 1.0.0: Visualizza il testo "Hello world!"
+# Author: Rocky Documentation Team
+# Date: March 2022
+# Version 1.0.0: Displays the text "Hello world!"
 #
 
-# Visualizza un testo sullo schermo :
+# Displays a text on the screen:
 echo "Hello world!"
 ```
 
-Per poter eseguire questo script, come argomento della bash:
+Per poter eseguire questo script, come argomento di bash:
 
 ```bash
 $ bash hello-world.sh
-Hello world !
+Hello world!
 ```
 
-O, più semplicemente, dopo avergli dato il diritto di eseguire:
+O, più semplicemente, dopo avergli assegnato i permessi di esecuzione:
 
 ```bash
 $ chmod u+x ./hello-world.sh
 $ ./hello-world.sh
-Hello world !
+Hello world!
 ```
 
 !!! note "Nota"
@@ -86,7 +86,7 @@ La prima riga da scrivere in qualsiasi script è quella che indica il nome del b
 #!/usr/bin/env bash
 ```
 
-con :
+con:
 
 ```bash
 #!/usr/bin/env ksh
@@ -100,13 +100,13 @@ o con :
 
 Questa prima riga si chiama "`shebang`". Inizia con i caratteri `#!` seguiti dal percorso del binario dell'interprete dei comandi da utilizzare.
 
-!!! hint "Sullo shebang"
+!!! hint "A proposito dello shebang"
 
-    Può capitare di incontrare lo "shebang" in uno script che non contiene la sezione "env" e contiene semplicemente l'interprete da usare. (Esempio: `#!/bin/bash`). Il metodo dell'autore è considerato il modo raccomandato e corretto per formattare il "shebang".
+    Può capitare di incontrare il "shebang" in uno script esaminato che non contiene la sezione "env" e contiene semplicemente l'interprete da usare. (Esempio: `#!/bin/bash`). Il metodo dell'autore è considerato il modo raccomandato e corretto per formattare il "shebang".
     
-    Perché si raccomanda il metodo dell'autore? Perché aumenta la portabilità dello script. Se per qualche motivo l'interprete si trovasse in una directory completamente diversa, l'interprete verrebbe comunque trovato se si usasse il metodo dell'autore.
+    Perché si raccomanda il metodo dell'autore? Perché aumenta la portabilità dello script. Se per qualche motivo l'interprete si trovasse in una directory completamente diversa, l'interprete verrebbe **comunque** trovato se si usasse il metodo dell'autore.
 
-Durante il processo di scrittura, è necessario fare la revisione dello script, utilizzando in particolare i commenti:
+Durante il processo di scrittura, conviene rileggere lo script, aiutandosi in particolare con i commenti:
 
 * una presentazione generale, all'inizio, per indicare lo scopo dello script, il suo autore, la sua versione, il suo utilizzo, ecc.
 * lungo il testo per aiutare a comprendere le azioni.
