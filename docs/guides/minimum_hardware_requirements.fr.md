@@ -123,7 +123,11 @@ Selon les notes de publication officielles de Rocky Linux 10.0, RL10 prend en c
 
 ---
 
+<br/>
+<small>
 **Mise à Jour**: 2025-06-30  
-**Concerne**: Rocky Linux 10 Release Initial.
-**Traductions**: [rockydocs](https://crowdin.com/project/rockydocs/activity-stream")  
-**Traducteurs**: [Anna](https://crowdin.com/profile/anna_zhy/activity"), [Serge](https://crowdin.com/profile/serge.croise/activity")
+**Concerne**: Rocky Linux 10 Release initial  
+**Traductions**: [rockydocs](https://crowdin.com/project/rockydocs/fr)  
+**Traducteurs**: [Ganna Zhyrnova](https://crowdin.com/profile/anna_zhy/activity), [Serge](https://crowdin.com/profile/serge.croise/activity)  
+</small>
+<br/>
