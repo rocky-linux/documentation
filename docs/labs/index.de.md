@@ -1,5 +1,5 @@
 ---
-title: Tutorial-Labs
+title: Tutorials (Labs)
 ---
 
 # Rocky Linux Schulungs-Unterlagen
