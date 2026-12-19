@@ -1,5 +1,5 @@
 ---
-title: 1 Installazione e Configurazione
+title: 1 Installazione e configurazione
 author: Steven Spencer
 contributors: Ezequiel Bruni, Ganna Zhyrnova
 tested_with: 9.4
@@ -9,11 +9,11 @@ tags:
   - incus install
 ---
 
-Nel corso di questo capitolo, è necessario essere l'utente root o essere in grado di eseguire con i privilegi di root con _sudo_.
+Nel corso di questo capitolo è necessario essere l'utente root o essere in grado di eseguire comandi con i privilegi di root tramite _sudo_.
 
 ## Installare i repository EPEL e OpenZFS
 
-Incus richiede il repository EPEL (Extra Packages for Enterprise Linux), il quale è facile da installare:
+Incus richiede il repository EPEL (Extra Packages for Enterprise Linux), che è facile da installare con:
 
 ```bash
 dnf install epel-release -y
@@ -25,9 +25,9 @@ Una volta installato, verificare che non vi siano aggiornamenti:
 dnf upgrade
 ```
 
-Se durante il processo di aggiornamento sono stati effettuati aggiornamenti del kernel, riavviare il server.
+Se l'aggiornamento ha installato aggiornamenti del kernel, riavviare il server.
 
-### OpenZFS repository
+### Repository OpenZFS
 
 Installare il repository OpenZFS con:
 
@@ -35,7 +35,7 @@ Installare il repository OpenZFS con:
 dnf install https://zfsonlinux.org/epel/zfs-release-2-8$(rpm --eval "%{dist}").noarch.rpm
 ```
 
-## Installazione di `dkms`, `vim` e `kernel-devel`
+## Installare `dkms`, `vim` e `kernel-devel`
 
 Installare alcuni pacchetti necessari:
 
@@ -43,9 +43,9 @@ Installare alcuni pacchetti necessari:
 dnf install dkms vim kernel-devel bash-completion
 ```
 
-## Installazione di `Incus`
+## Installare Incus
 
-È necessario il repository CRB, disponibile per alcuni pacchetti speciali, e il COPR (Cool Other Package Repo) di Neil Hanlon:
+Per alcuni pacchetti di build è necessario il repository CRB e il COPR (Cool Other Package Repo):
 
 ```bash
 dnf config-manager --enable crb
@@ -60,7 +60,7 @@ In alternativa, è possibile installare l'insieme completo di pacchetti dal COPR
 dnf install virt-manager
 ```
 
-Abilitare ed attivare il serivzio:
+Abilitare e avviare il servizio:
 
 ```bash
 systemctl enable incus --now
@@ -76,19 +76,19 @@ dnf install zfs
 
 ## Configurazione dell'ambiente
 
-Per eseguire molti container sono necessarie diverse impostazioni del kernel del server. Se si presume fin dall'inizio che si utilizzerà il server in produzione, è necessario apportare queste modifiche in anticipo per evitare errori come "Too many open files".
+Per eseguire molti container contemporaneamente, è necessario modificare alcune impostazioni del kernel del server. Se si sa fin dall'inizio che il server verrà utilizzato in produzione, è necessario apportare queste modifiche in anticipo per evitare che si verifichino errori come "Too many open files".
 
-Fortunatamente, modificare le impostazioni di Incus non è difficile, basta modificare alcuni file e riavviare il sistema.
+Fortunatamente, modificare le impostazioni di Incus non è difficile: bastano alcune modifiche ai file e un riavvio.
 
 ### Modifica di `limits.conf`
 
-Il primo file da modificare è il file `limits.conf`. Questo file è autodocumentato. Esaminate le spiegazioni nei commenti del file per capire cosa fa questo file. Per effettuare le modifiche, digitare:
+Il primo file da modificare è il file `limits.conf`. Questo file è autodocumentato. Esaminare i commenti per capire cosa fa questo file. Per effettuare le modifiche, digitare:
 
 ```bash
 vi /etc/security/limits.conf
 ```
 
-L'intero file è costituito da commenti e, in fondo, mostra le impostazioni predefinite correnti. È necessario aggiungere le impostazioni personalizzate nello spazio vuoto sopra il marcatore di fine file (#End of file). Una volta completato, il file avrà il seguente aspetto:
+L'intero file è costituito da commenti e, in fondo, mostra le impostazioni predefinite correnti. Aggiungere le impostazioni personalizzate nello spazio vuoto sopra il marcatore di fine file (#End of file). Una volta completato, il file avrà il seguente aspetto:
 
 ```text
 # Modifications made for LXD
@@ -101,9 +101,9 @@ root            hard    nofile           1048576
 *               hard    memlock          unlimited
 ```
 
-Salvare le modifiche e uscire (++shift+colon+"w ‘+’q ”+exclam++ per _vi_).
+Salvare le modifiche e uscire (++shift+colon+"w"+"q"+exclam++ per _vi_).
 
-### Modificare `sysctl.conf` con `90-incus-override.conf`
+### Modifica di `sysctl.conf` con `90-incus-override.conf`
 
 Con _systemd_, è possibile modificare la configurazione di sistema e le opzioni del kernel _senza_ modificare il file di configurazione principale. Le impostazioni vanno invece inserite in un file separato che sovrascrive le impostazioni specifiche necessarie.
 
@@ -113,7 +113,7 @@ Per apportare queste modifiche al kernel, si deve creare un file chiamato `90-in
 vi /etc/sysctl.d/90-incus-override.conf
 ```
 
-Inserite il seguente contenuto nel file. Se vi state chiedendo cosa state facendo, il contenuto del file è autodocumentante:
+Inserire il seguente contenuto nel file. Se ci si chiede cosa si sta facendo, il contenuto del file è autodocumentante:
 
 ```bash
 ## The following changes have been made for LXD ##
@@ -173,20 +173,20 @@ Salvare le modifiche e uscire.
 
 A questo punto, riavviare il server.
 
-### Controllare i parametri di `sysctl.conf`
+### Controllare i valori di `sysctl.conf`
 
-Dopo il riavvio, accedere nuovamente al server come utente root. È necessario verificare che il nostro file di override abbia effettivamente completato il lavoro.
+Dopo il riavvio, accedere nuovamente al server come utente root. Verificare che il proprio file di override abbia effettivamente completato il lavoro.
 
-Non è difficile da fare. Non è necessario verificare tutte le impostazioni, a meno che non lo si voglia fare, ma controllarne alcune consente di verificare che le impostazioni siano state modificate. Per farlo, eseuire il comando `sysctl`:
+Non è necessario verificare tutte le impostazioni, a meno che non lo si voglia fare, ma controllarne alcune consente di verificare che le impostazioni siano state modificate. Per farlo, eseguire il comando `sysctl`:
 
 ```bash
 sysctl net.core.bpf_jit_limit
 ```
 
-Che vi mostrerà:
+Verrà mostrato:
 
 ```bash
 net.core.bpf_jit_limit = 1000000000 
 ```
 
-Eseguire la stessa operazione con alcune altre impostazioni del file di sovrascrittura per verificare le modifiche.
+Eseguire la stessa operazione con alcune altre impostazioni del file di override per verificare le modifiche.

@@ -1,4 +1,4 @@
-RL 10 (Red Quarz) —
+RL 10 (Red Quartz) –
 Mindest-Hardware-Anforderungen
 ==============================
 
@@ -32,7 +32,7 @@ Laut den Versionshinweisen zu Rocky Linux 10.0 unterstützt RL10 offiziell die 
 
 ## 💾 Memory (RAM)
 
-- **2 GB** mindestens (Installation im Textmodus ohne GUI)
+- Mindestens **2 GB** (Installation im Textmodus ohne GUI)
 - **4 GB+** empfohlen für GUI-Installationen
 - **4–8 GB+** für Produktions-Workloads oder Virtualisierung
 
@@ -41,7 +41,7 @@ Laut den Versionshinweisen zu Rocky Linux 10.0 unterstützt RL10 offiziell die 
 ## 💽 Speicher
 
 - **10 GB** Mindestspeicherplatz
-- **20 GB+** empfohlen, um Updates, Protokolle und Anwendungen unterzubringen
+- **20 GB+** empfohlen, um genügend Platz für Updates, Protokolle und Anwendungen zu bieten
 - Für GUI: **40 GB+**, um ausreichend Speicherplatz sicherzustellen
 
 ---
@@ -74,7 +74,7 @@ Laut den Versionshinweisen zu Rocky Linux 10.0 unterstützt RL10 offiziell die 
 
 ---
 
-## 🗃️ Virtualisierung–Support
+## 🗃️ Virtualisierung-Support
 
 - Virtuelle Umgebungen (KVM, VMware, VirtualBox, Hyper-V) werden unterstützt
 - Guest-Tools (z. B. Open-VM-Tools, QEMU-Guest-Agent) werden für eine optimierte Leistung empfohlen
@@ -109,7 +109,7 @@ Laut den Versionshinweisen zu Rocky Linux 10.0 unterstützt RL10 offiziell die 
 - RAM: 2–4 GB
 - Speicher: 20–40 GB
 
-### 🛠️ Entwicklung–/Produktions–Server
+### 🛠️ Entwicklung-/Produktionsserver
 
 - CPU: 4+ cores
 - RAM: 4–8 GB+
@@ -125,6 +125,14 @@ Laut den Versionshinweisen zu Rocky Linux 10.0 unterstützt RL10 offiziell die 
 
 ---
 
-**Update**: 2025-06-30  
-**Betrifft**: Rocky Linux 10 Release Initial
-**Übersetzung**: <a href="https://crowdin.com/project/rockydocs/activity-stream">2025-09-04 20h25</a>
+<br/>
+<small>
+**Update**: 2025-06-30
+<br/>
+**Betrifft**: Rocky Linux 10 Initial Release
+<br/>
+**Übersetzungen**: [rockydocs](https://crowdin.com/project/rockydocs/de)
+<br/>
+**Übersetzer**: [Ganna Zhyrnova](https://crowdin.com/profile/anna_zhy/activity), [Serge](https://crowdin.com/profile/serge.croise/activity)  
+</small>
+<br/>

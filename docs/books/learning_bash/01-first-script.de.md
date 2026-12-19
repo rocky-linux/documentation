@@ -49,12 +49,12 @@ Der Name des Skripts sollte einige Regeln beachten:
 ```bash
 #!/usr/bin/env bash
 #
-# Author : Rocky Documentation Team
+# Author: Rocky Documentation Team
 # Date: March 2022
 # Version 1.0.0: Displays the text "Hello world!"
 #
 
-# Displays a text on the screen :
+# Displays a text on the screen:
 echo "Hello world!"
 ```
 
@@ -65,7 +65,7 @@ $ bash hello-world.sh
 Hello world!
 ```
 
-Oder einfacher, nachdem sie ihr das Recht auf Ausführung vergeben haben:
+Oder, einfacher ausgedrückt, nachdem dem Programm Ausführungsberechtigungen erteilt wurden:
 
 ```bash
 $ chmod u+x ./hello-world.sh
@@ -75,7 +75,7 @@ Hello world!
 
 !!! note "Hinweis"
 
-    Um das Skript auszuführen, müssen Sie es mit `./` vor dem Namen aufrufen, wenn Sie sich in dem Verzeichnis befinden, in dem sich das Skript befindet. Wenn es sich nicht in diesem Verzeichnis befindet, müssen Sie es mit dem vollständigen Pfad zum Skript aufrufen ODER es in einem Verzeichnis platzieren, das sich innerhalb Ihrer Umgebungsvariable PATH befindet, Beispiele: `/usr/local/sbin`, `/usr/local/bin`, usw.
+    Um das Skript auszuführen, müssen Sie es mit `./` vor dem Namen aufrufen, wenn Sie sich in dem Verzeichnis befinden, in dem sich das Skript befindet. Falls es sich nicht in diesem Verzeichnis befindet, müssen Sie es unter Angabe des vollständigen Pfads zum Skript aufrufen ODER es in ein Verzeichnis verschieben, das in Ihrer Umgebungsvariablen `PATH` enthalten ist (Beispiele: `/usr/local/sbin`, `/usr/local/bin` usw.)
     Der Interpreter wird es ablehnen, ein Skript auszuführen, das im aktuellen Verzeichnis vorhanden ist, ohne einen Pfad anzugeben (hier `./` davor).
     
     Der `chmod` Befehl wird nur einmal auf einem neu erstellten Skript angewendet.
