@@ -10,9 +10,9 @@ tags:
 
 ## Einleitung
 
-Im Frühherbst 2025 ging das Dokumentationsteam dazu über, von einer einzigen Dokumentationsversion, die alle Versionen abdeckte, zu jeder Version einen eigenen Dokumentationszweig zu entwickeln. Dadurch können die Anweisungen der einzelnen Versionen leichter unterschieden werden. Allerdings erschwert dies den Prozess des Schreibens oder Korrigierens von Dokumentationen, insbesondere wenn es sich um ältere Versionen handelt (Rocky Linux 8 oder 9). Dieses Dokument beschreibt eine Strategie zur Bewältigung des Workflows mithilfe eines doppelten Remote-Ansatzes.
+Im Frühherbst 2025 ging das Dokumentationsteam dazu über, von einer einzigen Dokumentationsversion, die alle Versionen abdeckte, zu jeder Version einen eigenen Dokumentationszweig zu entwickeln. Dadurch können die Anweisungen der einzelnen Versionen leichter unterschieden werden. Allerdings erschwert dies den Prozess des Schreibens oder Korrigierens von Dokumentationen, insbesondere wenn es sich um ältere Versionen handelt (Rocky Linux 8 oder 9). Dieses Dokument beschreibt eine Strategie zur Bewältigung des Workflows mithilfe eines Ansatz mit zwei Remotes.
 
-!!! info "Rocky Linux Versionen"
+!!! info "Rocky-Linux-Versionen"
 
     Zum heutigen Datum, Oktober 2025, lauten die Versionen wie folgt:
     
@@ -25,15 +25,15 @@ Im Frühherbst 2025 ging das Dokumentationsteam dazu über, von einer einzigen D
 ## Voraussetzungen
 
 - Ein persönliches GitHub-Konto mit [bereits verwendeten SSH-Schlüsseln](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
-- Ein bestehender Fork der Rocky Linux-Dokumentation
-- Ein wenig Wissen über die Verwendung von `git` auf der Kommandozeile oder die Bereitschaft, dies kennen zu lernen
+- Ein bestehender Fork der Rocky-Linux-Dokumentation
+- Ein wenig Wissen über die Verwendung von `git` auf der Kommandozeile oder die Bereitschaft, dies kennenzulernen
 - Das Dienstprogramm `git` bereits installiert
 
 ## Repository klonen
 
-Durch das Klonen des Rocky Linux-Repository wird eine Kopie der Rocky Linux-Dokumentation in ein Verzeichnis `/documentation` auf Ihrer Workstation aufgesetzt. Möglicherweise haben Sie irgendwann oder bei anderen GitHub-Projekten gelesen, dass Sie immer von Ihrem persönlichen Fork des Projekts klonen sollen. In diesem Dokumentations-Projekt ist dies nicht der Fall, damit Ihr Klon die vorhandenen RL-Versionen der Dokumentation verwalten kann. Sie werden vom Rocky Linux-Git-Projekt klonen. In diesem Artikel erfahren Sie, warum das so ist. Darüber hinaus müssen Sie Ihre Git-Remotes umbenennen, damit sie logisch Sinn ergeben (Rocky Linux `upstream` und Ihr GitHub `origin`).
+Durch das Klonen des Rocky Linux-Repository wird eine Kopie der Rocky Linux-Dokumentation in ein Verzeichnis `/documentation` auf Ihrer Workstation aufgesetzt. Möglicherweise haben Sie irgendwann oder bei anderen GitHub-Projekten gelesen, dass Sie immer von Ihrem persönlichen Fork des Projekts klonen sollen. In diesem Dokumentations-Projekt ist dies nicht der Fall, damit Ihr Klon die vorhandenen RL-Versionen der Dokumentation verwalten kann. Sie werden vom Rocky Linux-Git-Projekt klonen. In diesem Artikel erfahren Sie, warum das so ist. Darüber hinaus müssen Sie Ihre Git-Remotes umbenennen, damit sie Sinn ergeben (Rocky Linux `upstream` und Ihr GitHub `origin`).
 
-1. Klonen Sie die Rocky Linux-Dokumentation:
+1. Klonen Sie die Rocky-Linux-Dokumentation:
 
     ```bash
     git clone git@github.com:rocky-linux/documentation.git
@@ -60,7 +60,7 @@ Durch das Klonen des Rocky Linux-Repository wird eine Kopie der Rocky Linux-Doku
 
    Sie werden diese Ressource auf `upstream` und nicht `origin` setzen.
 
-4. Ändern des Remote-Namens
+4. Ändern Sie den Remote-Namen:
 
     ```bash
     git remote rename origin upstream
@@ -74,11 +74,11 @@ Durch das Klonen des Rocky Linux-Repository wird eine Kopie der Rocky Linux-Doku
     
     ```
 
-## Ihr `fork` als Remote hinzufügen
+## Ihr Fork als Remote hinzufügen
 
-Nachdem das Rocky Linux-Remote hinzugefügt und korrekt benannt wurde, müssen Sie Ihren persönlichen GitHub-Fork als Ursprungs-Remote festlegen.
+Nachdem das Rocky Linux-Remote hinzugefügt und korrekt benannt wurde, müssen Sie Ihren persönlichen GitHub-Fork als _origin_ festlegen.
 
-1. Für diesen Schritt müssen Sie Ihren GitHub-Benutzernamen kennen, den Sie bereits besitzen sollten. Ersetzen Sie das Feld `[username]` durch den richtigen Namen. Fügen Sie Ihr `remote` hinzu:
+1. Für diesen Schritt müssen Sie Ihren GitHub-Benutzernamen kennen, den Sie bereits besitzen sollten. Ersetzen Sie das Feld „[username]“ durch den korrekten Namen. Fügen Sie Ihr Remote hinzu:
 
     ```bash
     git remote add origin git@github.com:[username]/documentation.git
@@ -101,7 +101,7 @@ Nachdem das Rocky Linux-Remote hinzugefügt und korrekt benannt wurde, müssen S
 
 ## Suchen Sie nach Updates und fügen Sie die Versionszweige zu Ihrem Fork hinzu
 
-1. Nachdem Sie die Remotes hinzugefügt haben, beginnen Sie damit, alle Updates vom Upstream abzurufen und sie zum Ursprung zu übertragen. Wenn Sie gerade Ihren Fork und Ihre Remotes erstellt haben, müssen keine Updates gepusht werden. Es ist jedoch eine gute Idee, mit Folgendem zu beginnen:
+1. Nachdem Sie die Remotes hinzugefügt haben, beginnen Sie damit, alle Updates vom _upstream_ abzurufen und sie zum _origin_ zu übertragen. Wenn Sie gerade Ihren Fork und Ihre Remotes erstellt haben, müssen keine Updates gepusht werden. Es ist jedoch eine gute Idee, mit Folgendem zu beginnen:
 
     ```bash
     git pull upstream main && git push origin main
@@ -113,7 +113,7 @@ Nachdem das Rocky Linux-Remote hinzugefügt und korrekt benannt wurde, müssen S
     git fetch upstream
     ```
 
-3. Schauen Sie sich einen der beiden älteren Versionszweige an:
+3. Checken Sie einen der beiden älteren Versionszweige aus:
 
     ```bash
     git checkout rocky-8
@@ -123,7 +123,7 @@ Nachdem das Rocky Linux-Remote hinzugefügt und korrekt benannt wurde, müssen S
 
         Deshalb erfolgt der Klonvorgang von Rocky Linux aus und nicht von Ihrem Fork. Ihr Fork kennt die älteren Branches nicht. Um die folgende Meldung zu erhalten, müssen Sie Ihr lokales Dokumentations-Repository von Rocky Linux klonen. 
 
-   Wenn Sie Ihre `remotes` richtig eingerichtet haben, sollten Sie jetzt Folgendes sehen:
+   Wenn Sie Ihre Remotes richtig eingerichtet haben, sollten Sie jetzt Folgendes sehen:
 
     ```bash
     branch 'rocky-8' set up to track 'upstream/rocky-8'.
@@ -152,7 +152,7 @@ git checkout -b 8_rkhunter_changes rocky-8
 
 Sie können jetzt die Datei bearbeiten, an der Sie Änderungen vornehmen möchten. Dabei wird die Version des Dokuments verwendet, die im Zweig `rocky-8` vorhanden ist.
 
-Sobald Sie mit dem Bearbeiten, Speichern, Zwischenspeichern und Übertragen Ihrer Änderungen wie gewohnt fertig sind, übertragen Sie diese bitte an Ihren Remote-`origin`-Server:
+Sobald Sie mit dem Bearbeiten, Speichern, Stagen und Committen Ihrer Änderungen wie gewohnt fertig sind, übertragen (_push_) Sie diese bitte an Ihren Remote-`origin`-Server:
 
 ```bash
 git push origin 8_rkhunter_changes
@@ -170,19 +170,19 @@ Nachdem der Vergleichszweig korrigiert wurde, kann mit der Erstellung des Pull R
 
 ## Aktualisieren Ihrer älteren Versionszweige nach einer Zusammenführung
 
-Genau wie beim `main`-Branch ist es ratsam, auch die älteren Versionszweige stets mit allen Änderungen auf dem neuesten Stand zu halten. Der folgende Befehlssatz aktualisiert _alle_ Ihre Versionen, sodass sie mit dem `upstream` übereinstimmen:
+Genau wie beim `main`-Branch ist es ratsam, auch die älteren Versionszweige stets mit allen Änderungen auf dem neuesten Stand zu halten. Der folgende Befehlssatz aktualisiert _alle_ Ihre Versionen, sodass sie mit dem _upstream_ übereinstimmen:
 
 ```bash
-git checkout rocky-8
-git pull upstream rocky-8 && git push origin rocky-8
-git checkout rocky-9
-git pull upstream rocky-9 && git push origin rocky-9
-git checkout main
-git pull upstream main && git push origin main
+git checkout rocky-8    
+git pull upstream rocky-8 && git push origin rocky-8    
+git checkout rocky-9    
+git pull upstream rocky-9 && git push origin rocky-9    
+git checkout main    
+git pull upstream main && git push origin main    
 ```
 
 Nach Ausführung dieser Befehle sind alle Ihre lokalen Branches und Ihr Fork auf dem neuesten Stand.
 
 ## Fazit
 
-Dieses Dokument führt Sie durch eine doppelte Remote-Strategie für den Umgang mit neuen Dokumenten oder Korrekturen seit der Erstellung von Dokumentation-Versionen.
+Dieses Dokument führt Sie durch eine Zwei-Remotes-Strategie für den Umgang mit neuen Dokumenten oder Korrekturen seit der Erstellung von Dokumentationsversionen.
