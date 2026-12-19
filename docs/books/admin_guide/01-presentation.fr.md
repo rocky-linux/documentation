@@ -10,7 +10,7 @@ Dans ce chapitre, vous allez en apprendre plus à propos des distributions GNU/L
 
 ****
 
-**Objectifs** : Dans ce chapitre, vous apprendrez à :
+**Objectifs : **Dans ce chapitre, vous apprendrez à :
 
 :heavy_check_mark: Décrire les caractéristiques et les architectures possibles d'un système d'exploitation.  
 :heavy_check_mark: Retracer l'histoire de UNIX et de GNU/Linux.  
