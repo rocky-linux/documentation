@@ -15,7 +15,7 @@ tags:
 
 **Objectifs** : Dans ce chapitre, vous apprendrez à :
 
-:heavy_check_mark: Interpreter le code de retour ;  
+:heavy_check_mark: interpreter le code de retour ;  
 :heavy_check_mark: tester des fichiers et les comparer ;  
 :heavy_check_mark: tester des variables, des chaînes de caractères et des nombres entiers ;  
 :heavy_check_mark: effectuer une opération avec des nombres entiers ;
