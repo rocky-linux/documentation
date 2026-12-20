@@ -15,10 +15,10 @@ Dieses Tutorial führt Sie durch die anspruchsvolle Einrichtung von Kubernetes. 
 Betrachten Sie die Ergebnisse dieses Tutorials nicht als produktionsreif und es wird möglicherweise keine Unterstützung von der Community geben, aber lassen Sie sich dadurch nicht vom Lernen abhalten!<small>
 <br/><br/>
 🌐 Übersetzungen: 
-<a href="https://crowdin.com/project/rockydocs/de">crowdin.com/project/rockydocs</a>
+<a href="https://crowdin.com/project/rockydocs/de">rockydocs (de)</a>
 <br/>
 🌍 Übersetzer:
-<a href="https://crowdin.com/project/rockydocs/activity-stream">rockydocs/activity-stream</a>
+<a href="https://crowdin.com/project/rockydocs/activity-stream">rockydocs (activity)</a>
 , <a href="https://crowdin.com/project/rockylinuxorg/activity-stream">rockylinux.org</a>
 <br/>
 🖋 Mitmachen:
