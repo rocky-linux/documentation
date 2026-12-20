@@ -1,50 +1,50 @@
 ---
 title: Git's tagging feature
 author: tianci li
-contributors: Steven Spencer, Serge Croisé 
+contributors: Steven Spencer, Serge Croisé, Ganna Zhyrnova 
 update: 2026-12-02
 ---
 
 ## Overview
 
-In daily life, you use tags, as their name suggests, to mark things or objects so that they can be quickly located in the future.
+In daily life, you use tags, as their name suggests, to mark things or objects so you can quickly locate them later.
 
-In Git, in addition to the commit ID and the commit information, you can also add a tag to a specific commit record, which makes it convenient to quickly search for and locate it in the future.
+In Git, in addition to the commit ID and commit information, you can also add a tag to a specific commit record, making it easier to find it later.
 
-Note that tags are not mandatory in Git commit record. You can selectively add tags as needed, either on new commit record or on existing commit record.
+Note that tags are not mandatory in a Git commit record. You can add tags selectively, either to a new commit record or an existing one.
 
 There are two types of tags in Git:
 
-1. **Lightweight tag** - Put a temporary mark on a new commit record or an existing commit record
-2. **Annotated tag** - A complete object stored in a Git database that contains information such as the tagger's name, email address, date and time, tag signature, and allows for verification and validation of this information
+1. **Lightweight tag** - Puts a temporary mark on a new commit record or an existing commit record.
+2. **Annotated tag** - A complete object stored in a Git database that contains information such as the tagger's name, email address, date and time, and tag signature, and allows for verification and validation of this information.
 
 ## Related commands
 
-- `git tag` - Create, delete, view, rename, and validate tags. Common options include:
+- `git tag` - Creates, deletes, views, renames, and validates tags. Common options include:
 
-    - `-l` - List existing tags. Among them, `git tag` is equivalent to `git tag -l`. This option also supports optional "pattern", which refers to the wildcard used by Bash, such as using `?` to match a single character; Use `*` to match 0 or more arbitrary characters; Match any individual character in parentheses with `[ ]`
-    - `-n <Num>` - Use this in conjunction with the `-l` option to display the first n lines of tag comments (if any). If "Num" is not specified, then the default value of "Num" is 1
-    - `-a` - Create a annotated tag
-    - `-m` - Add single or multiple lines of explanatory text to an annotated tag. In Bash, please use `\n` to wrap multiple lines of text, while other platforms may consider ignoring the `-m` option to call the relevant text editor
-    - `-s` - Create a tag with GPG signature
-    - `-d` - Delete one or more existing tags
-    - `--sort=<Key>` - Sort by specific "Key". The "Key" is one of objectsize, authordate, committerdate, creatordate, taggerdate and version:refname. For example, `git tag-l --sort=creatordate` will arrange tags in positive order according to the creation time of the commit record (so, Git ranks the tag name of the oldest commit record first); `git tag -l --sort=-creatordate` will arrange tags in reverse order according to the creation time of the commit record (so, Git lists the name of the latest commit record first)
+    - `-l` - Lists existing tags. Among them, `git tag` is equivalent to `git tag -l`. This option also supports an optional "pattern", which refers to the wildcard used by Bash, such as using `?` to match a single character; Use `*` to match 0 or more arbitrary characters; Match any individual character in parentheses with `[ ]`.
+    - `-n <Num>` - Use this in conjunction with the `-l` option to display the first n lines of tag comments (if any). If "Num" is not specified, then the default value of "Num" is 1.
+    - `-a` - Creates an annotated tag.
+    - `-m` - Adds single or multiple lines of explanatory text to an annotated tag. In Bash, use `\n` to wrap multiple lines of text; other platforms may ignore the `-m` option and call the relevant text editor.
+    - `-s` - Creates a tag with a GPG signature.
+    - `-d` - Deletes one or more existing tags.
+    - `--sort=<Key>` - Sorts by a specific "Key". The "Key" is one of objectsize, authordate, committerdate, creatordate, taggerdate and version:refname. For example, `git tag-l --sort=creatordate` will arrange tags in positive order according to the creation time of the commit record (so, Git ranks the tag name of the oldest commit record first); `git tag -l --sort=-creatordate` will arrange tags in reverse order according to the creation time of the commit record (so, Git lists the name of the latest commit record first).
 
-- `git show <Tag-Name>` - Display detailed information of a specific tag
+- `git show <Tag-Name>` - Displays detailed information about a specific tag.
 
-- `git ls-remote --tags <Remote-Name>` - Display tag information for remote repository
+- `git ls-remote --tags <Remote-Name>` - Displays tag information for remote repository.
 
 The standard requirements for tag names:
 
 1. It should not end with a `.`
-2. It cannot contain `*`, `?`, `[`, `~`, `^`, `:`, `..`, `\` and space
+2. It cannot contain `*`, `?`, `[`, `~`, `^`, `:`, `..`, `\` or spaces
 3. It has no special requirements for the capitalization of words
 4. You can connect multiple words with hyphens or underscores
 5. Other special characters not mentioned
 
 ## Lightweight tag
 
-The following is an example of using lightweight tag:
+The following is an example of using a lightweight tag:
 
 1. **Add a tag to the latest commit record**
 
@@ -74,7 +74,7 @@ The following is an example of using lightweight tag:
     Rename
     ```
 
-    **By default, the sorting of tags is not based on the chronological order of adding tags, but on the lexicographic order of tag names.**
+    **By default, the sorting of tags is not based on the chronological order of adding tags, but on the lexicographical order of tag names.**
 
 3. **Query the information of an existing tag**
 
@@ -101,7 +101,7 @@ The following is an example of using lightweight tag:
 
 5. **Rename an existing tag**
 
-    Git does not support renaming existing tag names directly. For example, you need to perform the renaming operation indirectly.
+    Git does not support renaming existing tag names directly. For example, you need to rename the tag indirectly.
 
     ```text
     PS > git tag -d Rename
@@ -208,7 +208,7 @@ Deleted tag 'alpha' (was 8d28ba6)
 
     1. The metadata of the annotated tag itself
     2. Information corresponding to the commit record
-    3. Change of file content
+    3. Change in file content
 
 2. **Create an annotated tag for the historical commit record**
 
@@ -228,12 +228,12 @@ Deleted tag 'v-1.0.0-2026-12-02' (was acbf661)
 
 ### Push tags to remote repository
 
-By default, the `git push` command does not push lightweight tags or annotated tags to remote repository.
+By default, the `git push` command does not push lightweight tags or annotated tags to the remote repository.
 
-- `git push <Remote-Name> <Tag-Name>` - Push a single tag
-- `git push <Remote-Name> --tags` - Push all tags at once
+- `git push <Remote-Name> <Tag-Name>` - Pushes a single tag
+- `git push <Remote-Name> --tags` - Pushes all tags at once
 
-### Delete tags from remote repository
+### Delete tags from the remote repository
 
 Usage:
 
@@ -241,7 +241,7 @@ Usage:
 # Delete the tags of the local repository first
 PS > git tag -d <Tag-Name> ...
 
-# Delete the tags of the remote repository again
+# Delete the tags from the remote repository again
 PS > git push <Remote-Name> -d <Tag-Name> ...
 ```
 
