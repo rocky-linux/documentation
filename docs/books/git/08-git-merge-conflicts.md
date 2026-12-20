@@ -38,12 +38,12 @@ PS > git switch -c features 41342af
 Switched to a new branch 'features'
 ```
 
-**Step 2: Add file error.log under the features branch**
+**Step 2: Add the file error.log under the features branch**
 
 ```
 PS > New-Item error.log
 
-# In PowerShell, "`n" represents line break
+# In PowerShell, "`n" represents a line break
 PS > echo "Windows`nGNU/Linux`nMacos" > error.log
 
 PS > cat .\error.log
@@ -59,7 +59,7 @@ PS > git commit -m "Add three lines of content to the new file error.log"
  create mode 100644 error.log
 ```
 
-**Step 3: Add a file with the same name in the master branch and have a different content on the second line**
+**Step 3: Add a file with the same name in the master branch and have different content on the second line**
 
 ```
 PS > git switch master
@@ -109,7 +109,7 @@ As shown in the file content:
 
 **Step 5: Manually resolve the conflicts that arise during the merge process**
 
-Suppose I were the project leader, I would consider both branches' modifications to the same file to be reasonable:
+Suppose I were the project leader; I would consider both branches' modifications to the same file to be reasonable:
 
 ```
 # Use the relevant text editor to make modifications, and the corresponding file content is:
