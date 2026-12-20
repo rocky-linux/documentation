@@ -10,8 +10,8 @@ Dies ist eine ausführliche Anleitung zur Installation einer 64-Bit-Version der 
 
 ## Voraussetzungen für die OS-Installation
 
-Downloaden Sie das ISO für diese Installation von Rocky Linux.  
-Sie können das neueste ISO-Image für die Version von Rocky Linux für diese Installation hier herunterladen:
+Laden Sie die ISO-Datei für diese Installation von Rocky Linux herunter.  
+Sie können das neueste ISO-Image für die Version von Rocky Linux, die Sie für diese Installation benötigen, hier herunterladen:
 
 <https://www.rockylinux.org/download/>
 
@@ -27,11 +27,11 @@ Die ISOs von Rocky Linux folgen dieser Namenskonvention:
 Rocky-<MAJOR#>.<MINOR#>-<ARCH>-<VARIANT>.iso
 ```
 
-Zum Beispiel, `Rocky-10.1-x86_64-minimal.iso`
+Zum Beispiel `Rocky-10.1-x86_64-minimal.iso`
 
 !!! note "Anmerkung"
 
-    Auf der Website des Rocky-Projekts sind mehrere Spiegelserver aus der ganzen Welt aufgeführt. Wählen Sie das Mirror aus, das Ihnen geografisch am nächsten ist. Die Liste der offiziellen Mirrors finden Sie [hier](https://mirrors.rockylinux.org/mirrormanager/mirrors).
+    Auf der Website des Rocky-Projekts sind mehrere Spiegelserver aus der ganzen Welt aufgeführt. Wählen Sie den „Mirror“ aus, der Ihnen geografisch am nächsten liegt. Die Liste der offiziellen Mirrors finden Sie [hier](https://mirrors.rockylinux.org/mirrormanager/mirrors).
 
 ## ISO-Datei des Installationsprogramms überprüfen
 
@@ -62,7 +62,7 @@ Wenn Sie die Rocky Linux ISO(s) auf einer vorhandenen Linux-Distribution herunte
 !!! tip "Hinweis"
 
     Stellen Sie vor Beginn der Installation sicher, dass das Unified Extensible Firmware Interface (UEFI) oder Basic Input/Output System (BIOS) des Systems richtig konfiguriert ist, um vom richtigen Medium zu booten.
-    Stellen Sie außerdem sicher, dass Sie die empfohlenen [Mindesthardwareanforderungen](minimum_hardware_requirements.md) Hinweise zum Ausführen von Rocky Linux 10 gelesen haben.
+    Stellen Sie außerdem sicher, dass Sie die empfohlenen Hinweise zu den [Mindesthardwareanforderungen](minimum_hardware_requirements.md) zum Ausführen von Rocky Linux 10 gelesen haben.
 
 Sobald das System für den Start vom Medium mit der ISO-Datei eingerichtet ist, können wir mit der Installation beginnen.
 
@@ -72,7 +72,7 @@ Sobald das System für den Start vom Medium mit der ISO-Datei eingerichtet ist, 
 
     ![Splash-Bildschirm der Rocky Linux-Installation](images/installation_10_1_F01.png)
 
-3. Auf dem Begrüßungsbildschirm können Sie mit den Pfeiltasten ++up++ oder ++down++ eine der Optionen auswählen und anschließend die ++enter++ drücken, um die ausgewählte Option auszuführen. Wenn Sie keine Taste drücken, startet das Installationsprogramm einen Countdown, nach dessen Ablauf der Installationsvorgang automatisch die standardmäßig hervorgehobene Option ausführt:
+3. Auf dem Begrüßungsbildschirm können Sie mit den Pfeiltasten ++up++ oder ++down++ eine der Optionen auswählen und anschließend ++enter++ drücken, um die ausgewählte Option auszuführen. Wenn Sie keine Taste drücken, startet das Installationsprogramm einen Countdown, nach dessen Ablauf der Installationsvorgang automatisch die standardmäßig hervorgehobene Option ausführt:
 
     `` `Test this media & install Rocky Linux 10.1` ``
 
@@ -81,7 +81,7 @@ Sobald das System für den Start vom Medium mit der ISO-Datei eingerichtet ist, 
 
 1. Nachdem die Medienprüfung abgeschlossen ist und die Verwendbarkeit des Mediums erfolgreich bestätigt wurde, fährt das Installationsprogramm automatisch mit dem nächsten Bildschirm fort.
 
-2. Wählen Sie die Sprache aus, die Sie zum Installieren dieses Bildschirms verwenden möchten. Für diese Anleitung wählen Sie *English (United States)*. Klicken Sie dann bitte auf ++"continue"++.
+2. Wählen Sie die Sprache aus, die Sie während der Installation dieses Bildschirms verwenden möchten. Für diese Anleitung wählen Sie *English (United States)*. Klicken Sie dann bitte auf ++"continue"++.
 
 ## Installationsübersicht
 
@@ -104,7 +104,7 @@ In diesem Abschnitt werden Elemente angepasst, die sich auf den geografischen St
 
 Im Demosystem dieses Handbuchs akzeptieren wir den Standardwert (*English US*) und nehmen keine Änderungen vor.
 
-Wenn Sie hier jedoch Änderungen vornehmen müssen, klicken Sie im Bildschirm *Installation Summary* auf die Option ++"keyboard"++, um das Tastaturlayout des Systems festzulegen. Über den ++plus++ Button können Sie bei Bedarf weitere Tastaturlayouts hinzufügen und bestellen.
+Wenn Sie hier jedoch Änderungen vornehmen müssen, klicken Sie im Bildschirm *Installation Summary* auf die Option ++"keyboard"++, um das Tastaturlayout des Systems festzulegen. Mithilfe der ++plus++-Schaltfläche können Sie bei Bedarf weitere Tastaturlayouts hinzufügen und anordnen.
 
 Wenn Sie mit diesem Bildschirm fertig sind, klicken Sie auf ++"done"++.
 
@@ -195,7 +195,7 @@ Klicken Sie auf ++"done"++, um zum Hauptbildschirm *Installation Summary* zurüc
 
 !!! warning "Warnhinweis"
 
-    Achten Sie in diesem Abschnitt des Installationsprogramms auf die IP-Adresse des Servers. Wenn Sie keinen physischen oder einfachen Konsole-Zugriff auf das System haben, sind diese Informationen später nützlich, wenn Sie nach Abschluss der Betriebssysteminstallation eine Verbindung zum Server herstellen müssen.
+    Achten Sie in diesem Abschnitt des Installationsprogramms auf die IP-Adresse des Servers. Wenn Sie keinen physischen oder einfachen Konsolenzugriff auf das System haben, sind diese Informationen später nützlich, wenn Sie nach Abschluss der Betriebssysteminstallation eine Verbindung zum Server herstellen müssen.
 
 ### Benutzer-Einstellungen
 
@@ -219,9 +219,9 @@ Benutzer anlegen:
 
 1. Klicken Sie unter *User Settings* auf das Feld *User Creation*, um den Task-Bildschirm *Create User* zu starten. In diesem Task-Bereich können Sie ein privilegiertes (administratives) oder nicht-privilegiertes (nicht-administratives) Benutzerkonto anlegen.
 
-    !!! Vorsicht
+    !!! caution "Vorsicht"
    
-        Auf einem Rocky Linux 10-System ist das Root-Konto standardmäßig deaktiviert. Daher ist es wichtig sicherzustellen, dass ein während der Betriebssysteminstallation erstellte Benutzerkonto über Administratorrechte verfügt. Dieser Benutzer kann für alltägliche Aufgaben auf dem System ohne Berechtigungen verwendet werden und hat außerdem die Möglichkeit, seine Rolle zu erweitern, um bei Bedarf administrative (`Root`-)Funktionen auszuführen.
+        Auf einem Rocky Linux 10-System ist das Root-Konto standardmäßig deaktiviert. Daher ist es wichtig sicherzustellen, dass ein während der Betriebssysteminstallation erstelltes Benutzerkonto über Administratorrechte verfügt. Dieser Benutzer kann für alltägliche Aufgaben auf dem System ohne Berechtigungen verwendet werden und hat außerdem die Möglichkeit, seine Rolle zu erweitern, um bei Bedarf administrative (`Root`-)Funktionen auszuführen.
 
     Wir erstellen einen regulären Benutzer, der bei Bedarf Superuser-Berechtigungen (Administratorrechte) anfordern kann.
 

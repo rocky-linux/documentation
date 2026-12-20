@@ -1,4 +1,6 @@
-# RL10 (Red Quartz) — Configuration Minimum
+RL10 (Red Quartz) –
+Configuration Minimum
+=====================
 
 Rocky Linux 10  est conçu pour une stabilité de niveau entreprise et une compatibilité avec du matériel moderne. Ces spécifications minimum s'appliquent aux **installations minimales de serveur**. Pour les environnements d'interface utilisateur graphique ou de production, des spécifications plus élevées sont recommandées.
 
@@ -117,12 +119,20 @@ Selon les notes de publication officielles de Rocky Linux 10.0, RL10 prend en c
 
 ## 🧩 Notes Supplémentaires
 
-- Always allocate extra storage for logs, package updates, and backups.
+- Prévoyez toujours de l’espace de stockage supplémentaire pour les journaux, les mises à jour de paquets et les sauvegardes.
 - Pour l'infonuagique ou la virtualisation, choisissez des types d'instances qui répondent ou dépassent les spécifications ci-dessus.
 - Les mises à niveau des versions antérieures de Rocky (par exemple, 8 ou 9) vers Rocky 10 ne sont pas prises en charge — **une nouvelle installation est requise**.
 
 ---
 
-**Mise à Jour**: 2025-06-30  
-**Concerne**: Rocky Linux 10 Release Initial
-**Traductions**: <a href="https://crowdin.com/project/rockydocs/activity-stream">2025-09-04 20h15</a>
+<br/>
+<small>
+**Mise à Jour**: 2025-06-30
+<br/>
+**Concerne**: Rocky Linux 10 Release initial
+<br/>
+**Traductions**: [rockydocs](https://crowdin.com/project/rockydocs/fr)
+<br/>
+**Traducteurs**: [Ganna Zhyrnova](https://crowdin.com/profile/anna_zhy/activity), [Serge](https://crowdin.com/profile/serge.croise/activity)  
+</small>
+<br/>
