@@ -11,7 +11,7 @@ tags:
 
 !!! info
 
-    Dies ist ein Fork des ursprünglichen ["Kubernetes the hard way"](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von Kelsey Hightower geschrieben wurde (GitHub: kelseyhightower). Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen wie Rocky Linux ab, das auf der x86_64-Architektur läuft.
+    Dies ist ein Fork des Originals [Kubernetes The Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von [Kelsey Hightower](https://github.com/kelseyhightower) geschrieben wurde. Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen ab, die wie Rocky Linux auf der x86_64-Architektur laufen.
 
 Kubernetes-Komponenten sind zustandslos und speichern den Clusterstatus in [etcd](https://github.com/etcd-io/etcd). In diesem Labor booten Sie einen `etcd`-Cluster mit drei Knoten und konfigurieren ihn für hohe Verfügbarkeit und sicheren Remotezugriff.
 
