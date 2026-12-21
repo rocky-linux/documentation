@@ -21,7 +21,7 @@ Ce tutoriel nécessite quatre (4) machines x86_64 virtuelles ou physiques exécu
 
 | Nom     | Description               | CPU | RAM    | Stockage |
 | ------- | ------------------------- | --- | ------ | -------- |
-| jumpbox | Hôte administratif        | 1   | 512 Mo | 10Go     |
+| jumpbox | Hôte administratif        | 1   | 512 Mo | 10 Go    |
 | server  | Serveur Kubernetes        | 1   | 2 Go   | 20 Go    |
 | node-0  | Nœud Worker de Kubernetes | 1   | 2 Go   | 20 Go    |
 | node-1  | Nœud Worker de Kubernetes | 1   | 2 Go   | 20 Go    |

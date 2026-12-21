@@ -11,7 +11,7 @@ tags:
 
 !!! info
 
-    Dies ist ein Fork des ursprünglichen ["Kubernetes the hard way"](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von Kelsey Hightower geschrieben wurde (GitHub: kelseyhightower). Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen wie Rocky Linux ab, das auf der x86_64-Architektur läuft.
+    Dies ist ein Fork des Originals [Kubernetes The Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von [Kelsey Hightower](https://github.com/kelseyhightower) geschrieben wurde. Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen ab, die wie Rocky Linux auf der x86_64-Architektur laufen.
 
 In diesem Labor richten Sie eine der vier Maschinen als „Jumpbox“ ein. Sie werden diese Maschine verwenden, um in diesem Tutorial Befehle auszuführen. Obwohl zur Gewährleistung der Konsistenz eine dedizierte Maschine verwendet wird, können Sie diese Befehle von nahezu jeder Maschine aus ausführen, einschließlich Ihrer persönlichen Workstation mit macOS oder Linux.
 
@@ -25,17 +25,17 @@ ssh root@jumpbox
 
 Der Einfachheit halber führen Sie alle Befehle als `root`-Benutzer aus, wodurch die Anzahl der zum Einrichten erforderlichen Befehle reduziert wird.
 
-## Installation der Command Line Utilities
+## Installation der CLI-Tools
 
-Sobald Sie sich als `root`-Benutzer bei der `jumpbox`-Maschine angemeldet haben, installieren Sie die Befehlszeilenprogramme, die Sie im Verlauf des Lernprogramms zum Ausführen verschiedener Aufgaben verwenden werden:
+Sobald Sie sich als `root`-Benutzer bei der `jumpbox`-Maschine angemeldet haben, installieren Sie die CLI-Tools, die Sie im Verlauf des Lernprogramms zum Ausführen verschiedener Aufgaben verwenden werden:
 
 ```bash
 sudo dnf -y install wget curl vim openssl git
 ```
 
-## Synchronisation der GitHub-Repository
+## Synchronisation des GitHub-Repository
 
-Jetzt ist es an der Zeit, eine Kopie dieses Tutorials herunterzuladen, das die Konfigurationsdateien und Vorlagen enthält, die Sie zum Erstellen Ihres Kubernetes-Clusters von Grund auf verwenden werden. Klonen Sie das `Kubernetes The Hard Way`-Git-Repository mit dem Befehl `git`:
+Jetzt ist es an der Zeit, eine Kopie dieses Tutorials herunterzuladen, das die Konfigurationsdateien und Vorlagen enthält, die Sie zum Erstellen Ihres Kubernetes-Clusters von Grund auf verwenden werden. Klonen Sie das Repository `kubernetes-the-hard-way` mit dem Befehl `git`:
 
 ```bash
 git clone --depth 1 \
@@ -58,11 +58,11 @@ pwd
 /root/kubernetes-the-hard-way
 ```
 
-## Herunterladen der Binaries
+## Herunterladen der Binärdateien
 
-Hier laden Sie die Binärdateien für die verschiedenen Kubernetes-Komponenten herunter. Speichern Sie diese Binärdateien im Verzeichnis `Downloads` auf der `jumpbox`. Dadurch wird die zum Abschließen dieses Lernprogramms erforderliche Internetbandbreite reduziert, da Sie die Binärdateien nicht für jede Maschine in unserem Kubernetes-Cluster mehrmals herunterladen müssen.
+Hier laden Sie die Binärdateien für die verschiedenen Kubernetes-Komponenten herunter. Speichern Sie diese Binärdateien im Verzeichnis `downloads` auf der `jumpbox`. Dadurch wird die zum Abschließen dieses Lernprogramms erforderliche Internetbandbreite reduziert, da Sie die Binärdateien nicht für jede Maschine in dem Kubernetes-Cluster mehrmals herunterladen müssen.
 
-Die Datei `download.txt` listet die Binärdateien auf, die Sie herunterladen werden. Sie können diese mit dem Befehl `cat` überprüfen:
+Die Datei `downloads.txt` listet die Binärdateien auf, die Sie herunterladen werden. Sie können diese mit dem Befehl `cat` überprüfen:
 
 ```bash
 cat downloads.txt
@@ -123,4 +123,4 @@ Kustomize Version: v5.5.0
 
 An diesem Punkt haben Sie eine `jumpbox` mit allen Befehlszeilentools und Dienstprogrammen eingerichtet, die zum Abschließen der Übungen in diesem Lernprogramm erforderlich sind.
 
-Fortsetzung folgt: [Provisionierung der Computer-Ressourcen](lab3-compute-resources.md)
+Weiter: [Provisionierung der Rechner-Ressourcen](lab3-compute-resources.md)

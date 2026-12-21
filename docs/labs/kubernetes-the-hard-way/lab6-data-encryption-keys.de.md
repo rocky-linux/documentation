@@ -11,7 +11,7 @@ tags:
 
 !!! info
 
-    Dies ist ein Fork des ursprünglichen ["Kubernetes the hard way"](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von Kelsey Hightower geschrieben wurde (GitHub: kelseyhightower). Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen wie Rocky Linux ab, das auf der x86_64-Architektur läuft.
+    Dies ist ein Fork des Originals [Kubernetes The Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von [Kelsey Hightower](https://github.com/kelseyhightower) geschrieben wurde. Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen ab, die wie Rocky Linux auf der x86_64-Architektur laufen.
 
 Kubernetes speichert verschiedene Daten, darunter Clusterstatus, Anwendungskonfigurationen und Secrets. Kubernetes ermöglicht die [Verschlüsselung](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data) ruhender Clusterdaten.
 

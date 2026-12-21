@@ -15,7 +15,7 @@ tags:
 
 !!! info
 
-    Dies ist ein Fork des ursprünglichen ["Kubernetes the hard way"](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von Kelsey Hightower geschrieben wurde (GitHub: kelseyhightower). Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen wie Rocky Linux ab, das auf der x86_64-Architektur läuft.
+    Dies ist ein Fork des Originals [Kubernetes The Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von [Kelsey Hightower](https://github.com/kelseyhightower) geschrieben wurde. Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen ab, die wie Rocky Linux auf der x86_64-Architektur laufen.
 
 In diesem Labor werden Sie zwei Kubernetes-Workerknoten bootstrappen. Sie installieren die folgenden Komponenten: [runc](https://github.com/opencontainers/runc), [Container-Netzwerk-Plugins](https://github.com/containernetworking/cni), [containerd](https://github.com/containerd/containerd), [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) und [kube-proxy](https://kubernetes.io/docs/concepts/cluster-administration/proxies).
 

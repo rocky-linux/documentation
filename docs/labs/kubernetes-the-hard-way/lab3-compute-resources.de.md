@@ -11,11 +11,11 @@ tags:
 
 !!! info
 
-    Dies ist ein Fork des ursprünglichen ["Kubernetes the hard way"](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von Kelsey Hightower geschrieben wurde (GitHub: kelseyhightower). Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen wie Rocky Linux ab, das auf der x86_64-Architektur läuft.
+    Dies ist ein Fork des Originals [Kubernetes The Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von [Kelsey Hightower](https://github.com/kelseyhightower) geschrieben wurde. Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen ab, die wie Rocky Linux auf der x86_64-Architektur laufen.
 
 Kubernetes erfordert eine Reihe von Maschinen zum Hosten der Kubernetes-Steuerebene und der Worker-Knoten, auf denen die Container letztendlich ausgeführt werden. In diesem Labor stellen Sie die zum Einrichten eines Kubernetes-Clusters erforderlichen Maschinen bereit.
 
-## Maschinen-Datenbank
+## Maschinendatenbank
 
 In diesem Lernprogramm wird eine Textdatei genutzt, die als Maschinendatenbank dient, um die verschiedenen Maschinenattribute zu speichern, die Sie beim Einrichten der Kubernetes-Steuerebene und der Worker-Knoten verwenden. Das folgende Schema stellt Einträge in der Maschinendatenbank dar, ein Eintrag pro Zeile:
 
@@ -25,7 +25,7 @@ IPV4_ADDRESS FQDN HOSTNAME POD_SUBNET
 
 Jede Spalte entspricht einer Maschinen-IP-Adresse `IPV4_ADDRESS`, einem vollqualifizierten Domänennamen `FQDN`, einem Hostnamen `HOSTNAME` und dem IP-Subnetz `POD_SUBNET`. Kubernetes weist pro `Pod` eine IP-Adresse zu und `POD_SUBNET` stellt den eindeutigen IP-Adressbereich dar, der jeder Maschine im Cluster hierfür zugewiesen wird.
 
-Hier ist ein Beispiel für eine Maschinendatenbank, die der Datenbank ähnelt, die zum Erstellen dieses Tutorials verwendet wurde. Bitte werfen Sie einen Blick auf die versteckten IP -Adressen. Sie können Ihren Maschinen jede beliebige IP-Adresse zuweisen, sofern diese untereinander und über die `jumpbox` erreichbar sind.
+Hier ist ein Beispiel für eine Maschinendatenbank, die der Datenbank ähnelt, die zum Erstellen dieses Tutorials verwendet wurde. Beachten Sie die unkenntlich gemachten IP-Adressen. Sie können Ihren Maschinen jede beliebige IP-Adresse zuweisen, sofern diese untereinander und über die `jumpbox` erreichbar sind.
 
 ```bash
 cat machines.txt
@@ -43,7 +43,7 @@ Jetzt sind Sie an der Reihe, eine `machines.txt`-Datei mit den Details zu den dr
 
 Sie verwenden SSH, um die Maschinen im Cluster zu konfigurieren. Stellen Sie sicher, dass Sie über SSH-Zugriff als `root` auf alle in Ihrer Maschinendatenbank aufgeführten Maschinen verfügen. Möglicherweise müssen Sie den Root-SSH-Zugriff auf jedem Knoten aktivieren, indem Sie die Datei `sshd_config` aktualisieren und den SSH-Server neu starten.
 
-### Aktivierung vom Root-SSH-Zugriff
+### Aktivierung des Root-SSH-Zugriff
 
 Sie können diesen Abschnitt überspringen, wenn Sie für jeden Ihrer Computer über SSH-Zugriff als `root` verfügen.
 
@@ -63,7 +63,7 @@ sed -i \
   /etc/ssh/sshd_config
 ```
 
-Starten Sie den SSH-Server `sshd` neu, um die aktualisierte Konfigurationsdatei abzurufen:
+Starten Sie den SSH-Server `sshd` neu, um die aktualisierte Konfigurationsdatei zu übernehmen:
 
 ```bash
 systemctl restart sshd
@@ -79,7 +79,7 @@ Generieren Sie einen neuen SSH-Schlüssel:
 ssh-keygen
 ```
 
-Drücken Sie ++enter++, um alle Standardwerte für die Eingabeaufforderungen hier zu akzeptieren:
+Drücken Sie ++enter++, um alle Standardwerte für die Eingabeaufforderungen zu akzeptieren:
 
 ```text
 Generating public/private rsa key pair.
@@ -114,7 +114,7 @@ x86_64 GNU/Linux
 
 ## Hostnamen
 
-In diesem Abschnitt weisen Sie den Maschinen `server`, `node-0` und `node-1` Hostnamen zu. Sie verwenden den Hostnamen, wenn Sie Befehle von der `jumpbox` an die einzelnen Maschinen ausführen. Auch innerhalb des Clusters spielt der Hostname eine große Rolle. Anstatt dass Kubernetes-Clients eine IP-Adresse verwenden, um Befehle an den Kubernetes-API-Server zu senden, verwenden diese Clients stattdessen den Hostnamen `server`. Hostnamen werden auch von jeder Arbeitsmaschine, `node-0` und `node-1`, bei der Registrierung bei einem bestimmten Kubernetes-Cluster verwendet.
+In diesem Abschnitt weisen Sie den Maschinen `server`, `node-0` und `node-1` Hostnamen zu. Sie verwenden den Hostnamen, wenn Sie Befehle von der `jumpbox` auf den einzelnen Maschinen ausführen. Auch innerhalb des Clusters spielt der Hostname eine große Rolle. Anstatt dass Kubernetes-Clients eine IP-Adresse verwenden, um Befehle an den Kubernetes-API-Server zu senden, verwenden diese Clients den Hostnamen `server`. Hostnamen werden auch von jeder Arbeitsmaschine, `node-0` und `node-1`, bei der Registrierung bei einem bestimmten Kubernetes-Cluster verwendet.
 
 Um den Hostnamen für jede Maschine zu konfigurieren, führen Sie die folgenden Befehle auf der `jumpbox` aus.
 
@@ -163,7 +163,7 @@ while read IP FQDN HOST SUBNET; do
 done < machines.txt
 ```
 
-Review the host entries in the `hosts` file:
+Überprüfen Sie die Host-Einträge in der Datei `hosts`:
 
 ```bash
 cat hosts
@@ -179,7 +179,7 @@ XXX.XXX.XXX.XXX node-1.kubernetes.local node-1
 
 ## Hinzufügen von `/etc/hosts`-Einträgen zu einem lokalen Computer
 
-In diesem Abschnitt hängen Sie die DNS-Einträge aus der Datei `hosts` an die lokale Datei `/etc/hosts` auf Ihrem `jumpbox`-Computer an.
+In diesem Abschnitt hängen Sie die Hosts-Einträge aus der Datei `hosts` an die lokale Datei `/etc/hosts` auf Ihrem `jumpbox`-Computer an.
 
 Hängen Sie die DNS-Einträge von `hosts` an `/etc/hosts` an:
 
@@ -231,6 +231,6 @@ while read IP FQDN HOST SUBNET; do
 done < machines.txt
 ```
 
-Sie können Hostnamen verwenden, wenn Sie von Ihrer `jumpbox`-Maschine oder einer der drei Maschinen im Kubernetes-Cluster eine Verbindung zu Maschinen herstellen. Anstatt IP-Adressen zu verwenden, können Sie jetzt eine Verbindung zu Maschinen herstellen, indem Sie einen Hostnamen wie `server`, `node-0` oder `node-1` verwenden.
+Sie können Hostnamen verwenden, wenn Sie von Ihrer „Jumpbox“ oder von einer der drei Maschinen im Kubernetes-Cluster aus eine Verbindung zu anderen Rechnern herstellen. Anstatt IP-Adressen zu verwenden, können Sie jetzt eine Verbindung zu Maschinen herstellen, indem Sie einen Hostnamen wie `server`, `node-0` oder `node-1` verwenden.
 
-Weiter mit: [Bereitstellung einer CA und Generieren von TLS-Zertifikaten](lab4-certificate-authority.md)
+Weiter: [Bereitstellung einer CA und Generieren von TLS-Zertifikaten](lab4-certificate-authority.md)
