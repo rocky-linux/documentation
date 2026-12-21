@@ -75,7 +75,7 @@ rockyget sed
 
 The first time rockyget is run, it will automatically create a directory structure that roughly mimics the repository structure of Rocky's build servers. For example the `~/rocky/rpms` folder will be automaically created.
 
-For our current sed example, its sources will be stored under the following sample folder hierchy:
+For our current sed example, its sources will be stored under the following sample folder hierarchy:
 
 ```bash
 ~rocky/rpms/sed/

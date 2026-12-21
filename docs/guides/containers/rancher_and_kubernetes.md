@@ -124,7 +124,7 @@ Take your time to discover the various options available before launching cluste
 
 Once the cluster has been created, go to the Registration tab to add our servers:
 
-![registring hosts](img/rancher_hosts_registration.png)
+![registering hosts](img/rancher_hosts_registration.png)
 
 First, select the various roles of the node you are adding and copy the necessary command line. If your cluster uses a self-signed certificate, check the appropriate box.
 

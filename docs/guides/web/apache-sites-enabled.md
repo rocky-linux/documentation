@@ -85,7 +85,7 @@ sudo vi /etc/httpd/conf.d/01_sites-enabled.conf
 Then add a single line to the file that ensures the loading of your `sites-enabled` configuration files:
 
 ```bash
-Inculde /etc/httpd/sites-enabled
+Include /etc/httpd/sites-enabled
 ```
 
 Your actual configuration files will be in `/etc/httpd/sites-available` and you will symbolically link them in `/etc/httpd/sites-enabled`.

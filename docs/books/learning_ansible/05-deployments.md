@@ -335,7 +335,7 @@ var/www/site
 Please note:
 
 * `ansistrano` kept the 4 last releases,
-* the `current` link linked now to the lastest release
+* the `current` link linked now to the latest release
 
 ### Limit the number of releases
 

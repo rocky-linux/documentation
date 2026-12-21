@@ -402,11 +402,11 @@ firewall --enabled
 services --enabled="NetworkManager,sshd,chronyd"
 # System timezone
 timezone Europe/Paris --isUtc
-# System booloader configuration
+# System bootloader configuration
 bootloader --location=mbr --boot-drive=sda
 # Partition clearing information
 clearpart --all --initlabel --drives=sda
-# Disk partitionning information
+# Disk partitioning information
 part /boot --fstype="xfs" --ondisk=sda --size=512
 part pv.01 --fstype="lvmpv" --ondisk=sda --grow
 volgroup vg_root --pesize=4096 pv.01
@@ -513,11 +513,11 @@ rootpw mysecurepassword
 Here is the selected partition scheme. Much more complex things can be done. You can define a partition scheme that suits your needs, adapting it to the disk space defined in Packer, and which respects the security rules defined for your environment (dedicated partition for `/tmp`, etc.):
 
 ```bash
-# System booloader configuration
+# System bootloader configuration
 bootloader --location=mbr --boot-drive=sda
 # Partition clearing information
 clearpart --all --initlabel --drives=sda
-# Disk partitionning information
+# Disk partitioning information
 part /boot --fstype="xfs" --ondisk=sda --size=512
 part pv.01 --fstype="lvmpv" --ondisk=sda --grow
 volgroup vg_root --pesize=4096 pv.01
@@ -604,7 +604,7 @@ echo "Installing cloud-init..."
 dnf -y install cloud-init
 
 # see https://bugs.launchpad.net/cloud-init/+bug/1712680
-# and "URL to knowlege base article"
+# and "URL to knowledge base article"
 # Virtual Machine customized with cloud-init is set to DHCP after reboot
 echo "manual_cache_clean: True " > /etc/cloud/cloud.cfg.d/99-manual.cfg
 
