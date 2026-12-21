@@ -398,7 +398,7 @@ Add this code to the file:
         # The root user owns all directories except the chroot, which is owned by the sftpuser
         # when connecting, you will end up one directory down, and you must actually change to the html directory
         # With a graphical SFTP client, this will be visible to you, you just need to double-click on the html 
-        # directory before attmpting to drop in files.
+        # directory before attempting to drop in files.
         chmod 755 $dompath
         chmod 755 $dompath$dom
         chmod 755 $dompath$dom/html

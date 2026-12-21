@@ -215,7 +215,7 @@ If you want an unrestrictive exit policy, by only blocking SMTP traffic, this ca
 ExitPolicy reject *:25
 ExitPolicy reject *:465
 ExitPolicy reject *:587
-ExitPolicy accpet *:*
+ExitPolicy accept *:*
 ```
 
 These values imply that

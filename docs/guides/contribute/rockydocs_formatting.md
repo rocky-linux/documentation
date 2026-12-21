@@ -275,7 +275,7 @@ And here is how that looks as raw text:
 
 !!! tip "Numbering the numbered list does not necessarily correspond to the actual number displayed."
 
-    When including a numbered (ordered) list, the natural inclination of the author is to number them in sequence, but Markdown actually handles this task itself, and therefor numbering in sequence has no effect on the actual number shown. What matters is the formattting (spaces, indentation, and so on). As an example, these two lists are very similar:
+    When including a numbered (ordered) list, the natural inclination of the author is to number them in sequence, but Markdown actually handles this task itself, and therefore numbering in sequence has no effect on the actual number shown. What matters is the formatting (spaces, indentation, and so on). As an example, these two lists are very similar:
 
     ```text
     1. This is item 1

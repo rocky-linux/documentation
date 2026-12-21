@@ -288,7 +288,7 @@ If you are using Nginx as a reverse proxy, you may need to change the new config
 
 !!! note
 
-    Replace occurences with "your-server-hostname" in these examples, with the actual domain name or hostname.
+    Replace occurrences with "your-server-hostname" in these examples, with the actual domain name or hostname.
 
 The beauty of installing *certbot* is that the Let's Encrypt certificate will be automatically renewed. You need not create a process to do this. You *do* need to test the renewal with:
 
