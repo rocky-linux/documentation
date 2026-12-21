@@ -1295,6 +1295,15 @@
       "contributions": [
         "content"
       ]
+    },
+    {
+      "login": "israrali-dev",
+      "name": "Israr Ali",
+      "avatar_url": "https://avatars.githubusercontent.com/u/250826552?v=4",
+      "profile": "https://github.com/israrali-dev",
+      "contributions": [
+        "content"
+      ]
     }
   ],
   "contributorsPerLine": 7,
