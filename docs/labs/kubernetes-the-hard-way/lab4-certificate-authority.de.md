@@ -15,17 +15,17 @@ tags:
 
 In diesem Labor stellen wir eine [PKI-Infrastruktur](https://en.wikipedia.org/wiki/Public_key_infrastructure) mit OpenSSL bereit, um eine Zertifizierungsstelle zu betreiben und TLS-Zertifikate für die folgenden Komponenten zu generieren:
 
-- kube-apiserver
+- kube-api-server
 - kube-controller-manager
 - kube-scheduler
 - kubelet
 - kube-proxy
 
-Führen Sie Befehle in diesem Abschnitt aus der `jumpbox` aus.
+Führen Sie Befehle in diesem Abschnitt von der `jumpbox` aus.
 
 ## Zertifizierungsstelle
 
-In diesem Abschnitt stellen Sie eine Zertifizierungsstelle bereit, die Sie zum Generieren zusätzlicher TLS-Zertifikate für die anderen Kubernetes-Komponenten verwenden. Das Einrichten einer Zertifizierungsstelle und das Generieren von Zertifikaten mit `openssl` kann zeitaufwändig sein, insbesondere wenn Sie dies zum ersten Mal tun. Um dieses Labor zu optimieren, muss eine `OpenSSL`-Konfigurationsdatei, `ca.conf`, eingefügt werden, die alle Details definiert, die zum Generieren von Zertifikaten für jede Kubernetes-Komponente erforderlich sind.
+In diesem Abschnitt stellen Sie eine Zertifizierungsstelle bereit, die Sie zum Generieren zusätzlicher TLS-Zertifikate für die anderen Kubernetes-Komponenten verwenden. Das Einrichten einer Zertifizierungsstelle und das Generieren von Zertifikaten mit `openssl` kann zeitaufwändig sein, insbesondere wenn Sie dies zum ersten Mal tun. Um diesen Lab-Aufbau zu vereinfachen, muss eine `openssl`-Konfigurationsdatei namens `ca.conf` eingebunden werden. Diese Datei enthält alle erforderlichen Angaben zur Erstellung von Zertifikaten für die einzelnen Kubernetes-Komponenten.
 
 Nehmen Sie sich einen Moment Zeit, um die Konfigurationsdatei `ca.conf` zu überprüfen:
 
@@ -35,7 +35,7 @@ cat ca.conf
 
 Um dieses Lernprogramm abzuschließen, müssen Sie nicht alles in der Datei `ca.conf` verstehen. Dennoch sollten Sie es als Ausgangspunkt für das Erlernen von `openssl` und der Konfiguration betrachten, die für die Verwaltung von Zertifikaten auf hoher Ebene erforderlich ist.
 
-Jede Zertifizierungsstelle beginnt mit einem privaten Schlüssel und einem Stammzertifikat. In diesem Abschnitt erstellen Sie eine selbst-signierte Zertifizierungsstelle. Dies ist zwar alles, was Sie für dieses Tutorial benötigen, in einer realen Produktionsumgebung sollten Sie dies jedoch nicht in Betracht ziehen.
+Jede Zertifizierungsstelle beginnt mit einem privaten Schlüssel und einem Stammzertifikat. In diesem Abschnitt erstellen Sie eine selbstsignierte Zertifizierungsstelle. Dies ist zwar alles, was Sie für dieses Tutorial benötigen, in einer realen Produktionsumgebung sollten Sie dies jedoch nicht in Betracht ziehen.
 
 Generieren Sie die CA-Konfigurationsdatei, das Zertifikat und den privaten Schlüssel:
 
@@ -92,7 +92,7 @@ for i in ${certs[*]}; do
 done
 ```
 
-Die Ergebnisse des obigen Befehls generieren einen privaten Schlüssel, eine Zertifikatsanforderung und ein signiertes SSL-Zertifikat für jede Kubernetes-Komponente. Mit dem folgenden Befehl können Sie die generierten Dateien auflisten:
+Der obige Befehl generiert für jede Kubernetes-Komponente einen privaten Schlüssel, eine Zertifikatsanforderung sowie ein signiertes SSL-Zertifikat. Mit dem folgenden Befehl können Sie die generierten Dateien auflisten:
 
 ```bash
 ls -1 *.crt *.key *.csr
@@ -100,7 +100,7 @@ ls -1 *.crt *.key *.csr
 
 ## Verteilen der Client- und Serverzertifikate
 
-In diesem Abschnitt kopieren Sie die verschiedenen Zertifikate mithilfe eines Pfads auf jede Maschine, in dem jede Kubernetes-Komponente nach ihrem Zertifikatspaar sucht. In einer realen Umgebung würden Sie diese Zertifikate als eine Reihe vertraulicher Geheimnisse behandeln, da Kubernetes diese Komponenten als Anmeldeinformationen zur gegenseitigen Authentifizierung verwendet.
+In diesem Abschnitt kopieren Sie die verschiedenen Zertifikate auf jeden Rechner – und zwar in einen Pfad, in dem die jeweiligen Kubernetes-Komponenten nach ihrem Zertifikatspaar sucht. In einer realen Umgebung würden Sie diese Zertifikate als eine Reihe vertraulicher Geheimnisse behandeln, da Kubernetes diese Komponenten als Anmeldeinformationen zur gegenseitigen Authentifizierung verwendet.
 
 Kopieren Sie die entsprechenden Zertifikate und privaten Schlüssel auf die Maschinen `node-0` und `node-1`:
 
