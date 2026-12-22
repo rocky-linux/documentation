@@ -13,7 +13,7 @@ tags:
 
     Dies ist ein Fork des Originals [Kubernetes The Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way), das ursprünglich von [Kelsey Hightower](https://github.com/kelseyhightower) geschrieben wurde. Im Gegensatz zum Original, das auf Debian-ähnlichen Distributionen für die ARM64-Architektur basiert, zielt dieser Fork auf Enterprise-Linux-Distributionen ab, die wie Rocky Linux auf der x86_64-Architektur laufen.
 
-In diesem Labor generieren Sie [Kubernetes-Client-Konfigurationsdateien](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/), die normalerweise als `kubeconfigs` bezeichnet werden. Diese Dateien konfigurieren Kubernetes-Clients für die Verbindung mit Kubernetes-API-Servern und die Authentifizierung bei diesen.
+In diesem Labor generieren Sie [Kubernetes-Client-Konfigurationsdateien](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/), die normalerweise als `kubeconfigs` bezeichnet werden. Diese Dateien konfigurieren Kubernetes-Clients so, dass sie sich mit Kubernetes-API-Servern verbinden und dort authentifizieren können.
 
 ## Client-Authentifizierungskonfigurationen
 
@@ -90,7 +90,7 @@ Ergebnisse:
 kube-proxy.kubeconfig
 ```
 
-### Die Kubernetes-Konfigurationsdatei `kube-controller-manager`
+### Die `kube-controller-manager` Kubernetes-Konfigurationsdatei
 
 Generieren Sie eine Kubeconfig-Datei für den Dienst `kube-controller-manager`:
 
@@ -122,7 +122,7 @@ Ergebnisse:
 kube-controller-manager.kubeconfig
 ```
 
-### Die Kubernetes-Konfigurationsdatei `kube-scheduler`
+### Die `kube-scheduler` Kubernetes-Konfigurationsdatei
 
 Generieren Sie eine Kubeconfig-Datei für den Dienst `kube-scheduler`:
 
@@ -154,7 +154,7 @@ Ergebnisse:
 kube-scheduler.kubeconfig
 ```
 
-### Die Kubernetes-Konfigurationsdatei des Administrators
+### Die `admin` Kubernetes-Konfigurationsdatei
 
 Generieren Sie eine Kubeconfig-Datei für den Benutzer `admin`:
 
@@ -211,4 +211,4 @@ scp admin.kubeconfig \
   root@server:~/
 ```
 
-Fortsetzung folgt: [Konfiguration der Datenverschlüsselung]ä(lab6-data-encryption-keys.md)
+Fortsetzung folgt: [Konfiguration der Datenverschlüsselung](lab6-data-encryption-keys.md)
