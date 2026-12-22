@@ -7,7 +7,7 @@ tested_with: 9.3
 tags:
   - rancher
   - kubernetes
-  - podman
+  - containers
   - docker
 ---
 
@@ -33,7 +33,7 @@ Rancher는 클라우드 제공업체가 관리하는 Kubernetes 클러스터를 
 
 서버에 Docker가 설치되어 있다면, Rancher를 설치하는 것은 매우 쉽습니다.
 
-Docker 설치 방법은 [여기에서](https://docs.rockylinux.org/gemstones/docker/) 찾을 수 있습니다.
+You can find the Docker installation [here in gemstones](https://docs.rockylinux.org/gemstones/containers/docker/).
 
 Rocky 9에서 실행하려면 Rancher에 modules/
 /run//run/ 이 필요합니다.
@@ -60,11 +60,9 @@ docker run -d --name=rancher --privileged --restart=unless-stopped -p 80:80 -p 4
 
 !!! 노트
 
-```
-궁금하다면 새 컨테이너의 로그를 확인해 보세요. 단일 노드를 가진 K3s 클러스터가 방금 생성되었다는 것을 알 수 있습니다! 이것이 Rancher가 스탠드얼론 버전에서 작동하는 방식입니다.
-
-![k3s local cluster](img/rancher_k3s_local_cluster.png)
-```
+    궁금하다면 새 컨테이너의 로그를 확인해 보세요. 단일 노드를 가진 K3s 클러스터가 방금 생성되었다는 것을 알 수 있습니다! 이것이 Rancher가 스탠드얼론 버전에서 작동하는 방식입니다.
+    
+    ![k3s local cluster](img/rancher_k3s_local_cluster.png)
 
 Rancher가 443 포트에서 수신하므로 방화벽을 열어 외부에서 접근할 수 있도록 합니다:
 
@@ -87,15 +85,13 @@ docker logs rancher  2>&1 | grep "Bootstrap Password:"
 
 !!! 노트
 
-```
-이 솔루션은 결코 생산 준비가 된 것이 아닙니다. 시스템이 고가용성을 보장받아야 하지만, 시작하기에는 좋습니다. 최적의 HA를 위해 기존 K8s 클러스터에 Rancher를 배포하는 것을 고려하세요.
-```
+    이 솔루션은 결코 생산 준비가 된 것이 아닙니다. 시스템이 고가용성을 보장받아야 하지만, 시작하기에는 좋습니다. 최적의 HA를 위해 기존 K8s 클러스터에 Rancher를 배포하는 것을 고려하세요.
 
 ## Rocky Linux 9 서버에서의 Kubernetes
 
 Rancher는 Kubernetes의 도커 기반 버전인 RKE(Rancher Kubernetes Engine)을 제공합니다.
 
-필요한 것은 여러 대의 Rocky Linux 서버와 그 위에 설치된 [Docker 엔진](https://docs.rockylinux.org/gemstones/docker/)뿐입니다.
+All you need is several Rocky Linux servers and the [Docker engine](https://docs.rockylinux.org/gemstones/containers/docker/) installed on them.
 
 Kubernetes의 요구 사항 중 하나가 마스터 노드의 수가 홀수(예: 1 또는 3)여야 한다는 것을 잊지 마세요. 우리의 테스트를 위해, 3개의 마스터 노드와 오직 워커 역할만 있는 2개의 추가 노드로 시작합니다.
 
