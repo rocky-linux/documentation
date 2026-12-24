@@ -106,3 +106,21 @@ Les versions actuelles des logiciels adoptent principalement deux conventions de
     - **YYYY.M.D** -
       L’année, le mois et le jour correspondant à la date souhaitée. Les dates comportant moins de deux chiffres sont généralement complétées par un zéro initial, par exemple `2026.01.14`.
     - **YYYY.M.D-modifier.N‌** - par exemple `2026.5.4-alpha.2`
+
+        <br/>
+        <br/>
+        <br/>
+        <small>
+        <br/>
+        **🌐 Traductions**:
+        [rockydocs](https://crowdin.com/project/rockydocs/fr)
+        <br/>
+        **🌍 Traducteurs**:
+        [Ganna Zhyrnova](https://crowdin.com/profile/anna_zhy/activity),
+        [ambaradan](https://crowdin.com/profile/ambaradan/activity),
+        [Enrico Billi](https://crowdin.com/profile/enrico.billi/activity),
+        [tianci li](https://crowdin.com/profile/jimcat8/activity),
+        [Serge](https://crowdin.com/profile/serge.croise/activity)
+        <br/>
+        </small>.
+        <br/>
