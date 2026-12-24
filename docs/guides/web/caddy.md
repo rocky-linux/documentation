@@ -221,7 +221,9 @@ Your PHP-enabled server block will look like this:
 example.com {
     root * /usr/share/caddy/example.com
     file_server
-    php_fastcgi 127.0.0.1:9000
+    php_fastcgi 127.0.0.1:9000 {
+        try_files {path} {path}/index.php {path}/index.html index.php
+    }
 }
 ```
 
