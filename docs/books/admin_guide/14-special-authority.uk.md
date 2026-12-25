@@ -569,7 +569,7 @@ qwer-tom
 jim
 
 Shell > touch /tmp/diri/file2
-touch: settng time of '/tmp/diri/file2': No such file or directory
+touch: setting time of '/tmp/diri/file2': No such file or directory
 ```
 
 Видаліть атрибут i з наведеного вище прикладу:
