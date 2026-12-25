@@ -6,6 +6,7 @@ Bitte beachten Sie, dass die Zusammenführung der öffentlich zugänglichen Doku
 <small>
 <br/>
 **🌐 Übersetzungen**:
+[crowdin](https://crowdin.com/project/rockydocs),
 [rockydocs](https://crowdin.com/project/rockydocs/de)
 <br/>
 **🌍 Übersetzer**:
