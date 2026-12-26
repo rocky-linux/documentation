@@ -1,5 +1,5 @@
 ---
-title: Aperçu de Git
+title: Introduction de Git
 author: tianci li
 contributors: Steven Spencer, Ganna Zhyrnova, Serge
 update: 2026-11-26
@@ -37,9 +37,9 @@ La définition officielle de Git est la suivante :
 
 En plus de [Git](https://git-scm.com/), il existe également d'autres systèmes de contrôle de version tels que [SVN](https://subversion.apache.org/) et [CVS](https://cvs.nongnu.org/).
 
-## Klassifikation von Versionskontrollsystemen
+## Classification des systèmes de contrôle de version
 
-1. **Lokale Versionskontrolle** – Speichert die historischen Versionen von Dateien direkt auf der lokalen Festplatte des Computers und protokolliert die Aktualisierungen durch Schnappschüsse oder Patchdateien. Diese Versionskontrolle unterstützt keine Zusammenarbeit im Team über verschiedene Geräte hinweg und eignet sich besser für Einzelpersonen. Ein typisches Beispiel ist
+1. **Gestion de version locale** – Stocke les versions historiques des fichiers sur le disque dur de l'ordinateur local et enregistre les mises à jour des fichiers sous forme d'instantanés ou de fichiers correctifs. Ce système de contrôle de version ne prend pas en charge la collaboration entre plusieurs personnes sur différents appareils. Il est mieux adapté aux utilisateurs individuels. Un représentant typique est le système
    [RCS](https://www.gnu.org/software/rcs/).
 2. **Zentralisierte Versionskontrolle (C/S)** – Speichert alle Versionshistorie einheitlich auf dem zentralen Server, während die Benutzer lokal nur eine synchronisierte Kopie der aktuellsten Dateiversion behalten. Pour soumettre des mises à jour et consulter les versions antérieures, l’utilisateur doit disposer d’une connexion Internet. Si le serveur central tombe en panne, toutes les données seront perdues ; il s’agit d’un point de défaillance critique. Un représentant typique est SVN.
 3. **Contrôle de version distribué** – Chaque utilisateur synchronise localement l’historique complet des versions du projet, ce qui permet de soumettre des modifications hors ligne et de consulter l’historique intégral sans avoir besoin d’une connexion Internet. Un représentant typique est Git.
@@ -48,19 +48,21 @@ En plus de [Git](https://git-scm.com/), il existe également d'autres systèmes 
 
 Si vous connaissez l’histoire de la naissance de GNU/Linux, vous devriez connaître la chronologie de ces événements marquants :
 
-> 1982 : Le système UNIX d’AT&T est devenu une version commerciale qui, en plus d’être payante, ne permettait ni la distribution ni la reproduction gratuites.
-> 1987 : Influencés par BSD, de nombreux experts amateurs ont mis au point leurs propres versions de systèmes de type UNIX. Pour enseigner le cours sur les systèmes d’exploitation, le professeur **Andrew S. Tanenbaum**, d’une université néerlandaise, a mis au point MINIX (une version simplifiée d’UNIX, fondée sur la 7e édition d’UNIX, qui était alors en vigueur), permettant ainsi aux étudiants de consulter et d’obtenir le code source complet du système d’exploitation.
-> 1991 : Un étudiant nommé Linus Torvalds, de l’Université d’Helsinki en Finlande, se spécialisait en informatique et étudiait le système d’exploitation [MINIX](http://www.minix3.org/) à l’époque. Later, Linus and some enthusiasts took the MINIX operating system as a template, used tools such as Bash and GCC, combined them with patches from Linus himself and other contributors, developed a version of the Linux kernel, and made it available on the Internet for people to learn, download, and improve. En septembre de la même année, la version 0.01 du noyau Linux a été publiée sur [le serveur FTP de FUNET](https://ftp.funet.fi/), avec 10 239 lignes de code. FUNET signifie Finnish University and Research Network. En octobre de la même année, la version 0.02 a été publiée. En décembre de la même année, la version 0.11 a été publiée.
-> Février 1992 : La version 0.12 du noyau Linux est publiée et distribuée sous la licence libre GPL. La version précédente du noyau Linux ne permettait pas la redistribution commerciale.
-> 14 mars 1994 : Publication de la version 1.0.0 du noyau Linux
+> 1982 : Le système UNIX d’AT&T est devenu une version commerciale qui, en plus d’être payante, ne permettait ni la distribution ni la reproduction gratuites. <br/>
+> 1987 : Influencés par BSD, de nombreux experts amateurs ont mis au point leurs propres versions de systèmes de type UNIX. <br/> Pour enseigner le cours sur les systèmes d’exploitation, le professeur **Andrew S. Tanenbaum**, d’une université néerlandaise, a mis au point MINIX (une version simplifiée d’UNIX, fondée sur la 7e édition d’UNIX, qui était alors en vigueur), permettant ainsi aux étudiants de consulter et d’obtenir le code source complet du système d’exploitation. <br/>
+> 1991 : Un étudiant nommé Linus Torvalds, de l’Université d’Helsinki en Finlande, se spécialisait en informatique et étudiait le système d’exploitation [MINIX](http://www.minix3.org/) à l’époque. <br/> Plus tard, Linus et quelques passionnés ont pris le système d’exploitation MINIX comme modèle. Ils ont utilisé des outils tels que Bash et GCC, les ont combinés avec des correctifs provenant de Linus lui-même et d’autres contributeurs. Ils ont développé une version du noyau Linux et l’ont rendue accessible sur Internet pour permettre aux gens de l’étudier, de la télécharger et de l’améliorer. <br/> En septembre de la même année, la version 0.01 du noyau Linux a été publiée sur [le serveur FTP de FUNET](https://ftp.funet.fi/), avec 10 239 lignes de code. <br/> FUNET signifie Finnish University and Research Network. En octobre de la même année, la version 0.02 a été publiée. En décembre de la même année, la version 0.11 a été publiée. <br/>
+> Février 1992 : La version 0.12 du noyau Linux est publiée et distribuée sous la licence libre GPL. La version précédente du noyau Linux ne permettait pas la redistribution commerciale. <br/>
+> 14 mars 1994 : Publication de la version 1.0.0 du noyau Linux. <br/>
 
-Linus publié le noyau Linux en open source, et de nombreux passionnés de logiciels libres à travers le monde y ont participé. Avant 2002, tout en assurant la maintenance du noyau Linux, Linus consacrait beaucoup de temps à des tâches fastidieuses, comme la soumission de correctifs et la sauvegarde d’archives.
+<br/>
+Linus a publié le noyau Linux en Open Source, et de nombreux passionnés de logiciels libres à travers le monde y ont participé.
+<br/> Avant 2002, tout en assurant la maintenance du noyau Linux, Linus consacrait beaucoup de temps à des tâches fastidieuses, comme la soumission de correctifs et la sauvegarde d’archives.
 
 En 2002, alors que la taille du code du noyau Linux augmentait de façon significative, sa maintenance est devenue de plus en plus difficile. L’ensemble de l’équipe de projet a donc adopté un système de contrôle de version distribué propriétaire, [BitKeeper](https://www.bitkeeper.org/), pour gérer et maintenir le code.
 
 De nombreux experts techniques de la communauté du logiciel libre se préparaient à étudier et à décortiquer BitKeeper, notamment le programmeur australien **Andrew Tridgwell**, créateur de Samba.
 
-En 2005, l’entreprise commerciale BitMover, qui a développé BitKeeper, a mis fin à son partenariat avec la communauté du noyau Linux — un projet à code source ouvert — et a révoqué le droit de cette communauté d’utiliser BitKeeper gratuitement. La raison est que des experts de la communauté ont découvert un comportement anormal du logiciel.
+En 2005, l’entreprise commerciale BitMover, qui a développé BitKeeper, a mis fin à son partenariat avec la communauté du noyau Linux — un projet à code source ouvert — et a révoqué le droit de cette communauté d’utiliser BitKeeper gratuitement. La raison était que des experts ont cru avoir identifié un comportement de piratage ou de rétro-ingénierie.
 
 Comme ils ne pouvaient plus utiliser BitKeeper, et que la maintenance du noyau Linux devait se poursuivre, Linus a développé un prototype fonctionnel Git en langage C en environ deux semaines. Linus a passé un mois à gérer le code source du noyau Linux avec Git.
 
@@ -100,7 +102,7 @@ Les versions actuelles des logiciels adoptent principalement deux conventions de
 
   Pour plus d’information, [consultez le site officiel](https://semver.org/).
 
-- **CalVer (versionnage par calendrier)** – c'est une ne convention de nommage des versions axée sur le calendrier de publication du projet. Les formats les plus populaires sont les suivants :
+- **CalVer (versionnage par calendrier)** – c'est une convention de nommage des versions axée sur le calendrier de publication du projet. <br/> Les formats les plus populaires sont les suivants :
 
     - **YYYY.MINOR.MICRO** – « YYYY » représente une année à quatre chiffres, tandis que « MINOR » et « MICRO » commencent à 0 et augmentent chaque année. Par exemple, `2026.0.0`
     - **YYYY.M.D** -
