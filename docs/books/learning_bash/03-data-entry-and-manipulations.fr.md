@@ -102,7 +102,7 @@ Exemple d'utilisation de la commande `cut` :
 cut -d: -f1 /etc/passwd
 ```
 
-| Option | Observation                                                    |
+| Option | Description                                                    |
 | ------ | -------------------------------------------------------------- |
 | `-c`   | Indique les numéros de séquence des caractères à sélectionner. |
 | `-d`   | Spécifie le séparateur de champs.                              |
