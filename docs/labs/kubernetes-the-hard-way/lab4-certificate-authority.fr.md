@@ -15,7 +15,7 @@ tags:
 
 Dans cet atelier, vous allez provisionner une [infrastructure PKI](https://en.wikipedia.org/wiki/Public_key_infrastructure) à l'aide d'`OpenSSL` pour démarrer une autorité de certification et générer des certificats TLS pour les composants suivants :
 
-- kube-apiserver
+- kube-api-server
 - kube-controller-manager
 - kube-scheduler
 - kubelet
@@ -23,9 +23,9 @@ Dans cet atelier, vous allez provisionner une [infrastructure PKI](https://en.wi
 
 Exécutez les commandes de cette section à partir de la `jumpbox`.
 
-## Autorité de Certification
+## Autorité de certification
 
-Dans cette section, vous allez provisionner une autorité de certification que vous utiliserez pour générer des certificats TLS supplémentaires pour les autres composants Kubernetes. La configuration de l'autorité de certification et la génération de certificats avec `openssl` peuvent prendre du temps, surtout lorsque vous le faites pour la première fois. Pour rationaliser ce laboratoire, un fichier de configuration `openssl`, `ca.conf`, doit être inclus, qui définit tous les détails nécessaires pour générer des certificats pour chaque composant Kubernetes.
+Dans cette section, vous allez provisionner une autorité de certification que vous utiliserez pour générer des certificats TLS supplémentaires pour les autres composants Kubernetes. La configuration de l'autorité de certification et la génération de certificats avec `openssl` peuvent prendre du temps, surtout lorsque vous le faites pour la première fois. Pour simplifier ce laboratoire, un fichier de configuration `openssl`, `ca.conf`, doit être inclus. Ce fichier définit tous les détails nécessaires pour générer des certificats pour chaque composant Kubernetes.
 
 Prenez un moment pour examiner le fichier de configuration `ca.conf` :
 

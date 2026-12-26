@@ -43,7 +43,7 @@ Jetzt sind Sie an der Reihe, eine `machines.txt`-Datei mit den Details zu den dr
 
 Sie verwenden SSH, um die Maschinen im Cluster zu konfigurieren. Stellen Sie sicher, dass Sie über SSH-Zugriff als `root` auf alle in Ihrer Maschinendatenbank aufgeführten Maschinen verfügen. Möglicherweise müssen Sie den Root-SSH-Zugriff auf jedem Knoten aktivieren, indem Sie die Datei `sshd_config` aktualisieren und den SSH-Server neu starten.
 
-### Aktivierung des Root-SSH-Zugriff
+### Aktivierung des Root-SSH-Zugriffs
 
 Sie können diesen Abschnitt überspringen, wenn Sie für jeden Ihrer Computer über SSH-Zugriff als `root` verfügen.
 

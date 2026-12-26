@@ -32,7 +32,7 @@ Beispiele:
   title:
   author: Steven Spencer
   contributors: Ganna Zhyrnova, Colussi Franco, tianci li, Wale Soyinka
-  ai-contributors: Claude (claude-sonnet-4-20250514), Gemini (gemini-2.5-pro), 🇨🇭Apertus (Switzerland 1.5 70B)
+  ai-contributors: 🇨🇭Apertus (Switzerland 1.5 70B), Claude (claude-sonnet-4-20250514), Gemini (gemini-2.5-pro)
   ---
   ```
 

@@ -1,1 +1,1 @@
-../../../README.md
+<br/> <small> <br/> **🌐 Переклади**: [rockydocs](https://crowdin.com/project/rockydocs/uk) <br/> **🌍 Перекладачі**: [Ganna Zhyrnova](https://crowdin.com/profile/anna_zhy/activity), [Serge](https://crowdin.com/profile/serge.croise/activity) </small>. <br/>
