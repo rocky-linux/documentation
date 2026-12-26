@@ -51,7 +51,7 @@ Si vous connaissez l’histoire de la naissance de GNU/Linux, vous devriez conna
 > **1982** : Le système UNIX d’AT&T est devenu une version commerciale qui, en plus d’être payante, ne permettait ni la distribution ni la reproduction gratuites. <br/>
 > **1987** : Influencés par BSD, de nombreux experts amateurs ont mis au point leurs propres versions de systèmes de type UNIX. <br/> Pour enseigner le cours sur les systèmes d’exploitation, le professeur **Andrew S. Tanenbaum**, d’une université néerlandaise, a mis au point MINIX (une version simplifiée d’UNIX, fondée sur la 7e édition d’UNIX, qui était alors en vigueur), permettant ainsi aux étudiants de consulter et d’obtenir le code source complet du système d’exploitation. <br/>
 > **1991** : Un étudiant nommé Linus Torvalds, de l’Université d’Helsinki en Finlande, se spécialisait en informatique et étudiait le système d’exploitation [MINIX](http://www.minix3.org/) à l’époque. <br/> Plus tard, Linus et quelques passionnés ont pris le système d’exploitation MINIX comme modèle. Ils ont utilisé des outils tels que Bash et GCC, les ont combinés avec des correctifs provenant de Linus lui-même et d’autres contributeurs.  
-> Ils ont développé une version du noyau Linux et l’ont rendue accessible sur Internet pour permettre aux gens de l’étudier, de la télécharger et de l’améliorer. <br/> En septembre de la même année, la version 0.01 du noyau Linux a été publiée sur [le serveur FTP de FUNET](https://ftp.funet.fi/), avec 10 239 lignes de code. <br/> FUNET signifie Finnish University and Research Network. <br/> En **octobre** de la même année, la version 0.02 a été publiée. <br/> En **décembre** de la même année, la version 0.11 a été publiée. <br/>
+> Ils ont développé une version du noyau Linux et l’ont rendue accessible sur Internet pour permettre aux gens de l’étudier, de la télécharger et de l’améliorer. <br/> En **septembre** de la même année, la version 0.01 du noyau Linux a été publiée sur [le serveur FTP de FUNET](https://ftp.funet.fi/), avec 10 239 lignes de code. <br/> FUNET signifie Finnish University and Research Network. <br/> En **octobre** de la même année, la version 0.02 a été publiée. <br/> En **décembre** de la même année, la version 0.11 a été publiée. <br/>
 > **Février 1992** : La version 0.12 du noyau Linux est publiée et distribuée sous la licence libre GPL.     La version précédente du noyau Linux ne permettait pas la redistribution commerciale. <br/>
 > **14 mars 1994** : Publication de la version 1.0.0 du noyau Linux. <br/>
 
@@ -110,8 +110,6 @@ Les versions actuelles des logiciels adoptent principalement deux conventions de
       L’année, le mois et le jour correspondant à la date souhaitée. Les dates comportant moins de deux chiffres sont généralement complétées par un zéro initial, par exemple `2026.01.14`.
     - **YYYY.M.D-modifier.N‌** - par exemple `2026.5.4-alpha.2`
 
-        <br/>
-        <br/>
         <br/>
         <small>
         <br/>
