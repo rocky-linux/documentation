@@ -64,7 +64,7 @@ If you try to view a web page at your machine’s IP address or domain name from
 
 To open up the necessary ports to actually "see" your web pages, you will use Rocky Linux's built-in firewall, `firewalld`. The `firewalld` command for doing this is `firewall-cmd`.
 
-To open up the `http` and `https` services, the services that handles web pages, run:
+To open up the `http` and `https` services, the services that handle web pages, run:
 
 ```bash
 sudo firewall-cmd --permanent --zone=public --add-service=http
