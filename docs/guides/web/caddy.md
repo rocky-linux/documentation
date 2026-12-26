@@ -247,4 +247,4 @@ Open your browser to the file you created, and you should be presented with PHP 
 
 The basic installation and configuration of Caddy is incredibly easy. Gone are the days when you spent hours configuring Apache. Yes, Nginx is certainly an improvement, but it still lacks modern but essential features such as Let's Encrypt and Kubernetes ingress support that Caddy builds in, whereas on Nginx (and Apache) you must add them separately.
 
-The author uses Caddy and has done so since 2019 for their go-to web server and it is just so good. In fact, whenever I deal with Apache, Nginx or IIS, it is almost like taking a time machine back to 2010 or earlier.
+The author uses Caddy and has done so since 2019 for their go-to web server and it is just so good. In fact, whenever I deal with Apache, Nginx, or IIS, it is almost like taking a time machine back to 2010 or earlier.
