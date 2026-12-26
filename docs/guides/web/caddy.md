@@ -154,7 +154,7 @@ It should have an SSL padlock that should work in every modern browser, and not 
 
 ## Optional: PHP FastCGI
 
-As mentioned earlier, Caddy supports FastCGI support for PHP. The good news is that unlike Apache and Nginx, Caddy handles PHP file extensions automatically.
+As mentioned earlier, Caddy has build-in FastCGI support for PHP. The good news is that unlike Apache and Nginx, Caddy handles PHP file extensions automatically.
 
 To install PHP, first add the Remi repository (note: if you are running Rocky Linux 8.x or 9.x, substitute in 8 or 9 next to the "release-" below):
 
