@@ -64,7 +64,7 @@ If you try to view a web page at your machine’s IP address or domain name from
 
 To open up the necessary ports to actually "see" your web pages, you will use Rocky Linux's built-in firewall, `firewalld`. The `firewalld` command for doing this is `firewall-cmd`.
 
-To open up the `http` and `https` services, the services that handles web pages, run:
+To open up the `http` and `https` services, the services that handle web pages, run:
 
 ```bash
 sudo firewall-cmd --permanent --zone=public --add-service=http
@@ -154,7 +154,7 @@ It should have an SSL padlock that should work in every modern browser, and not 
 
 ## Optional: PHP FastCGI
 
-As mentioned earlier, Caddy supports FastCGI support for PHP. The good news is that unlike Apache and Nginx, Caddy handles PHP file extensions automatically.
+As mentioned earlier, Caddy has build-in FastCGI support for PHP. The good news is that unlike Apache and Nginx, Caddy handles PHP file extensions automatically.
 
 To install PHP, first add the Remi repository (note: if you are running Rocky Linux 8.x or 9.x, substitute in 8 or 9 next to the "release-" below):
 
@@ -221,7 +221,9 @@ Your PHP-enabled server block will look like this:
 example.com {
     root * /usr/share/caddy/example.com
     file_server
-    php_fastcgi 127.0.0.1:9000
+    php_fastcgi 127.0.0.1:9000 {
+        try_files {path} {path}/index.php {path}/index.html index.php
+    }
 }
 ```
 
@@ -245,4 +247,4 @@ Open your browser to the file you created, and you should be presented with PHP 
 
 The basic installation and configuration of Caddy is incredibly easy. Gone are the days when you spent hours configuring Apache. Yes, Nginx is certainly an improvement, but it still lacks modern but essential features such as Let's Encrypt and Kubernetes ingress support that Caddy builds in, whereas on Nginx (and Apache) you must add them separately.
 
-The author uses Caddy and has done so since 2019 for their go-to web server and it is just so good. In fact, whenever I deal with Apache, Nginx or IIS, it is almost like taking a time machine back to 2010 or earlier.
+The author uses Caddy and has done so since 2019 for their go-to web server and it is just so good. In fact, whenever I deal with Apache, Nginx, or IIS, it is almost like taking a time machine back to 2010 or earlier.
