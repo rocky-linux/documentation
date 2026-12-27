@@ -1,5 +1,5 @@
 ---
-title: Introduction de Git
+title: Introduction à Git
 author: tianci li
 contributors: Steven Spencer, Ganna Zhyrnova, Serge
 update: 2026-11-26
@@ -16,10 +16,10 @@ Les avantages de l'utilisation du contrôle de version sont les suivants :
 - Développement collaboratif entre plusieurs personnes, souvent à distance
 - Suivi et enregistrement de l'historique d'un ou de plusieurs fichiers
 - Organisation et protection du code source et de la documentation
-- Statistical workload
+- Statistiques de charge
 - Développement en parallèle pour accroître l’efficacité
 - Enregistrement de l'évolution complète du développement logiciel
-- Alléger la charge des développeurs, économiser du temps et des coûts, et réduire au minimum les erreurs
+- Allègement de la charge des développeurs, économies sur le temps et les coûts, et réduction significative du nombre d'erreurs
 
 Même pour les personnes ayant peu ou pas d’expérience avec Git, le contrôle de version fait déjà partie intégrante de leur travail quotidien. Par exemple, les contrats, les curriculums vitæ et les documents importants comportent souvent de nombreuses versions. Cette méthode de gestion de versions manuelle les distingue principalement grâce aux noms de fichiers :
 
@@ -41,7 +41,9 @@ En plus de [Git](https://git-scm.com/), il existe également d'autres systèmes 
 
 1. **Gestion de version locale** – Stocke les versions historiques des fichiers sur le disque dur de l'ordinateur local et enregistre les mises à jour des fichiers sous forme d'instantanés ou de fichiers correctifs. Ce système de contrôle de version ne prend pas en charge la collaboration entre plusieurs personnes sur différents appareils. Il est mieux adapté aux utilisateurs individuels. Un représentant typique est le système
    [RCS](https://www.gnu.org/software/rcs/).
-2. **Zentralisierte Versionskontrolle (C/S)** – Speichert alle Versionshistorie einheitlich auf dem zentralen Server, während die Benutzer lokal nur eine synchronisierte Kopie der aktuellsten Dateiversion behalten. Pour soumettre des mises à jour et consulter les versions antérieures, l’utilisateur doit disposer d’une connexion Internet. Si le serveur central tombe en panne, toutes les données seront perdues ; il s’agit d’un point de défaillance critique. Un représentant typique est SVN.
+2. **Gestion de versions centralisée (aussi appelée contrôle de version centralisé)** –
+   Stocke l’ensemble de l’historique des versions de manière uniforme sur un serveur central.
+   Les utilisateurs ne conservent localement que la copie la plus récente et synchronisée des fichiers. Pour soumettre des mises à jour et consulter les versions antérieures, l’utilisateur doit disposer d’une connexion Internet. Si le serveur central tombe en panne, toutes les données seront perdues ; il s’agit d’un point de défaillance critique. Un représentant typique est SVN.
 3. **Contrôle de version distribué** – Chaque utilisateur synchronise localement l’historique complet des versions du projet, ce qui permet de soumettre des modifications hors ligne et de consulter l’historique intégral sans avoir besoin d’une connexion Internet. Un représentant typique est Git.
 
 ## Histoire de Git
@@ -61,13 +63,13 @@ Linus a publié le noyau Linux en Open Source, et de nombreux passionnés de log
 
 En **2002**, alors que la taille du code du noyau Linux augmentait de façon significative, sa maintenance est devenue de plus en plus difficile.        L’ensemble de l’équipe de projet a donc adopté un système de contrôle de version distribué propriétaire, [BitKeeper](https://www.bitkeeper.org/), pour gérer et maintenir le code.
 
-De nombreux experts techniques de la communauté du logiciel libre se préparaient à étudier et à décortiquer BitKeeper, notamment le programmeur australien **Andrew Tridgwell**, créateur de Samba.
+De nombreux experts techniques de la communauté du logiciel libre se seraient préparé à étudier et à décortiquer BitKeeper, notamment le programmeur australien **Andrew Tridgwell**, créateur de Samba.
 
-En **2005**, l’entreprise commerciale BitMover, qui a développé BitKeeper, a mis fin à son partenariat avec la communauté du noyau Linux — un projet à code source ouvert — et a révoqué le droit de cette communauté d’utiliser BitKeeper gratuitement. The reason was that community experts discovered cracking behavior.
+En **2005**, l’entreprise commerciale BitMover, qui a développé BitKeeper, a mis fin à son partenariat avec la communauté du noyau Linux — un projet à code source ouvert — et a révoqué le droit de cette communauté d’utiliser BitKeeper gratuitement. L'entreprise BitMover aurait soupçonné un développeur (Andrew Tridgell) d'avoir fait de l'ingénierie inverse sur le protocole.
 
 Comme ils ne pouvaient plus utiliser BitKeeper, et que la maintenance du noyau Linux devait se poursuivre, Linus a développé un prototype fonctionnel Git en langage C en environ deux semaines. Linus a passé un mois à gérer le code source du noyau Linux avec Git.
 
-Au moment de la publication du présent document, la version de Git est 2.56.1 (2026-10-26).
+Au moment de la publication du présent document, la version de Git est 2.98.0 (2026-12-21).
 
 ## Installation
 
@@ -81,7 +83,7 @@ Pour des instructions d’installation détaillées, [veuillez consulter le site
 
 Les versions actuelles des logiciels adoptent principalement deux conventions de nommage :
 
-- **SemVer (versionnement sémantique)** – Proposé par **Tom Preston-Werner** et largement utilisé au sein de la communauté mondiale du logiciel libre. Dans les conversations courantes, on parle aussi de la convention de nommage de version à trois segments ou de la convention de nommage de version séparée par des points. Son format de base est **X.Y.Z (version majeure.version mineure.numéro de révision)**, parfois accompagné d’identifiants de version étendus supplémentaires. Par exemple :
+- **SemVer (versionnage sémantique)** – Proposé par **Tom Preston-Werner** et largement utilisé au sein de la communauté mondiale du logiciel libre. Dans les conversations courantes, on parle aussi de la convention de nommage de version à trois segments ou de la convention de nommage de version séparée par des points. Son format de base est **X.Y.Z (version majeure.version mineure.numéro de révision)**, parfois accompagné d’identifiants de version étendus supplémentaires. Par exemple :
 
     ```text
     1.0.0
@@ -106,22 +108,16 @@ Les versions actuelles des logiciels adoptent principalement deux conventions de
 - **CalVer (versionnage par calendrier)** – c'est une convention de nommage des versions axée sur le calendrier de publication du projet. <br/> Les formats les plus populaires sont les suivants :
 
     - **YYYY.MINOR.MICRO** – « YYYY » représente une année à quatre chiffres, tandis que « MINOR » et « MICRO » commencent à 0 et augmentent chaque année. Par exemple, `2026.0.0`
-    - **YYYY.M.D** -
-      L’année, le mois et le jour correspondant à la date souhaitée. Les dates comportant moins de deux chiffres sont généralement complétées par un zéro initial, par exemple `2026.01.14`.
-    - **YYYY.M.D-modifier.N‌** - par exemple `2026.5.4-alpha.2`
-
-        <br/>
-        <small>
-        <br/>
-        **🌐 Traductions**:
-        [rockydocs](https://crowdin.com/project/rockydocs/fr)
-        <br/>
-        **🌍 Traducteurs**:
-        [Ganna Zhyrnova](https://crowdin.com/profile/anna_zhy/activity),
-        [ambaradan](https://crowdin.com/profile/ambaradan/activity),
-        [Enrico Billi](https://crowdin.com/profile/enrico.billi/activity),
-        [tianci li](https://crowdin.com/profile/jimcat8/activity),
-        [Serge](https://crowdin.com/profile/serge.croise/activity)
-        <br/>
-        </small>.
-        <br/>
+    - **YYYY.M.D** –
+      L’année, le mois et le jour correspondant à la date souhaitée. Les dates comportant moins de deux chiffres sont généralement complétées par un zéro initial, par exemple `2026.01.14`
+    - **YYYY.M.D-modifier.N‌** –
+      Par exemple `2026.5.4-alpha.2` <br/> <br/> <small> <br/>
+      **🌐 Traductions** :
+      [crowdin](https://crowdin.com/project/rockydocs/activity-stream)
+      [rockydocs](https://crowdin.com/project/rockydocs/fr) <br/>
+      **🌍 Traducteurs** :
+      [Ganna Zhyrnova](https://crowdin.com/profile/anna_zhy/activity),
+      [ambaradan](https://crowdin.com/profile/ambaradan/activity),
+      [Enrico Billi](https://crowdin.com/profile/enrico.billi/activity),
+      [tianci li](https://crowdin.com/profile/jimcat8/activity),
+      [Serge](https://crowdin.com/profile/serge.croise/activity) <br/> </small> <br/>
