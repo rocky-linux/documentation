@@ -7,7 +7,7 @@
 # Contribution Guide
 
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-143-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-144-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 ## Introduction
@@ -405,6 +405,7 @@ Welcome aboard! Meet the rest of our awesome contributors below: ([emoji key](ht
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/saulolimabrito"><img src="https://avatars.githubusercontent.com/u/100214355?v=4&size=100" width="100px" height="100px" alt="Saulo Brito"/><br /><sub><b>Saulo Brito</b></sub></a><br /><a href="#content-saulolimabrito" title="Content">🖋</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/nats0x"><img src="https://avatars.githubusercontent.com/u/276198951?v=4&size=100" width="100px" height="100px" alt="Alejandro Jesús Natera Ortiz"/><br /><sub><b>Alejandro Jesús Natera Ortiz</b></sub></a><br /><a href="#content-nats0x" title="Content">🖋</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/israrali-dev"><img src="https://avatars.githubusercontent.com/u/250826552?v=4&size=100" width="100px" height="100px" alt="Israr Ali"/><br /><sub><b>Israr Ali</b></sub></a><br /><a href="#content-israrali-dev" title="Content">🖋</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/kibijel"><img src="https://avatars.githubusercontent.com/u/372232803?v=4&size=100" width="100px" height="100px" alt="kibijel"/><br /><sub><b>kibijel</b></sub></a><br /><a href="#content-kibijel" title="Content">🖋</a></td>
     </tr>
   </tbody>
 </table>
