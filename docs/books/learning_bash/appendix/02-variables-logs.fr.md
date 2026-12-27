@@ -66,7 +66,7 @@ Pour parvenir à vos fins, vous utiliserez une variable nommée « today » dans
 #!/usr/bin/env bash
 # script to grab dnf.log data and send it to administrator daily
 
-today=`date +%F`
+today=$(date +%F)
 echo $today
 ```
 
@@ -79,7 +79,7 @@ Vous utilisez ici la commande `echo` pour vérifier si le formatage de la date a
 Dans ce cas, c’est parfait : on peut supprimer la ligne de « débogage » et poursuivre. Ajoutons une autre variable nommée « logfile » que nous définirons à `/var/log/dnf.log`, puis voyons si nous pouvons effectuer une recherche avec `grep` en utilisant notre variable « today ». Pour l'instant, laissez-le fonctionner avec la sortie standard :
 
 ```
-!/usr/bin/env bash
+#!/usr/bin/env bash
 # script to grab dnf.log data and send it to administrator daily
 
 today=`date +%F`
