@@ -1,17 +1,17 @@
 ---
-title: Apprendre bash avec Rocky
+title: Apprendre Bash avec Rocky
 author: Antoine Le Morvan
 contributors: Steven Spencer, Ganna Zhyrnova, Serge
 tested_with: 8.5
 tags:
   - formation
-  - script bash
+  - bash scripting
   - bash
 ---
 
-# Apprendre`bash` avec Rocky Linux
+# Apprendre Bash avec Rocky Linux
 
-Dans cette section, vous en apprendrez plus sur les scripts Bash, un exercice que chaque administrateur devra effectuer un jour ou l'autre.
+Dans cette section, vous en apprendrez plus sur les scripts bash, un exercice que chaque administrateur devra effectuer un jour ou l'autre.
 
 ## Généralités
 
@@ -38,7 +38,7 @@ Les scripts shell ont l'avantage de pouvoir être créés **rapidement** et **de
 
 !!! note "Remarque"
 
-    Bien que le shell soit un langage de programmation « basique », il est toujours très puissant et parfois plus rapide que du code mal conçu.
+    Bien que le shell soit un langage de programmation « basique », il demeure très puissant et se trouve parfois plus performant que du code mal conçu.
 
 Pour écrire un script shell, il vous suffit de mettre toutes les commandes nécessaires dans un seul fichier texte. En exécutant ce fichier, le shell le lit séquentiellement et exécute les commandes une par une. Il est également possible de l'exécuter en passant le nom du script comme argument au binaire bash.
 
