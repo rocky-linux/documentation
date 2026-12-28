@@ -1,7 +1,7 @@
 @media print {
     /* Adjusts positioning of admonition icon */
     .md-typeset :is(.admonition-title,summary):before {
-      top: 0.6rem;
+      top: 0.8rem;
       left: 0.6rem;
     }
 }
@@ -30,8 +30,45 @@
       font-family: 'Noto Sans Mono CJK JP', 'Courier New', monospace, serif;
       font-size: 1em;
     }
-    .admonition {
-        font-size: 12pt;
+    .md-typeset .admonition,
+    .md-typeset table:not([class]) {
+        font-size: 11pt;
+    }
+    .md-typeset .admonition ul,
+    .md-typeset .admonition ol {
+        padding-left: 0.6rem;
+    }
+    .md-typeset table:not([class]) {
+        width: 100%;
+        page-break-inside: auto;
+    }
+    .md-typeset > table:not([class]) {
+        width: calc(100% - 0.7rem);
+    }
+    .md-typeset table:not([class]) th {
+        min-width: 4rem;
+    }
+    .md-typeset table:not([class]) tr {
+        page-break-inside: avoid;
+    }
+    .md-typeset p > img:only-child:not([class], [align]) {
+        display: block;
+        margin: 0 auto;
+    }
+    /* The theme only indents nested lists when the page has a dir attribute */
+    .md-typeset li > ul,
+    .md-typeset li > ol {
+        padding-left: 1rem;
+    }
+    /* The theme removes the border of inputs, which hides the quiz boxes */
+    .md-typeset .task-list-item [type=checkbox] {
+        position: static;
+        display: inline-block;
+        width: 0.9em;
+        height: 0.9em;
+        margin-right: 0.4em;
+        padding: 0.1em;
+        border: 1px solid black;
     }
 }
 
