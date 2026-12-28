@@ -60,33 +60,20 @@ sudo ln -s /etc/alternatives/mkisofs-genisoimage /usr/bin/genisoimage
 
 ### Install Raku for x86_64 and aarch64 
 
-There are two ways and the recommended one is from the package repository:
+Rakupp ^10^ is a C++ rewrite of Raku and has two distinct advantages: in our testing it is showing reliable speed gains ranging from 5x-20x, which decreases each test run, and it is working well under every arch tested
 
-#### From the package repo
-
-```bash
-sudo rpm --import 'https://dl.cloudsmith.io/public/nxadm-pkgs/rakudo-pkg/gpg.0DD4CA7EB1C6CC6B.key'
-sudo curl -1sLf 'https://dl.cloudsmith.io/public/nxadm-pkgs/rakudo-pkg/config.rpm.txt?distro=el&codename=9' > /tmp/nxadm-pkgs-rakudo-pkg.repo
-sudo dnf config-manager --add-repo '/tmp/nxadm-pkgs-rakudo-pkg.repo'
-sudo dnf --refresh -y install rakudo-pkg
-# Both rakudo and zef need to be added to the path
-/opt/rakudo-pkg/bin/add-rakudo-to-path
-/opt/rakudo-pkg/bin/install-zef
-# Ensure current environment matches
-source ~/.bash_profile
-# Verify raku is in the path
-which raku
-# Verify zef is in the path
-which zef
-```
 #### Pulling down and running a remote script
 
+!!! warning
+
+    If you have previously installed Raku on your system, remove it
+    to avoid any conflicts with Rakupp.
+
 ```bash
-curl https://rakubrew.org/install-on-perl.sh | sh
-echo 'eval "$(~/.rakubrew/bin/rakubrew init Bash)"' >> ~/.bashrc
-eval "$(~/.rakubrew/bin/rakubrew init Bash)"
-# Verify latest version
-rakubrew download moar-2026.05
+curl -fsSL https://raku.online/install.sh | sh -s -- --version v5.13.0 --raku-alias --yes
+# Verify that Raku is installed
+rakupp --info
+raku -v
 ```
 
 ### Install Raku on RISC-V
@@ -122,47 +109,20 @@ raku -v
 
 ## Clone Sparky
 
-There is a high chance that something will fail a test in this `zef install .` command.
+There is a high chance that something will fail a test in this `rakupp install .` command.
 
 If the error is a missing package, try to install the missing package.
 
 The install above should cover all the dependencies you need, but things could change regarding package availability for example.
 
-You might need to do a `dnf provides */missing.so` search. If the error is about a failed test, then try running this:
+You might need to do a `dnf provides */missing.so` search. 
 
-```bash
-zef install --/test .
 ```
-
-Due to a known issue, the three stage install process outlined below works the most reliably:
-
-```bash
 mkdir ~/Code
 cd ~/Code
 git clone https://github.com/melezhik/sparky.git
 cd sparky
-zef install DBIish --/test
-zef install cro --deps-only
-zef install cro
-zef install .
-```
-
-Because packages are different on RISC-V, the process is slightly different. After this portion, the remainder of the guide should be the same.
-
-!!! warning
-
-    RISC-V support is still in early testing.
-
-```bash
-git clone https://github.com/melezhik/sparky.git
-cd sparky
 rakupp install --no-test .
-
-# we need to install sparrowdo from GH
-# to support risc-v arch
-git clone https://github.com/melezhik/sparrowdo.git
-cd sparrowdo
-rakupp reinstall --no-test .
 ```
 
 ### Initialize Sparky Database
@@ -178,30 +138,6 @@ However, do note—sometimes you might get an error similar to what is described
 `⚠ sparky DBDish::SQLite: Error: no such table: builds (1)`
 
 This could be because of a corrupt db (for example, you copied the db from another user's repository, or a test went really bad). That command will reset the db.
-
-### Install Sparky Job API
-
-Run the following command:
-
-```bash
-zef install Sparky::JobApi
-```
-
-If successful, you should see the following output:
-
-```bash
-All candidates are currently installed
-```
-!!! warning
-
-    RISC-V support is still in early testing.
-
-For RISC-V run the following command:
-
-```bash
-rakupp install Sparky::JobApi
-```
-
 
 ## Configure
 
@@ -636,17 +572,12 @@ Once you have something that works well, submit a Pull Request for us to add the
 
 ## Upgrading
 
-To upgrade, rerun the `zef` command from anywhere on the host:
+To upgrade, pull the latest changes from Sparky GH repo and then run `rakupp install` command
 
 ```bash
-zef upgrade --/test Sparrowdo
-```
-
-If your `Sparrowdo` is at the latest version, you will observe the below output:
-
-```text
-===> Searching for: Sparrowdo
-All requested distributions are already at their latest versions
+cd ~/Code/sparky
+git pull
+rakupp install --no-test .
 ```
 
 ## Conclusion
@@ -666,3 +597,4 @@ From there, you can write your own tests and submit them to the Rocky Linux Test
 7. "SSH public and private key" by Steven Spencer, Ezequiel Bruni, and Ganna Zhyrnova [https://docs.rockylinux.org/guides/security/ssh_public_private_keys/?h=ssh+key](https://docs.rockylinux.org/guides/security/ssh_public_private_keys/?h=ssh+key)
 8. "Tmux Cheat Sheet & Quick Reference" by l9c and contributors [https://tmuxcheatsheet.com/](https://tmuxcheatsheet.com/)
 9. "VI Text Editor" by Antoine Le Morvan, Ezequiel Bruni, Ganna Zhyrnova, Patrick Starrenburg, Serge Croisé, and Tianci Li [https://docs.rockylinux.org/10/books/admin_guide/05-vi/](https://docs.rockylinux.org/10/books/admin_guide/05-vi/)
+10. [rakupp](https://github.com/ash/rakupp)
