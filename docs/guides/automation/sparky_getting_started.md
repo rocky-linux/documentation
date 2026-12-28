@@ -67,7 +67,8 @@ Rakupp ^10^ is a C++ rewrite of Raku and has two distinct advantages: in our tes
 !!! warning
 
     If you have previously installed Raku on your system, remove it
-    to avoid any conflicts with Rakupp.
+    to avoid any conflicts with Rakupp. Pleas also make it sure to remove
+    $HOME/.raku directory and it's content 
 
 ```bash
 curl -fsSL https://raku.online/install.sh | sh -s -- --version v5.13.0 --raku-alias --yes
@@ -128,14 +129,19 @@ rakupp install --no-test .
 
 ### Adjust PATH
 
-Rakupp install command will install binaries into `~/.raku/bin/` path, so one needs add this to the PATH
+Rakupp install will install binaries into `~/.raku/bin/` path, adjust PATH
+variable to ensure all installed binaries are available in your system:
 
-```
+```bash
 export PATH=~/.raku/bin/:$PATH
 ```
 
-and make it sure this is also in `~/.bash_profile`, `~/.bashrc` files
+also make it sure the same gets added into `~/.bash_profile`, `~/.bashrc` files:
 
+```bash
+echo 'export PATH=~/.raku/bin/:$PATH' >> ~/.bashrc
+echo 'export PATH=~/.raku/bin/:$PATH' >> ~/.bash_profile
+```
 
 ### Initialize Sparky Database
 
@@ -345,9 +351,14 @@ By default, `visudo` opens the `sudoers` file in the `vi` text editor. For a goo
 
 Now, there are a few ways of doing this next step—`tmux`, `screen`, opening multiple shells, or just backgrounding the tasks. It does not matter which. Seeing the messages while debugging is helpful, so you may want to open new shells where you can watch them.
 
+NOTE: Don't forget to adjust PATH variable as described in "Adjust PATH" section, 
+before running next commands.
+
 ### Separate windows/tabs method
 
-Run these two commands in separate windows/tabs/backgrounds. The second command should run from the `sparky` directory, `~/Code/sparky`:
+Run these two commands in separate windows/tabs/backgrounds. 
+
+The second command should run from the `sparky` directory, `~/Code/sparky`.
 
 ```bash
 # Window/Tab 1
