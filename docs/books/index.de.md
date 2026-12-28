@@ -10,7 +10,7 @@ Sie haben den Abschnitt **Bücher** der Rocky Linux Dokumentation gefunden. Hier
 
 Sie möchten es auch versuchen und selber Bücher verfassen? Großartig! Machen Sie einfach mit, Sie sind im [Mattermost Documentation Channel](https://chat.rockylinux.org/rocky-linux/channels/documentation) willkommen. <br/> <small> <br/> 🌐 Übersetzungen: <a href="https://crowdin.com/project/rockydocs/de">crowdin.com</a> <br/> 🌍 Übersetzer: <a href="https://crowdin.com/project/rockydocs/activity-stream">activity-stream</a> , <a href="https://crowdin.com/project/rockylinuxorg/activity-stream">rockylinux.org</a> <br/> 🖋 Mitmachen: <a href="https://github.com/rocky-linux/documentation?tab=readme-ov-file#mattermost">github, mattermost</a> </small>
 
-## PDFs zum Offline Lesen Herunterladen
+## PDFs herunterladen und offline lesen
 
 Unsere Bücher stehen als PDF zum herunterladen zur Verfügung.
 
