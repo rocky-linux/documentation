@@ -43,4 +43,18 @@
         background-repeat: no-repeat;
         background-size: contain;
     }
+    /* The plugin uses inline-block, which cannot break across pages: the rest of the book is lost */
+    .md-typeset .tabbed-content--wrap {
+        display: block !important;
+        page-break-inside: auto;
+    }
+    /* Keep the tab label with its content */
+    .md-typeset .tabbed-content--wrap > .tabbed-content {
+        page-break-before: avoid;
+    }
+    /* The plugin only sizes heading icons in the chapters, not in the table of contents */
+    #doc-toc .twemoji img {
+        height: 1em;
+        vertical-align: middle;
+    }
 }
