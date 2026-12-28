@@ -71,6 +71,7 @@ Rakupp ^10^ is a C++ rewrite of Raku and has two distinct advantages: in our tes
 
 ```bash
 curl -fsSL https://raku.online/install.sh | sh -s -- --version v5.13.0 --raku-alias --yes
+. "$HOME/.rakupp/env"
 # Verify that Raku is installed
 rakupp --info
 raku -v
