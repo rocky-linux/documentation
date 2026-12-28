@@ -126,6 +126,17 @@ cd sparky
 rakupp install --no-test .
 ```
 
+### Adjust PATH
+
+Rakupp install command will install binaries into `~/.raku/bin/` path, so one needs add this to the PATH
+
+```
+export PATH=~/.raku/bin/:$PATH
+```
+
+and make it sure this is also in `~/.bash_profile`, `~/.bashrc` files
+
+
 ### Initialize Sparky Database
 
 Only run this command after Sparky install has finished
@@ -336,7 +347,7 @@ Now, there are a few ways of doing this next step—`tmux`, `screen`, opening mu
 
 ### Separate windows/tabs method
 
-Run these two commands in separate windows/tabs/backgrounds. They should be run from the `sparky` directory, `~/Code/sparky`:
+Run these two commands in separate windows/tabs/backgrounds. The second command should run from the `sparky` directory, `~/Code/sparky`:
 
 ```bash
 # Window/Tab 1
