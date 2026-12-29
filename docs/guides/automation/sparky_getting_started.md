@@ -536,7 +536,7 @@ $ sudo touch /etc/containers/nodocker
 
 # Modify the registry so that that the automation doesn't get stuck asking which registry to use
 $ sudo vim /etc/containers/registries.conf
-unqualified-search-registries = [ "docker.io"]
+unqualified-search-registries = ["docker.io"]
 
 # All of that will allow podman to run for Sparky container tests using what's in the registry.
 ```
