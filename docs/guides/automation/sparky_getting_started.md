@@ -69,7 +69,7 @@ NOTE: PPC64LE, s390x platforms are not supported for now
 !!! warning
 
     If you have previously installed Raku on your system, remove it
-    to avoid any conflicts with Rakupp. Pleas also make it sure to remove
+    to avoid any conflicts with Rakupp. Please also make sure to remove
     $HOME/.raku directory and its content 
 
 ```bash
