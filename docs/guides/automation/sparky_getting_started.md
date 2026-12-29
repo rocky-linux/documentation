@@ -136,7 +136,7 @@ variable to ensure all installed binaries are available in your system:
 export PATH=~/.raku/bin/:$PATH
 ```
 
-also make it sure the same gets added into `~/.bash_profile`, `~/.bashrc` files:
+also make sure the same gets added into `~/.bash_profile`, `~/.bashrc` files:
 
 ```bash
 echo 'export PATH=~/.raku/bin/:$PATH' >> ~/.bashrc
