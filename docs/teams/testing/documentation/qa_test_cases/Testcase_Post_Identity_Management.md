@@ -25,7 +25,7 @@ render_macros: true
 
 ## Description
 
-Setting up a IdM system (FreeIPA) and using it's functionality leverages not also a lot of the packages in the official repos, it also tests quite a lot of used functions a corporate environment. This installation will host it's own dns server for more generic testing without relying on the individual infrastructure of the environment.
+Setting up an IdM system (FreeIPA) and using its functionality leverages not only a lot of the packages in the official repos, it also tests quite a lot of functions used in a corporate environment. This installation will host its own dns server for more generic testing without relying on the individual infrastructure of the environment.
 
 All items in this category are ⬇️ - Low priority. It would be good to have this tested, but if it isn't or if it fails then it is inconsequential. 
 

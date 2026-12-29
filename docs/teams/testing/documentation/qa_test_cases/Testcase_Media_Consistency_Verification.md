@@ -28,7 +28,7 @@ This is to verify that the Anaconda installer starts correctly when booting iso'
 
 ## Setup
 
-1. For each ISO in a release architecture, download the corresponding ISO. Due to the size of the ISO's, thumbdrives over 16GB are advised.
+1. For each ISO in a release architecture, download the corresponding ISO. Due to the size of the ISOs, thumbdrives over 16GB are advised.
 2. The only supported method for test verification is using [Fedora Media Writer](https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/). Please use upstream documentation for installation and use details.
 
 !!! info "NOTE"
