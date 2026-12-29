@@ -68,7 +68,7 @@ Rakupp ^10^ is a C++ rewrite of Raku and has two distinct advantages: in our tes
 
     If you have previously installed Raku on your system, remove it
     to avoid any conflicts with Rakupp. Pleas also make it sure to remove
-    $HOME/.raku directory and it's content 
+    $HOME/.raku directory and its content 
 
 ```bash
 curl -fsSL https://raku.online/install.sh | sh -s -- --version v5.13.0 --raku-alias --yes
