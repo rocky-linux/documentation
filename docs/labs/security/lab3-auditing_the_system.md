@@ -461,7 +461,7 @@ Configuring Tripwire involves (if needed) customizing the Tripwire configuration
 
 !!! note
 
-    It may be useful to keep the plain text versions in safe place incase you forget your passphrases. You can then always re-run the `tripwire-setup-keyfiles` based on the configurations and policies you have fine-tuned over time.
+    It may be useful to keep the plain text versions in safe place in case you forget your passphrases. You can then always re-run the `tripwire-setup-keyfiles` based on the configurations and policies you have fine-tuned over time.
 
 ### To initialize the database
 

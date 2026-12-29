@@ -13,7 +13,7 @@ render_macros: true
 
 ## Description
 
-This is to ensure that SecureBoot and firmware updates function with the lastest packages.
+This is to ensure that SecureBoot and firmware updates function with the latest packages.
 
 * ❗ - Important. It is best to have this tested, but if it isn't or if it fails then it won't block the release.
 * ❌ - Release blocker. This must be tested and until it is, or if it fails, then the issue must be properly addressed.

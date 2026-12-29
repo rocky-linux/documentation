@@ -457,7 +457,7 @@ For many services/daemons, restarting or reloading the running service/daemon wh
 
     !!! Question
 
-        Why do you think the PIDs are different everytime you restart a service?
+        Why do you think the PIDs are different every time you restart a service?
 
     !!! Tip
 
