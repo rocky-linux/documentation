@@ -534,7 +534,7 @@ $ sudo dnf install podman podman-docker
 # Need this to silence the warning about using docker commands
 $ sudo touch /etc/containers/nodocker
 
-# Modify the registry so that that the automation doesn't get stuck asking which registry to use
+# Modify the registry so that the automation does not get stuck asking which registry to use
 $ sudo vim /etc/containers/registries.conf
 unqualified-search-registries = ["docker.io"]
 
