@@ -58,9 +58,11 @@ sudo ln -s /usr/bin/xorrisofs /etc/alternatives/mkisofs-genisoimage
 sudo ln -s /etc/alternatives/mkisofs-genisoimage /usr/bin/genisoimage
 ```
 
-### Install Raku for x86_64 and aarch64 
+### Install Raku for x86_64, Aarch64, and Riscv64
 
 Rakupp ^10^ is a C++ rewrite of Raku and has two distinct advantages: in our testing it is showing reliable speed gains ranging from 5x-20x, which decreases each test run, and it is working well under every arch tested
+
+NOTE: PPC64LE, s390x platforms are not supported for now 
 
 #### Pulling down and running a remote script
 
@@ -75,37 +77,6 @@ curl -fsSL https://raku.online/install.sh | sh -s -- --version v5.13.0 --raku-al
 . "$HOME/.rakupp/env"
 # Verify that Raku is installed
 rakupp --info
-raku -v
-```
-
-### Install Raku on RISC-V
-
-There are not yet package repos for RISC-V, thus manual compiling is necessary at this time. Additionally, there are changes for the architecture that need to be configured.
-
-!!! warning
-
-    RISC-V support is still in early testing.
-
-```bash
-sudo yum -q -y install curl wget openssl-devel perl-JSON-PP
-sudo curl -L -s -f  http://sparrowhub.io/riscv/rakupp -o /usr/local/bin/rakupp
-sudo chmod a+x /usr/local/bin/rakupp
-sudo ln -fs /usr/local/bin/rakupp /usr/local/bin/raku
-rakupp --info
-# should show something:
-# Raku++  5.2.1 🦋 a Raku interpreter and compiler in C++
-# Raku    6.d (6.e with `use v6.e.PREVIEW`)
-# Build   v5.2.1-21-ge90d6b3a, 2026-10-04
-# Target  riscv64-linux, gcc 14.2.0
-# FFI     libffi: libffi.so.8 (abi 1)
-# Cnp     none — this build carries no stencils (see the build log for cnp-extract)
-# Exe     /home/users/amelezhik/.local/bin/rakupp
-# Home    https://raku.online
-```
-
-Now test that it works:
-
-```bash
 raku -v
 ```
 
