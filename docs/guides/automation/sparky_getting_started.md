@@ -351,7 +351,7 @@ By default, `visudo` opens the `sudoers` file in the `vi` text editor. For a goo
 
 Now, there are a few ways of doing this next step—`tmux`, `screen`, opening multiple shells, or just backgrounding the tasks. It does not matter which. Seeing the messages while debugging is helpful, so you may want to open new shells where you can watch them.
 
-NOTE: Don't forget to adjust PATH variable as described in "Adjust PATH" section, 
+NOTE: Do not forget to adjust PATH variable as described in "Adjust PATH" section, 
 before running next commands.
 
 ### Separate windows/tabs method
