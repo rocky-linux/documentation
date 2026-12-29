@@ -1,5 +1,5 @@
 {
-  // Rules come from .markdownlint.json (auto-detected in this directory)
+  // Rules come from .markdownlint.yml (auto-detected in this directory)
   "globs": [
     "**/*.md"
   ],

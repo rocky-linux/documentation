@@ -158,7 +158,7 @@ MD033:
   allowed_elements: [
     "sub",
     "sup"
-  ]
+    ]
 
 # MD034/no-bare-urls : Bare URL used : https://github.com/DavidAnson/markdownlint/blob/v0.32.1/doc/md034.md
 MD034: true
