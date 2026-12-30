@@ -1866,3 +1866,34 @@ none        on  /proc/sys/fs/binfmt_misc                   type  binfmt_misc  (r
 * [ ] `ls -R / 2> errors.log`  
 * [ ] `ls -R / 2>> errors.log`  
 * [ ] `ls -R / 2> errors.log 2>&1`  
+
+:heavy_check_mark: You have just typed `shutdown +5` on the wrong server. How do you cancel it?
+
+* [ ] `shutdown -c`  
+* [ ] `shutdown --oops`  
+* [ ] `history -d`, so that nobody ever knows  
+* [ ] Update your resume, you have 5 minutes  
+
+:heavy_check_mark: Which commands delete the file named `-hard-hard`? (2 answers)
+
+* [ ] `rm -hard-hard`  
+* [ ] `rm -- -hard-hard`  
+* [ ] `rm ./-hard-hard`  
+* [ ] `rm --please -hard-hard`  
+
+:heavy_check_mark: Which command follows a log file in real time, even after a rotation?
+
+* [ ] `tail -f`  
+* [ ] `tail -F`  
+* [ ] `cat`, typed again and again, very fast  
+
+:heavy_check_mark: What does the `names.txt` file contain after running `sort names.txt > names.txt`?
+
+* [ ] The sorted names  
+* [ ] The names in their original order  
+* [ ] Nothing at all, and you now hope that there is a backup  
+
+:heavy_check_mark: The `/tmp/work` directory does not exist. Which command could ruin your day?
+
+* [ ] `cd /tmp/work && rm -rf *`  
+* [ ] `cd /tmp/work ; rm -rf *`
