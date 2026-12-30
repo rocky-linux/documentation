@@ -13,7 +13,7 @@ In this chapter you will learn Linux commands and how to use them.
 **Objectives**: In this chapter, future Linux administrators will learn how to:
 
 :heavy_check_mark: **Move** within the system tree.  
-:heavy_check_mark: **Create** a text file, **display** its contents and **modify** it.  
+:heavy_check_mark: **Create** a text file and **display** its contents.  
 :heavy_check_mark: **Use** the most useful Linux commands.
 
 :checkered_flag: **user commands**, **linux**
@@ -52,7 +52,7 @@ In other files the user will be defined by:
 * A **command prompt**, or **prompt** login, which is symbolized by a
   
     * `#` for administrators
-    * and a `$` for other users (`/etc/profile`).
+    * and a `$` for other users (`/etc/bashrc`).
 
 Depending on the security policy implemented on the system, the password will require a certain number of characters and meet certain complexity requirements.
 
@@ -320,13 +320,15 @@ This command is most commonly used in administration scripts to inform the user 
 The `-n` option indicates no newline output string (by default, newline output string).
 
 ```bash
-shell > echo -n "123";echo "456"
+$ echo -n "123";echo "456"
 123456
 
-shell > echo "123";echo "456"
+$ echo "123";echo "456"
 123
 456
 ```
+
+The `;` character runs several commands one after the other (see [Special Points](#special-points)).
 
 For various reasons, the script developer may need to use special sequences (starting with a `\` character). In this case, the `-e` option will be stipulated, allowing interpretation of the sequences.
 
@@ -413,6 +415,10 @@ The format to be used following the `-s` option is this:
 ```bash
 date -s "yyyy-MM-dd hh:mm[:ss]"
 ```
+
+!!! Note
+
+    On distributions that use `systemd`, the `timedatectl` command displays and changes the date, the time, and also the time zone (e.g., `timedatectl set-timezone Europe/Paris`). It is one of the `systemd` tools (see [About systemd](16-about-sytemd.md#command-related-to-other-components)).
 
 ### `id`, `who` and `whoami` commands
 
@@ -601,7 +607,7 @@ $ ls -lia /home
 
 !!! Note
 
-    **Aliases** are frequently positioned in common distributions.
+    **Aliases** are frequently positioned in common distributions (see [`alias` and `unalias` commands](#alias-and-unalias-commands)).
 
     This is the case of the alias `ll`:
 
@@ -625,7 +631,7 @@ total 1332
 -rw-r--r--.  1 root root    283 May 18 17:05 mtab
 ```
 
-* List `/var` files larger than 1 megabyte but less than 1 gigabyte. The example here uses advanced `grep` commands with regular expressions. Novices don't have to struggle too much, there will be a special tutorial to introduce these regular expressions in the future.
+* List `/var` files larger than 1 megabyte but less than 1 gigabyte. The example here uses advanced `grep` commands with regular expressions. Novices don't have to struggle too much: the [`grep` command](#grep-command) and the [`|` character](#pipes) are explained later in this chapter, and there is a [special tutorial](../sed_awk_grep/1_regular_expressions_vs_wildcards.md) to introduce these regular expressions.
 
 ```bash
 $ ls -lhR /var/ | grep ^\- | grep -E " [0-9.]+M "
@@ -710,7 +716,7 @@ mkdir /home/rockstar/work
 
 The "rockstar" directory must exist to create the "work" directory.
 
-Otherwise, the `-p` option should be used. The `-p` option creates the parent directories if they do not exist.
+Otherwise, the `-p` option should be used.
 
 | Option    | Information                                                          |
 | --------- | -------------------------------------------------------------------- |
@@ -756,6 +762,10 @@ Date format for the `-t` option: `[[CC]YY]MMDDhhmm[.ss]` (century, year, month, 
 
 The `rmdir` command deletes an empty directory.
 
+```bash
+rmdir [-p] directory [directory] [...]
+```
+
 Example:
 
 ```bash
@@ -797,7 +807,7 @@ Deleting a folder with the `rm` command, whether the folder is empty or not, wil
 
 The end of the options is signaled to the command by a double dash `--`.
 
-In the example:
+In the example (see [Output redirection](#output-redirection) for the `>` character):
 
 ```bash
 $ >-hard-hard # To create an empty file called -hard-hard
@@ -1765,6 +1775,8 @@ file1.txt  file2.txt  file3.txt
 ```
 
 ### Aliases and Useful Functions
+
+A **function** groups one or more commands under a single name. Unlike an alias, it can use the arguments typed after its name: `$1` is the first one. Like an alias, it must be added to the `.bashrc` file to be permanent.
 
 * `grep` alias.
 
