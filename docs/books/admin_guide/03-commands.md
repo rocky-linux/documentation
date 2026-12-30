@@ -18,10 +18,9 @@ In this chapter you will learn Linux commands and how to use them.
 
 :checkered_flag: **user commands**, **linux**
 
-**Knowledge**: :star:  
-**Complexity**: :star:
-
-**Reading time**: 40 minutes
+| Knowledge | Complexity | Reading time |
+| --------- | ---------- | ------------ |
+| :star:    | :star:     | 100 minutes  |
 
 ****
 
@@ -120,7 +119,7 @@ It is impossible for an administrator at any level to know all the commands and 
 
 The command `apropos` allows you to search by keyword within these manual pages:
 
-| Options                                     | Description                                               |
+| Options                                     | Description                                                |
 | ------------------------------------------- | ---------------------------------------------------------- |
 | `-s`, `--sections list` or `--section list` | Limited to manual sections.                                |
 | `-a` or `--and`                             | Displays only the item matching all the provided keywords. |
@@ -171,17 +170,19 @@ clear (1)            - clear the terminal screen
 #### `man` command
 
 Once found by `apropos` or `whatis`, the manual is read by `man` ("Man is your friend").
-This set of manuals is divided into 8 sections, grouping information by topic, the default section being 1:
+This set of manuals is divided into 8 standard sections, grouping information by topic. A ninth section, non-standard, covers the kernel routines:
 
 1. Executable programs or commands.
 2. System calls (functions given by the kernel).
 3. Library calls (functions given by the library).
 4. Special files (usually found in /dev).
-5. File Formats and conventions (configuration files such as etc/passwd).
+5. File Formats and conventions (configuration files such as `/etc/passwd`).
 6. Games (such as character-based applications).
 7. Miscellaneous (e.g. man (7)).
 8. System administration commands (usually only for root).
 9. Kernel routines (non-standard).
+
+If the same name exists in several sections, `man` displays the first page found, starting with section 1.
 
 Information about each section can be accessed by typing `man x intro`, where `x` is the section number.
 
@@ -201,37 +202,53 @@ will inform him about the files related to the command.
 
 Navigate through the manual with the arrows ++arrow-up++ and ++arrow-down++. Exit the manual by pressing the ++q++ key.
 
+!!! Tip
+
+    Two other ways to get help: most commands accept the `--help` option, which displays a summary of their options (e.g., `ls --help`), and the `info` command displays documentation that is often more detailed than the manual (e.g., `info ls`).
+
 ### `shutdown` command
 
-The `shutdown` command allows you to **electronically shut down** a Linux server, either immediately or after a certain period of time.
+The `shutdown` command allows you to **power off** (stop the system and cut the electrical power) or restart a Linux server, either immediately or after a certain period of time.
 
 ```bash
-shutdown [-h] [-r] time [message]
+shutdown [-h] [-r] [-c] [time] [message]
 ```
 
-Specify the shutdown time in the format `hh:mm` for a precise time, or `+mm` for a delay in minutes.
+Specify the shutdown time in the format `hh:mm` for a precise time, or `+mm` for a delay in minutes. Without a time, the shutdown takes place one minute later.
 
-To force an immediate stop, use the word `now` in place of the time. In this case, the optional message is not sent to other users of the system.
+To force an immediate stop, use the word `now` in place of the time. The optional message is then sent to the users of the system just before it stops.
+
+!!! Info "Fun fact"
+
+    On older distributions such as CentOS 6, users never saw the message sent with `shutdown now` without any option. The command did send it, but it started the shutdown without waiting: the sessions were probably closed before the message could be displayed. With `systemd`, the message is displayed.
+
+    Another difference: without any option, `shutdown now` did not power off the system, it switched it to maintenance (single-user) mode. With `systemd`, it powers it off.
 
 Examples:
 
 ```bash
 [root]# shutdown -h 0:30 "Server shutdown at 0:30"
 [root]# shutdown -r +5
+[root]# shutdown -c
 ```
 
 Options:
 
-| Options | Remarks                          |
-| ------- | -------------------------------- |
-| `-h`    | Shuts down the system electronically. |
-| `-r`    | Restarts the system.              |
+| Options | Remarks                                              |
+| ------- | ---------------------------------------------------- |
+| `-h`    | Powers off the system (the electrical power is cut). |
+| `-r`    | Restarts the system.                                 |
+| `-c`    | Cancels a scheduled shutdown.                        |
+
+!!! Note
+
+    On distributions that use `systemd`, `shutdown` is kept for compatibility: it is a link to the `systemctl` command, which has its own equivalents, `systemctl poweroff` and `systemctl reboot`. See [System Startup](10-boot.md#shutdown-suspension-and-hibernation).
 
 ### `history` command
 
 The `history` command displays the history of commands that have been entered by the user.
 
-The commands are stored in the `.bash_history` file in the user's login directory.
+The commands are stored in the `.bash_history` file in the user's login directory. This file is only written at the end of the session: until then, the commands of the session are kept in memory.
 
 Example of a history command
 
@@ -241,22 +258,28 @@ $ history
 148 man history
 ```
 
-| Options | Comments                                                                                                           |
-| ------- | ------------------------------------------------------------------------------------------------------------------ |
-| `-w`    | Writes the current history to the history file.                                                |
+| Options | Comments                                                                                       |
+| ------- | ---------------------------------------------------------------------------------------------- |
+| `-w`    | Writes the current history to the history file, without waiting for the end of the session.    |
 | `-c`    | Deletes the history of the current session (but not the contents of the `.bash_history` file). |
+| `-d n`  | Deletes the command number `n` from the history (a password typed by mistake, for example).    |
 
 * Manipulating history:
 
 To manipulate the history, the following commands entered from the command prompt will:
 
-| Keys               | Function                                                  |
-| ------------------ | --------------------------------------------------------- |
-| ++exclam+exclam++      | Recalls the last command placed.                           |
-| ++exclam+n++      | Recalls the command by its number in the list.             |
-| ++exclam+"string"++ | Recalls the most recent command beginning with the string. |
-| ++arrow-up++       | Navigates through your history working backward in time from the most recent command. |
-| ++arrow-down++       | Navigates through your history working forward in time. |
+| Keys                | Function                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| ++exclam+exclam++   | Runs the last command again.                                                          |
+| ++exclam+n++        | Runs the command with this number in the list.                                        |
+| ++exclam+"string"++ | Runs the most recent command beginning with the string.                               |
+| ++arrow-up++        | Navigates through your history working backward in time from the most recent command. |
+| ++arrow-down++      | Navigates through your history working forward in time.                               |
+| ++ctrl+r++          | Searches the history for the text you type. Press it again for an older command.      |
+
+!!! Warning
+
+    With `!!`, `!n`, and `!string`, the command runs immediately, without confirmation. With the arrows and ++ctrl+r++, the command is only displayed: you can check it or change it before pressing ++enter++.
 
 ### Auto-complete
 
@@ -274,11 +297,19 @@ If double-pressing the ++tab++ key presents no options, then there is no solutio
 
 The `clear` command clears the contents of the terminal screen. More accurately, it shifts the display so that the command prompt is at the top of the screen on the first line.
 
-On a physical terminal, the display will be permanently hidden, whereas in a graphical interface, a scrollbar will allow you to go back in the history of the virtual terminal.
+The `clear` command also deletes the history of the virtual terminal: it is no longer possible to go back to the previous display with the scrollbar. To keep this history, use the `-x` option:
+
+```bash
+clear -x
+```
+
+!!! Note
+
+    On older distributions (CentOS 6 and earlier), the `clear` command did not delete the history of the virtual terminal.
 
 !!! Tip
 
-    ++control+l++ will have the same effect as the `clear` command
+    ++control+l++ clears the screen but keeps the history of the virtual terminal, like `clear -x`.
 
 ### `echo` command
 
@@ -301,13 +332,24 @@ For various reasons, the script developer may need to use special sequences (sta
 
 Among the frequently used sequences, we can mention:
 
-| Sequence | Result                |
-| -------- | --------------------- |
-| `\a`     | Sends a sonar beep      |
-| `\b`     | Back                  |
-| `\n`     | Adds a line break     |
-| `\t`     | Adds a horizontal tab |
-| `\v`     | Adds a vertical tab     |
+| Sequence | Result                                                   |
+| -------- | -------------------------------------------------------- |
+| `\a`     | Sends a beep.                                            |
+| `\b`     | Backspace: moves the cursor back one character.          |
+| `\c`     | Stops the display here, without a line break.            |
+| `\n`     | Adds a line break.                                       |
+| `\r`     | Carriage return: goes back to the beginning of the line. |
+| `\t`     | Adds a horizontal tab.                                   |
+| `\v`     | Adds a vertical tab.                                     |
+| `\\`     | Displays a `\`.                                          |
+
+!!! Note
+
+    The `-n` and `-e` options are not defined by the POSIX standard, and some shells process them differently. In a script intended for several systems, the `printf` command is more reliable:
+
+    ```bash
+    printf "Name:\t%s\n" "rockstar"
+    ```
 
 ### `date` command
 
@@ -331,28 +373,34 @@ In this last example, the `-d` option displays a given date. The `+%j` option fo
 !!! Warning
 
     The format of a date can change depending on the value of the language defined in the environment variable `$LANG`.
+    More precisely, it depends on the locale used for dates: `$LC_TIME` if it is defined, `$LANG` otherwise. The locale must be installed on the system (`locale -a` displays the list), or the default `C` format is used.
 
 The date display can follow the following formats:
 
-| Option  | Format                                                    |
-| --------| --------------------------------------------------------- |
-| `+%A`   | Locale's full weekday name (e.g., Sunday)                 |
-| `+%B`   | Locale's full month name (e.g., January)                  |
-| `+%c`   | Locale's date and time (e.g., Thu Mar  3 23:05:25 2005)   |
-| `+%d`   | Day of month (e.g., 01)                                   |
-| `+%F`   | Date in `YYYY-MM-DD` format                               |
-| `+%G`   | Year                                                      |
-| `+%H`   | Hour (00..23)                                             |
-| `+%j`   | Day of the year (001..366)                                |
-| `+%m`   | Month number (01..12)                                     |
-| `+%M`   | Minute  (00..59)                                          |
-| `+%R`   | Time in `hh:mm` format                                    |
-| `+%s`   | Seconds since January 1, 1970                             |
-| `+%S`   | Second (00..60)                                           |
-| `+%T`   | Time in `hh:mm:ss` format                                 |
-| `+%u`   | Day of the week (`1` for Monday)                          |
-| `+%V`   | Week number (`+%V`)                                       |
-| `+%x`   | Date in format `DD/MM/YYYY`                               |
+| Option | Format                                                                                             |
+| ------ | -------------------------------------------------------------------------------------------------- |
+| `+%A`  | Locale's full weekday name (e.g., Sunday).                                                         |
+| `+%B`  | Locale's full month name (e.g., January).                                                          |
+| `+%c`  | Locale's date and time (e.g., Thu Mar  3 23:05:25 2005).                                           |
+| `+%d`  | Day of month (e.g., 01).                                                                           |
+| `+%F`  | Date in `YYYY-MM-DD` format.                                                                       |
+| `+%G`  | Year that the ISO week belongs to, to use with `+%V` (see below).                                  |
+| `+%H`  | Hour (00..23).                                                                                     |
+| `+%j`  | Day of the year (001..366).                                                                        |
+| `+%m`  | Month number (01..12).                                                                             |
+| `+%M`  | Minute  (00..59).                                                                                  |
+| `+%R`  | Time in `hh:mm` format.                                                                            |
+| `+%s`  | Seconds since January 1, 1970.                                                                     |
+| `+%S`  | Second (00..60).                                                                                   |
+| `+%T`  | Time in `hh:mm:ss` format.                                                                         |
+| `+%u`  | Day of the week (`1` for Monday).                                                                  |
+| `+%V`  | ISO week number (01..53).                                                                          |
+| `+%x`  | Date in the format of the current locale (e.g., 12/31/1999 with `en_US`, 31/12/1999 with `fr_FR`). |
+| `+%Y`  | Year.                                                                                              |
+
+!!! Note
+
+    An ISO week goes from Monday to Sunday and is never split between two years. For example, January 1, 2027 is a Friday that belongs to week 53 of 2026: `+%Y` displays `2027`, but `+%G` displays `2026`. Use `+%Y` for a date, and `+%G` only with the week number, for example `date +%G-W%V`.
 
 The `date` command also allows you to change the system date and time. In this case, the `-s` option will be used.
 
@@ -368,16 +416,21 @@ date -s "yyyy-MM-dd hh:mm[:ss]"
 
 ### `id`, `who` and `whoami` commands
 
-The `id` command is used to display information about users and groups. By default, no user parameter is added, and the information of the currently logged in user and group is displayed。
+The `id` command is used to display information about users and groups. By default, no user parameter is added, and the information of the currently logged in user and group is displayed.
 
 ```bash
 $ id rockstar
 uid=1000(rockstar) gid=1000(rockstar) groups=1000(rockstar),10(wheel)
 ```
 
-The `-g`, `-G`, `-n` and `-u` options display the main group GID, subgroup GIDs, names instead of numeric identifiers, and the user's UID respectively.
+The `-g`, `-G` and `-u` options display the main group GID, the GIDs of all the user's groups, and the user's UID respectively. The `-n` option, added to one of them, displays names instead of numeric identifiers:
 
-The `whoami` command displays the login of the current user.
+```bash
+$ id -un
+rockstar
+```
+
+The `whoami` command displays the login of the current user, like `id -un`.
 
 The `who` command alone displays the names of logged in users:
 
@@ -390,9 +443,13 @@ root     pts/0  2021-05-24 10:31
 Since Linux is multi-user, it is possible that multiple sessions are open on the same station, either physically or over the network. It is interesting to know which users are logged in, if only to communicate with them by sending messages.
 
 * tty: represents a terminal.
-* pts/: represents a virtual console in a graphical environment with the number after representing the instance of the virtual console (0, 1, 2...)
+* pts/: represents a virtual console, in a graphical environment or through an SSH connection, with the number after representing the instance of the virtual console (0, 1, 2...)
 
-The `-r` option also displays the runlevel (see chapter "startup").
+The `-r` option also displays the runlevel (see the [System Startup](10-boot.md) chapter).
+
+!!! Note
+
+    On distributions that use `systemd`, "targets" replace the runlevels. The `who -r` command still displays the equivalent runlevel for compatibility: for example, `run-level 5` for `graphical.target`.
 
 ## File Tree
 
@@ -461,6 +518,15 @@ $ pwd
 
 As you can see in the last example above, the command `cd` with no arguments moves the current directory to the `home directory`.
 
+To go back to the previous directory, use `cd -`. The command displays the directory where you arrive:
+
+```bash
+$ cd /tmp
+$ cd /etc
+$ cd -
+/tmp
+```
+
 ### `ls` command
 
 The `ls` command displays the contents of a directory.
@@ -472,48 +538,66 @@ ls [-a] [-i] [-l] [directory1] [directory2] […]
 Example:
 
 ```bash
-$ ls /home
+$ ls -a /home
 .    ..    rockstar
 ```
 
 The main options of the `ls` command are:
 
-| Option                                                       | Information                                                                                                                          |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `-a`                                                         | Displays all files, even hidden ones. Hidden files in Linux are those beginning with `.`.                                            |
-| `-i`                                                         | Displays inode numbers.                                                                                                              |
-| `-l`                                                         | Use a long listing format, that is, each line displays long format information for a file or directory.                                 |
+| Option | Information                                                                                             |
+| ------ | ------------------------------------------------------------------------------------------------------- |
+| `-a`   | Displays all files, even hidden ones. Hidden files in Linux are those beginning with `.`.               |
+| `-i`   | Displays inode numbers.                                                                                 |
+| `-l`   | Use a long listing format, that is, each line displays long format information for a file or directory. |
 
 The `ls` command, however, has a lot of options (see `man`):
 
-| Option                                                       | Information                                                                                                                          |
-| ------                                                       | ------------                                                                                                                         |
-| `-d`                                                         | Displays information about a directory instead of listing its contents.                                                              |
-| `-g`                                                         | Like -l option, but do not list owner.                                                                                               |
-| `-h`                                                         | Displays file sizes in the most appropriate format (byte, kilobyte, megabyte, gigabyte, ...). `h` stands for Human Readable. Needs to be used with -l option.         |
-| `-s`                                                         | Displays the allocated size of each file, in blocks. In the `ls` command, the default size of a single block is 1024-Byte. In the GNU/Linux operating system, "block" is the smallest unit of storage in the file system, and generally speaking, one block is equal to 4096-Byte. In the Windows operating system, taking the NTFS file system as an example, its smallest storage unit is called a "Cluster". The definition of the minimum storage unit name may vary depending on different file systems. |
-| `-A`                                                         | Displays all files in the directory except `.` and `..`                                                                              |
-| `-R`                                                         | Displays the contents of subdirectories recursively.                                                                                 |
-| `-F`                                                         | Displays the type of files. Prints a `/` for a directory, `*` for executables, `@` for a symbolic link, and nothing for a text file. |
-| `-X`                                                         | Sorts files according to their extensions.                                                                                           |
+| Option | Information                                                                                                                                                             |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-d`   | Displays information about a directory instead of listing its contents.                                                                                                 |
+| `-g`   | Like `-l` option, but do not list owner.                                                                                                                                |
+| `-h`   | Displays file sizes in the most appropriate format (byte, kilobyte, megabyte, gigabyte, ...). `h` stands for Human Readable. Needs to be used with `-l` or `-s` option. |
+| `-s`   | Displays the allocated size of each file, in blocks (see the note below).                                                                                               |
+| `-A`   | Displays all files in the directory except `.` and `..`.                                                                                                                |
+| `-R`   | Displays the contents of subdirectories recursively.                                                                                                                    |
+| `-F`   | Displays the type of files. Prints a `/` for a directory, `*` for executables, `@` for a symbolic link, a vertical bar for a named pipe, and nothing for a text file.   |
+| `-X`   | Sorts files according to their extensions.                                                                                                                              |
+| `-t`   | Sorts files by last modification date, newest first.                                                                                                                    |
+| `-S`   | Sorts files by size, largest first.                                                                                                                                     |
+| `-r`   | Reverses the order of the sort.                                                                                                                                         |
+| `-Z`   | Displays the SELinux context of the files (see the [SELinux documentation](../../guides/security/learning_selinux.md)).                                                 |
+
+!!! Note
+
+    In the `ls` command, the default size of a single block is 1024-Byte. In the GNU/Linux operating system, "block" is the smallest unit of storage in the file system, and generally speaking, one block is equal to 4096-Byte. In the Windows operating system, taking the NTFS file system as an example, its smallest storage unit is called a "Cluster". The definition of the minimum storage unit name may vary depending on different file systems.
 
 * Description of columns generated by running the `ls -lia` command:
 
 ```bash
 $ ls -lia /home
-78489 drwx------ 4 rockstar rockstar 4096 25 oct. 08:10 rockstar
+78489 drwx------ 4 rockstar rockstar 4096 Oct 25 08:10 rockstar
 ```
 
-| Value           | Information                                                                                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------------- |
-| `78489`         | Inode Number.                                                                                                 |
-| `drwx------`    | File type (`d`) and rights (`rwx------`).                                                                     |
-| `4`             | Number of subdirectories (`.` and `..` included). For a file, it represents the number of hard links, and 1 represents itself. |
-| `rockstar`      | User ownership.                                                                                               |
-| `rockstar`      | Group ownership.                                                                                              |
-| `4096`          | For files, it shows the size of the file. For directories, it shows the fixed value of 4096 bytes occupied by the file naming. To calculate the total size of a directory, use `du -sh rockstar/` |
-| `25 oct. 08:10` | Last modified date.                                                                                           |
-| `rockstar`      | The name of the file (or directory).                                                                          |
+| Value          | Information                                                                            |
+| -------------- | -------------------------------------------------------------------------------------- |
+| `78489`        | Inode Number.                                                                          |
+| `drwx------`   | File type (`d`) and rights (`rwx------`).                                              |
+| `4`            | Number of subdirectories (`.` and `..` included) or, for a file, number of hard links. |
+| `rockstar`     | User ownership.                                                                        |
+| `rockstar`     | Group ownership.                                                                       |
+| `4096`         | Size in bytes (see the note below for directories).                                    |
+| `Oct 25 08:10` | Last modified date.                                                                    |
+| `rockstar`     | The name of the file (or directory).                                                   |
+
+!!! Note
+
+    For a file, a number of hard links of 1 represents the file itself.
+
+    For a directory, the size is the space occupied by the file naming, not by the files it contains. To calculate the total size of a directory, use `du -sh rockstar/`.
+
+    The fixed value of 4096 bytes for a directory comes from the ext4 file system, used by default on older distributions. With XFS, the default file system of Rocky Linux, this size varies with the contents of the directory, and can be only a few bytes.
+
+    Inodes, file types, rights, and hard links are covered in more detail in the [File System](07-file-systems.md) chapter.
 
 !!! Note
 
@@ -532,23 +616,23 @@ The `ls` command has many options. Here are some advanced examples of uses:
 ```bash
 $ ls -ltr /etc
 total 1332
--rw-r--r--.  1 root root    662 29 may   2021 logrotate.conf
--rw-r--r--.  1 root root    272 17 may.   2021 mailcap
--rw-------.  1 root root    122 12 may.  2021 securetty
+-rw-------.  1 root root    122 May 12  2021 securetty
+-rw-r--r--.  1 root root    272 May 17  2021 mailcap
+-rw-r--r--.  1 root root    662 May 29  2021 logrotate.conf
 ...
--rw-r--r--.  2 root root     85 18 may.  17:04 resolv.conf
--rw-r--r--.  1 root root     44 18 may.  17:04 adjtime
--rw-r--r--.  1 root root    283 18 may.  17:05 mtab
+-rw-r--r--.  2 root root     85 May 18 17:04 resolv.conf
+-rw-r--r--.  1 root root     44 May 18 17:04 adjtime
+-rw-r--r--.  1 root root    283 May 18 17:05 mtab
 ```
 
 * List `/var` files larger than 1 megabyte but less than 1 gigabyte. The example here uses advanced `grep` commands with regular expressions. Novices don't have to struggle too much, there will be a special tutorial to introduce these regular expressions in the future.
 
 ```bash
-$ ls -lhR /var/ | grep ^\- | grep -E "[1-9]*\.[0-9]*M" 
+$ ls -lhR /var/ | grep ^\- | grep -E " [0-9.]+M "
 ...
--rw-r--r--. 1 apache apache 1.2M 10 may.  13:02 XB RiyazBdIt.ttf
--rw-r--r--. 1 apache apache 1.2M 10 may.  13:02 XB RiyazBd.ttf
--rw-r--r--. 1 apache apache 1.1M 10 may.  13:02 XB RiyazIt.ttf
+-rw-r--r--. 1 apache apache 1.2M May 10 13:02 XB RiyazBdIt.ttf
+-rw-r--r--. 1 apache apache 1.2M May 10 13:02 XB RiyazBd.ttf
+-rw-r--r--. 1 apache apache 1.1M May 10 13:02 XB RiyazIt.ttf
 ...
 ```
 
@@ -565,18 +649,18 @@ To find out the rights to a folder, in our example `/etc`, the following command
 ```bash
 $ ls -l /etc
 total 1332
--rw-r--r--.  1 root root     44 18 nov.  17:04 adjtime
--rw-r--r--.  1 root root   1512 12 janv.  2010 aliases
--rw-r--r--.  1 root root  12288 17 nov.  17:41 aliases.db
-drwxr-xr-x.  2 root root   4096 17 nov.  17:48 alternatives
+-rw-r--r--.  1 root root     44 Nov 18 17:04 adjtime
+-rw-r--r--.  1 root root   1512 Jan 12  2010 aliases
+-rw-r--r--.  1 root root  12288 Nov 17 17:41 aliases.db
+drwxr-xr-x.  2 root root   4096 Nov 17 17:48 alternatives
 ...
 ```
 
 The above command will display the contents of the folder (inside) by default. For the folder itself, you can use the `-d` option.
 
 ```bash
-ls -ld /etc
-drwxr-xr-x. 69 root root 4096 18 nov.  17:05 /etc
+$ ls -ld /etc
+drwxr-xr-x. 69 root root 4096 Nov 18 17:05 /etc
 ```
 
 * Sort by file size, largest first:
@@ -615,7 +699,7 @@ ls /etc --hide=*.conf
 The `mkdir` command creates a directory or directory tree.
 
 ```bash
-mkdir [-p] directory [directory] [...]
+mkdir [-p] [-m mode] [-v] directory [directory] [...]
 ```
 
 Example:
@@ -628,6 +712,16 @@ The "rockstar" directory must exist to create the "work" directory.
 
 Otherwise, the `-p` option should be used. The `-p` option creates the parent directories if they do not exist.
 
+| Option    | Information                                                          |
+| --------- | -------------------------------------------------------------------- |
+| `-p`      | Creates the parent directories if they do not exist.                 |
+| `-m mode` | Sets the rights of the new directory (e.g., `mkdir -m 700 private`). |
+| `-v`      | Displays a message for each directory created.                       |
+
+!!! Info
+
+    Rights, such as `700`, are covered in the [File System](07-file-systems.md#file-attributes) chapter.
+
 !!! Danger
 
     It is not recommended to use Linux command names as directory or file names.
@@ -637,7 +731,7 @@ Otherwise, the `-p` option should be used. The `-p` option creates the parent di
 The `touch` command changes the timestamp of a file or creates an empty file if the file does not exist.
 
 ```bash
-touch [-t date] file
+touch [-t date] [-d date] [-c] file
 ```
 
 Example:
@@ -646,11 +740,13 @@ Example:
 touch /home/rockstar/myfile
 ```
 
-| Option                            | Information                                                                |
-| --------------------------------- | -------------------------------------------------------------------------- |
-| `-t date`                         | Changes the date of last modification of the file with the specified date. |
+| Option    | Information                                                                                         |
+| --------- | --------------------------------------------------------------------------------------------------- |
+| `-t date` | Changes the dates of last modification and last access of the file with the specified date.         |
+| `-d date` | Same as `-t`, with a date in a readable format (e.g., `-d "yesterday"` or `-d "2021-03-04 05:06"`). |
+| `-c`      | Does not create the file if it does not exist.                                                      |
 
-Date format: `[AAAA]MMJJhhmm[ss]`
+Date format for the `-t` option: `[[CC]YY]MMDDhhmm[.ss]` (century, year, month, day, hour, minute, second)
 
 !!! Tip
 
@@ -666,9 +762,9 @@ Example:
 rmdir /home/rockstar/work
 ```
 
-| Option                                                                  | Information |
-| ----------------------------------------------------------------------- | ----------- |
-| `-p` |  Removes the parent directory or directories provided if they are empty.           |
+| Option | Information                                                                    |
+| ------ | ------------------------------------------------------------------------------ |
+| `-p`   | Removes the directory, then its parent directories provided if they are empty. |
 
 !!! Tip
 
@@ -679,44 +775,58 @@ rmdir /home/rockstar/work
 The `rm` command deletes a file or directory.
 
 ```bash
-rm [-f] [-r] file [file] [...]
+rm [-f] [-i] [-r] [-v] file [file] [...]
 ```
 
 !!! Danger
 
     Any deletion of a file or directory is final.
 
-| Options | Information                              |
-| ------- | ---------------------------------------- |
-| `-f`    | Do not ask whether to delete. |
-| `-i`    | Ask whether to delete.       |
-| `-r`    | Delete a directory and recursively delete its subdirectories.      |
+| Options | Information                                                   |
+| ------- | ------------------------------------------------------------- |
+| `-f`    | Do not ask whether to delete.                                 |
+| `-i`    | Ask whether to delete.                                        |
+| `-r`    | Delete a directory and recursively delete its subdirectories. |
+| `-v`    | Display the name of each deleted file.                        |
 
 !!! Note
 
-    The `rm` command itself does not ask for confirmation when deleting files. However, with a Red Hat/Rocky distribution, `rm` does ask for confirmation of deletion because the `rm` command is an `alias` of the `rm -i` command. Don't be surprised if on another distribution, like Debian for example, you don't get a confirmation request.
+    The `rm` command itself does not ask for confirmation when deleting files. However, with a Red Hat/Rocky distribution, `rm` does ask the `root` user for confirmation of deletion because, for this user, the `rm` command is an `alias` of the `rm -i` command. The same is true for the `cp` and `mv` commands. Don't be surprised if on another distribution, like Debian for example, you don't get a confirmation request.
 
 Deleting a folder with the `rm` command, whether the folder is empty or not, will require the `-r` option to be added.
 
-The end of the options is signaled to the shell by a double dash `--`.
+The end of the options is signaled to the command by a double dash `--`.
 
 In the example:
 
 ```bash
 $ >-hard-hard # To create an empty file called -hard-hard
-hard-hard
-[CTRL+C] To interrupt the creation of the file
+$ ls
+-hard-hard
 $ rm -f -- -hard-hard
 ```
 
-The hard-hard file name starts with a `-`. Without the use of the `--` the shell would have interpreted the `-d` in `-hard-hard` as an option.
+The `-hard-hard` file name starts with a `-`. Without the use of the `--` the `rm` command would have interpreted `-hard-hard` as a list of options, and would have refused the first one, `-h`, which does not exist.
+
+!!! Info "Fun fact"
+
+    Today, the `rm` command itself gives you the solution:
+
+    ```bash
+    $ rm -hard-hard
+    rm: invalid option -- 'h'
+    Try 'rm ./-hard-hard' to remove the file '-hard-hard'.
+    Try 'rm --help' for more information.
+    ```
+
+    With `./` in front of the name, the argument no longer starts with a `-`. On older distributions, the error message did not suggest this solution, and many administrators pulled their hair out trying to delete this kind of file!
 
 ### `mv` command
 
 The `mv` command moves and renames a file.
 
 ```bash
-mv file [file ...] destination
+mv [-f] [-i] [-n] [-u] [-v] file [file ...] destination
 ```
 
 Examples:
@@ -727,10 +837,13 @@ mv /home/rockstar/file1 /home/rockstar/file2
 mv /home/rockstar/file1 /home/rockstar/file2 /tmp
 ```
 
-| Options                                                                        | Information                                                     |
-| ------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| `-f`                                                                           | Don't ask for confirmation if overwriting the destination file. |
-| `-i`                                                                           | Request confirmation if overwriting destination file (default). |
+| Options | Information                                                                                          |
+| ------- | ---------------------------------------------------------------------------------------------------- |
+| `-f`    | Don't ask for confirmation if overwriting the destination file.                                      |
+| `-i`    | Request confirmation if overwriting destination file (default for `root`).                           |
+| `-n`    | Never overwrite an existing destination file.                                                        |
+| `-u`    | Move only if the file is newer than the destination file, or if the destination file does not exist. |
+| `-v`    | Display the name of each moved file.                                                                 |
 
 A few concrete cases will help you understand the difficulties that can arise:
 
@@ -738,7 +851,7 @@ A few concrete cases will help you understand the difficulties that can arise:
 mv /home/rockstar/file1 /home/rockstar/file2
 ```
 
-Renames `file1` to `file2`. If `file2` already exists, replace the contents of the file with `file1`.
+Renames `file1` to `file2`. If `file2` already exists, it is replaced by `file1`.
 
 ```bash
 mv /home/rockstar/file1 /home/rockstar/file2 /tmp
@@ -770,12 +883,16 @@ mv file1 /wrongrep
 
 If the destination directory does not exist, `file1` is renamed to `wrongrep` in the root directory.
 
+!!! Tip
+
+    Add a `/` at the end of the destination when it must be a directory: with `mv file1 /wrongrep/`, the command displays an error if the directory does not exist, instead of renaming the file. This also works with the `cp` command.
+
 ### `cp` command
 
 The `cp` command copies a file.
 
 ```bash
-cp file [file ...] destination
+cp [-a] [-i] [-p] [-r] [-s] [-u] [-v] file [file ...] destination
 ```
 
 Example:
@@ -784,13 +901,25 @@ Example:
 cp -r /home/rockstar /tmp
 ```
 
-| Options | Information                                                      |
-| ------- | ---------------------------------------------------------------- |
-| `-i`    | Request confirmation if overwriting (default).                   |
-| `-f`    | Do not ask for confirmation if overwriting the destination file. |
-| `-p`    | Keeps the owner, permissions and timestamp of the copied file.   |
-| `-r`    | Copies a directory with its files and subdirectories.            |
-| `-s`    | Creates a symbolic link rather than copying.                    |
+| Options | Information                                                                                                 |
+| ------- | ----------------------------------------------------------------------------------------------------------- |
+| `-a`    | Makes a faithful copy of a directory: same as `-r`, and keeps the owner, permissions, timestamp, and links. |
+| `-i`    | Request confirmation if overwriting (default for `root`).                                                   |
+| `-p`    | Keeps the owner, permissions and timestamp of the copied file.                                              |
+| `-r`    | Copies a directory with its files and subdirectories.                                                       |
+| `-s`    | Creates a symbolic link rather than copying.                                                                |
+| `-u`    | Copy only if the file is newer than the destination file, or if the destination file does not exist.        |
+| `-v`    | Display the name of each copied file.                                                                       |
+
+!!! Warning
+
+    The `-f` option of `cp` is misleading: unlike with `rm` and `mv`, it does not remove the confirmation request. For `root`, `cp -f` still asks before overwriting a file, because `cp` is an alias of `cp -i`. To copy without confirmation, put a `\` in front of the command to ignore the alias: `\cp file1 file2`.
+
+!!! Note
+
+    Without the `-r` option (or `-a`), `cp` does not copy directories: it displays a message and ignores them.
+
+    If the destination directory already exists, the directory is copied inside it: `cp -r dir1 dir2` creates `dir2/dir1`.
 
 ```bash
 cp file1 /repexist/file2
@@ -850,7 +979,7 @@ root:x:0:0:root:/root:/bin/bash
 ...
 ```
 
-Using the ++enter++ key, the move is line by line. Using the ++space++ key, the move is page by page. `/text` allows you to search for the occurrence in the file.
+Using the ++enter++ key, the move is line by line. Using the ++space++ key, the move is page by page. `/text` allows you to search for the occurrence in the file. Use the ++"q"++ key to quit.
 
 ### `less` command
 
@@ -862,16 +991,18 @@ less file1 [files]
 
 The commands specific to `less` are:
 
-| Command           | Action                                          |
-| ----------------- | ----------------------------------------------- |
-| ++"h"++ or ++h++              | Help.                                           |
-| ++arrow-up++ ++arrow-down++ ++arrow-right++ ++arrow-left++         | Move up, down a line, or to the right or left.  |
-| ++enter++           | Move down one line.                             |
-| ++space++           | Move down one page.                             |
-| ++page-up++ and ++page-down++ | Move up or down one page.                       |
-| ++"g"++ and ++g++ | Move to the first and last pages         |
-| `/text`           | Search for text.                                |
-| ++"q"++ or ++q++              | Quit the `less` command.                        |
+| Command                                                    | Action                                                                               |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| ++"h"++ or ++h++                                           | Help.                                                                                |
+| ++arrow-up++ ++arrow-down++ ++arrow-right++ ++arrow-left++ | Move up, down a line, or to the right or left.                                       |
+| ++enter++                                                  | Move down one line.                                                                  |
+| ++space++                                                  | Move down one page.                                                                  |
+| ++page-up++ and ++page-down++                              | Move up or down one page.                                                            |
+| ++"g"++ and ++g++                                          | Move to the first and last pages.                                                    |
+| `/text`                                                    | Search for text.                                                                     |
+| ++"n"++ and ++n++                                          | Move to the next or previous search result.                                          |
+| ++f++                                                      | Follow the changes to the file in real time, like `tail -f` (++control+c++ to stop). |
+| ++"q"++ or ++q++                                           | Quit the `less` command.                                                             |
 
 ### `cat` command
 
@@ -903,12 +1034,12 @@ Example 4 - Displaying the line numbering:
 
 ```bash
 $ cat -n /etc/profile
-     1    # /etc/profile: system-wide .profile file for the Bourne shell (sh(1))
-     2    # and Bourne compatible shells (bash(1), ksh(1), ash(1), ...).
-     3
-     4    if [ "`id -u`" -eq 0 ]; then
-     5      PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-     6    else
+     1    # /etc/profile
+     2
+     3    # System wide environment and startup programs, for login setup
+     4    # Functions and aliases go in /etc/bashrc
+     5
+     6    # It's NOT a good idea to change this file unless you know what you
 …
 ```
 
@@ -916,12 +1047,12 @@ Example 5 - Shows the numbering of non-empty lines:
 
 ```bash
 $ cat -b /etc/profile
-     1    # /etc/profile: system-wide .profile file for the Bourne shell (sh(1))
-     2    # and Bourne compatible shells (bash(1), ksh(1), ash(1), ...).
+     1    # /etc/profile
 
-     3    if [ "`id -u`" -eq 0 ]; then
-     4      PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-     5    else
+     2    # System wide environment and startup programs, for login setup
+     3    # Functions and aliases go in /etc/bashrc
+
+     4    # It's NOT a good idea to change this file unless you know what you
 …
 ```
 
@@ -935,6 +1066,10 @@ Example: Display a log file by displaying the last line first:
 [root]# tac /var/log/messages | less
 ```
 
+!!! Note
+
+    On distributions using `systemd`, the logs can also be read with the `journalctl` command, covered in the [System Startup](10-boot.md#journalctl-command) chapter.
+
 ### `head` command
 
 The `head` command displays the beginning of a file.
@@ -943,9 +1078,10 @@ The `head` command displays the beginning of a file.
 head [-n x] file
 ```
 
-| Option                                                                                                | Description                            |
-| ----------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `-n x`                                                                                                | Display the first `x` lines of the file |
+| Option  | Description                                            |
+| ------- | ------------------------------------------------------ |
+| `-n x`  | Display the first `x` lines of the file.               |
+| `-n -x` | Display all the lines of the file except the last `x`. |
 
 By default (without the `-n` option), the `head` command will display the first 10 lines of the file.
 
@@ -954,24 +1090,30 @@ By default (without the `-n` option), the `head` command will display the first 
 The `tail` command displays the end of a file.
 
 ```bash
-tail [-f] [-n x] file
+tail [-f] [-F] [-n x] file
 ```
 
-| Option   | Description                             |
-| -------- | ----------------------------------------- |
-| `-n x`   | Displays the last `x` lines of the file   |
-| `-f`     | Displays changes to the file in real time |
+| Option  | Description                                                                |
+| ------- | -------------------------------------------------------------------------- |
+| `-n x`  | Displays the last `x` lines of the file.                                   |
+| `-n +x` | Displays the file starting from line `x`.                                  |
+| `-f`    | Displays changes to the file in real time.                                 |
+| `-F`    | Same as `-f`, but keeps following the file if it is replaced by a new one. |
 
 Example:
 
 ```bash
-tail -n 3 /etc/passwd
-sshd:x:74:74:Privilege-separeted sshd:/var/empty /sshd:/sbin/nologin
-tcpdump::x:72:72::/:/sbin/nologin
-user1:x:500:500:grp1:/home/user1:/bin/bash
+$ tail -n 3 /etc/passwd
+sshd:x:74:74:Privilege-separated SSH:/var/empty/sshd:/sbin/nologin
+tcpdump:x:72:72::/:/sbin/nologin
+user1:x:1000:1000:grp1:/home/user1:/bin/bash
 ```
 
 With the `-f` option, the change information of the file will always be output unless the user exits the monitoring state with ++control+c++. This option is very frequently used to track log files (the logs) in real time.
+
+!!! Tip
+
+    Log files are regularly archived and replaced by a new empty file (rotation). After a rotation, `tail -f` stays on the old file and displays nothing more, whereas `tail -F` moves on to the new one.
 
 Without the `-n` option, the `tail` command displays the last 10 lines of the file.
 
@@ -982,7 +1124,7 @@ The `sort` command sorts the lines of a file.
 It allows you to order the result of a command or the content of a file in a given order, numerically, alphabetically, by size (KB, MB, GB) or in reverse order.
 
 ```bash
-sort [-k] [-n] [-u] [-o file] [-t] file
+sort [-k columns] [-n] [-r] [-u] [-o file] [-t delimiter] file
 ```
 
 Example:
@@ -990,19 +1132,35 @@ Example:
 ```bash
 $ sort -k 3,4 -t ":" -n /etc/passwd
 root:x:0:0:root:/root:/bin/bash
-adm:x:3:4:adm:/var/adm/:/sbin/nologin
+bin:x:1:1:bin:/bin:/sbin/nologin
+daemon:x:2:2:daemon:/sbin:/sbin/nologin
+adm:x:3:4:adm:/var/adm:/sbin/nologin
+…
 ```
 
-| Option    | Description                              |
-| --------- | ------------------------------------------- |
-| `-k`     | Specify the columns to be separated. You can specify multiple columns.         |
-| `-n`      | Requests a numeric sort.                     |
-| `-o file` | Saves the sort to the specified file.        |
-| `-t`     | Specify a delimiter, which requires that the contents of the corresponding file must be regularly delimited column contents, otherwise they cannot be sorted properly. |
-| `-r`      | Reverse the order of the result. Used in conjunction with the `-n` option to sort in order from largest to smallest.             |
-| `-u`     | Remove duplicates after sorting. Equivalent to `sort FILE | uniq` command.                   |
+| Option         | Description                                                                                                                                                            |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-k columns`   | Specify the columns to sort by (e.g., `-k 3,4`: from column 3 to column 4).                                                                                            |
+| `-n`           | Requests a numeric sort.                                                                                                                                               |
+| `-h`           | Sorts by size (e.g., 69K, 18M, 4G).                                                                                                                                    |
+| `-V`           | Sorts by version number, also useful for IP addresses.                                                                                                                 |
+| `-R`           | Shuffles the lines.                                                                                                                                                    |
+| `-o file`      | Saves the sort to the specified file.                                                                                                                                  |
+| `-t delimiter` | Specify a delimiter, which requires that the contents of the corresponding file must be regularly delimited column contents, otherwise they cannot be sorted properly. |
+| `-r`           | Reverse the order of the result. Used in conjunction with the `-n` option to sort in order from largest to smallest.                                                   |
+| `-u`           | Remove duplicates after sorting. Equivalent to sending the result of `sort` to the `uniq` command.                                                                     |
 
 The `sort` command sorts the file only on the screen. The file is not modified by the sorting. To save the sort, use the `-o` option or an output redirection `>`.
+
+!!! Warning
+
+    Never redirect the result to the file being sorted: `sort file > file` empties the file, because the shell clears it before `sort` reads it. Use `sort -o file file` instead.
+
+!!! Note
+
+    With `-k 3`, the sort uses everything from column 3 to the end of the line. To sort by column 3 only, use `-k 3,3`.
+
+    The alphabetical order depends on the locale: with `en_US`, `apple` comes before `Blue`, whereas with the `C` locale, uppercase letters come first.
 
 By default, the numbers are sorted according to their character. Thus, "110" will be before "20", which will itself be before "3". The `-n` option must be specified so that the numeric character blocks are sorted by their value.
 
@@ -1031,6 +1189,8 @@ sort -R /etc/passwd
 
 A system administrator is quickly confronted with the processing of IP addresses from the logs of his services such as SMTP, VSFTP or Apache. These addresses are typically extracted with the `cut` command.
 
+The `-V` option compares the addresses number by number, whereas `-n` would place 192.168.1.9 after 192.168.1.10.
+
 Here is an example with the file `dns-client.txt`:
 
 ```text
@@ -1042,7 +1202,7 @@ Here is an example with the file `dns-client.txt`:
 ```
 
 ```bash
-$ sort -nr dns-client.txt
+$ sort -Vr dns-client.txt
 208.128.150.99
 208.128.150.98
 192.168.1.200
@@ -1110,10 +1270,10 @@ $ sort -hr size.txt
 The `wc` command counts the number of lines, words and/or bytes in a file.
 
 ```bash
-wc [-l] [-m] [-w] file [files]
+wc [-c] [-l] [-m] [-w] file [files]
 ```
 
-| Option | Description                    |
+| Option | Description                     |
 | ------ | ------------------------------- |
 | `-c`   | Count the number of bytes.      |
 | `-m`   | Count the number of characters. |
@@ -1127,24 +1287,30 @@ wc [-l] [-m] [-w] file [files]
 The `find` command searches for files or directories location.
 
 ```bash
-find directory [-name name] [-type type] [-user login] [-date date]
+find directory [-maxdepth levels] [-name name] [-type type] [-user login] [-mtime days]
 ```
 
 Since there are so many options to the `find` command, it is best to refer to the `man`.
 
 If the search directory is not specified, the `find` command will search from the current directory.
 
-| Option              | Description                            |
-| ------------------- | -------------------------------------- |
-| `-perm permissions` | Search for files by their permissions. |
-| `-size size`        | Search for files by size.              |
+| Option              | Description                                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `-name name`        | Search for files by their name.                                                                                            |
+| `-iname name`       | Same as `-name`, but ignores the case.                                                                                     |
+| `-type type`        | Search for files by their type (`f`: file, `d`: directory, `l`: symbolic link).                                            |
+| `-user login`       | Search for files by their owner.                                                                                           |
+| `-maxdepth levels`  | Limits the search to this number of directory levels (to be placed before the other options).                              |
+| `-perm permissions` | Search for files by their permissions.                                                                                     |
+| `-size size`        | Search for files by size (e.g., `+1M`: more than 1 MB).                                                                    |
+| `-mtime days`       | Search for files by the age, in days, of their last modification (`-7`: less than 7 days ago, `+7`: more than 7 days ago). |
 
 ### `-exec` option of the `find` command
 
 It is possible to use the `-exec` option of the `find` command to execute a command on each result line:
 
 ```bash
-find /tmp -name *.txt -exec rm -f {} \;
+find /tmp -name "*.txt" -exec rm -f {} \;
 ```
 
 The previous command searches for all files in the `/tmp` directory named `*.txt` and deletes them.
@@ -1161,11 +1327,21 @@ The previous command searches for all files in the `/tmp` directory named `*.txt
     rm -f /tmp/log1.txt ; rm -f /tmp/log2.txt ; rm -f /tmp/log3.txt ;
     ```
 
-    The `;` character is a special shell character that must be protected by a `\` to prevent it from being interpreted too early by the `find` command (and not in the `-exec`).
+    The `;` character is a special shell character that must be protected by a `\` to prevent it from being interpreted by the shell before it reaches the `find` command.
 
 !!! Tip
 
-    `$ find /tmp -name *.txt -delete` does the same thing.
+    With `{} +` instead of `{} \;`, the `find` command groups the results into a single command, which is faster: `rm -f /tmp/log1.txt /tmp/log2.txt /tmp/log3.txt`.
+
+!!! Tip
+
+    `$ find /tmp -name "*.txt" -delete` does almost the same thing: it also deletes the empty directories named `*.txt`. Add `-type f` to delete only files.
+
+!!! Danger
+
+    The `-delete` option must be placed at the end: `find /tmp -delete -name "*.txt"` deletes the whole content of the directory, whatever the names!
+
+    Before deleting files with `-exec` or `-delete`, always run the `find` command without these options to check the list of files.
 
 ### `whereis` command
 
@@ -1179,21 +1355,25 @@ Example:
 
 ```bash
 $ whereis -b ls
-ls: /bin/ls
+ls: /usr/bin/ls
 ```
 
 | Option | Description                     |
 | ------ | ------------------------------- |
-| `-b`   | Searches only the binary file.    |
+| `-b`   | Searches only the binary file.  |
 | `-m`   | Searches only for man pages.    |
 | `-s`   | Searches only for source files. |
+
+!!! Tip
+
+    To know which command is run when you type its name, use `command -v ls`. The `which` command gives a similar answer, but it is not part of the POSIX standard and is not always installed.
 
 ### `grep` command
 
 The `grep` command searches for a string in a file.
 
 ```bash
-grep [-w] [-i] [-v] "string" file
+grep [-w] [-i] [-v] [-n] [-c] [-l] [-r] [-E] "string" file
 ```
 
 Example:
@@ -1201,13 +1381,23 @@ Example:
 ```bash
 $ grep -w "root:" /etc/passwd
 root:x:0:0:root:/root:/bin/bash
+operator:x:11:0:operator:/root:/sbin/nologin
 ```
 
-| Option                                                                                  | Description                             |
-| --------------------------------------------------------------------------------------- | --------------------------------------- |
-| `-i`                                                                                    | Ignores the case of the searched string. |
-| `-v`                                                                                    | Excludes lines containing the string.   |
-| `-w`                                                                                    | Searches for the exact word.              |
+| Option | Description                                                      |
+| ------ | ---------------------------------------------------------------- |
+| `-i`   | Ignores the case of the searched string.                         |
+| `-v`   | Excludes lines containing the string.                            |
+| `-w`   | Searches for the exact word.                                     |
+| `-n`   | Displays the line numbers.                                       |
+| `-c`   | Counts the lines containing the string.                          |
+| `-l`   | Displays only the names of the files containing the string.      |
+| `-r`   | Searches in all the files of a directory and its subdirectories. |
+| `-R`   | Same as `-r`, but also follows the symbolic links.               |
+| `-E`   | Uses extended regular expressions (e.g., `grep -E "[0-9]{4}"`).  |
+| `-A x` | Also displays the `x` lines after.                               |
+| `-B x` | Also displays the `x` lines before.                              |
+| `-C x` | Also displays the `x` lines before and after.                    |
 
 The `grep` command returns the complete line containing the string you are looking for.
 
@@ -1215,12 +1405,15 @@ The `grep` command returns the complete line containing the string you are looki
 * The special character `$` searches for a string at the end of a line.
 
     ```bash
-    grep -w "^root" /etc/passwd
+    $ grep -w "^root" /etc/passwd
+    root:x:0:0:root:/root:/bin/bash
     ```
 
 !!! Note
 
     This command is very powerful and it is highly recommended to consult its manual. It has many derivatives.
+
+    Two of them, `egrep` and `fgrep`, are now obsolete: recent distributions display a warning. Use `grep -E` and `grep -F` instead.
 
 It is possible to search for a string in a file tree with the `-R` option.
 
@@ -1264,6 +1457,8 @@ $ find /home -name "test[123]*"
 /home/rockstar/test362
 ```
 
+The square brackets also accept a range of values, such as `[a-z]` or `[0-9]`. With a `!` in first position, they exclude the values: `test[!1]` matches `tests`, but not `test1`.
+
 !!! Note
 
     Always surround words containing meta-characters with `"` to prevent them from being replaced by the names of files that meet the criteria.
@@ -1293,17 +1488,21 @@ These streams point to peripheral files, but since everything is a file in UNIX/
 
 ### Input redirection
 
-It is possible to redirect the input stream from another file with the character `<` or `<<`. The command will read the file instead of the keyboard:
+It is possible to redirect the input stream from another file with the character `<`. The command will read the file instead of the keyboard:
 
 ```bash
-ftp -in serverftp << ftp-commands.txt
+ftp -in serverftp < ftp-commands.txt
 ```
+
+!!! Warning
+
+    The `ftp` command is used here as an example of an interactive command. The FTP protocol is not encrypted: passwords and files are sent in clear text. Use `sftp` instead.
 
 !!! Note
 
     Only commands that require keyboard input will be able to handle input redirection.
 
-Input redirection can also be used to simulate user interactivity. The command will read the input stream until it encounters the defined keyword after the input redirection.
+Input redirection can also be used, with the characters `<<`, to simulate user interactivity. The command will read the input stream until it encounters the defined keyword after the input redirection.
 
 This feature is used to script interactive commands:
 
@@ -1382,6 +1581,12 @@ Redirection of the 2 outputs to a single file:
 ls -R / >> log_file 2>&1
 ```
 
+!!! Note
+
+    The order is important: `2>&1` must be placed after the redirection to the file. With `ls -R / 2>&1 >> log_file`, the errors are still displayed on the screen.
+
+    With `bash`, `&>` and `&>>` are shortcuts to redirect both outputs: `ls -R / &>> log_file`.
+
 Redirection of _stderr_ to a "bottomless pit" (`/dev/null`):
 
 ```bash
@@ -1394,11 +1599,15 @@ When both output streams are redirected, no information is displayed on the scre
 
 A **pipe** is a mechanism allowing you to link the standard output of a first command to the standard input of a second command.
 
-This communication is uni directional and is done with the `|` symbol. The pipe symbol `|` is obtained by pressing the  ++shift+bar++ simultaneously.
+This communication is unidirectional and is done with the `|` symbol. The pipe symbol `|` is obtained by pressing the  ++shift+bar++ simultaneously.
 
 ![pipe](images/pipe.png)
 
 All data sent by the control on the left of the pipe through the standard output channel is sent to the standard input channel of the control on the right.
+
+!!! Note
+
+    Error messages do not go through the pipe. To send them too, add `2>&1` before the pipe: `ls -R / 2>&1 | less`.
 
 The commands particularly used after a pipe are filters.
 
@@ -1422,7 +1631,7 @@ Sort the result:
 ls -lia / | sort
 ```
 
-Count the number of words / characters:
+Count the number of lines / words / characters:
 
 ```bash
 ls -lia / | wc
@@ -1431,7 +1640,7 @@ ls -lia / | wc
 Search for a string in the result:
 
 ```bash
-ls -lia / | grep fichier
+ls -lia / | grep file
 ```
 
 ## Special Points
@@ -1443,12 +1652,38 @@ The `tee` command is used to redirect the standard output of a command to a file
 It is combined with the `|` pipe to receive as input the output of the command to be redirected:
 
 ```bash
-ls -lia / | tee fic
+ls -lia / | tee file.txt
 
-cat fic
+cat file.txt
 ```
 
 The `-a` option adds to the file instead of overwriting it.
+
+### The character `;`
+
+The `;` character strings the commands.
+
+The commands will all run sequentially in the order of input once the user presses ++enter++.
+
+```bash
+ls /; cd /home; ls -lia; cd /
+```
+
+### The characters `&&` and `||`
+
+With `;`, each command runs even if the previous one failed. Two other separators take the result into account:
+
+* `&&` runs the next command only if the previous one **succeeded**.
+* `||` runs the next command only if the previous one **failed**.
+
+```bash
+mkdir /tmp/work && cd /tmp/work
+ls /wrongrep || echo "This directory does not exist"
+```
+
+!!! Danger
+
+    Never write `cd /tmp/work ; rm -rf *`: if the directory does not exist, `cd` fails, and `rm` deletes the contents of the current directory! With `cd /tmp/work && rm -rf *`, nothing is deleted.
 
 ### `alias` and `unalias` commands
 
@@ -1482,7 +1717,7 @@ The aliases are only defined temporarily, for the time of the user session.
 For permanent use, they must be created in the:
 
 * `.bashrc` file in the user's login directory;
-* `/etc/bashrc` file for all users.
+* `/etc/bashrc` file for all users, or preferably a file such as `/etc/profile.d/custom.sh`, which is not affected by system updates.
 
 !!! Warning
 
@@ -1517,7 +1752,7 @@ type ls
 it might return the following:
 
 ```bash
-ls is an alias to « ls -rt »
+ls is aliased to `ls -rt'
 ```
 
 Now that this is known, we can see the results of using the alias or disabling it one time with the `\` by executing the following:
@@ -1537,11 +1772,11 @@ Colorize the result of the `grep` command: `alias grep='grep --color=auto'`
 
 * `mcd` function
 
-It is common to create a folder and then move around in it: `mcd() { mkdir -p "$1"; cd "$1"; }`
+It is common to create a folder and then move around in it: `mcd() { mkdir -p "$1" && cd "$1"; }`
 
 * `cls` function
 
-Move to a folder and list its contents: `cls() { cd "$1"; ls; }`
+Move to a folder and list its contents: `cls() { cd "$1" && ls; }`
 
 * `backup` function
 
@@ -1553,19 +1788,20 @@ Extract any type of archive:
 
 ```bash
 extract () {
-  if [ -f $1 ] ; then
-    case $1 in
-      *.tar.bz2) tar xjf $1 ;;
-      *.tar.gz) tar xzf $1 ;;
-      *.bz2) bunzip2 $1 ;;
-      *.rar) unrar e $1 ;;
-      *.gz) gunzip $1 ;;
-      *.tar) tar xf $1 ;;
-      *.tbz2) tar xjf $1 ;;
-      *.tgz) tar xzf $1 ;;
-      *.zip) unzip $1 ;;
-      *.Z) uncompress $1 ;;
-      *.7z) 7z x $1 ;;
+  if [ -f "$1" ] ; then
+    case "$1" in
+      *.tar.bz2) tar xjf "$1" ;;
+      *.tar.gz) tar xzf "$1" ;;
+      *.tar.xz) tar xJf "$1" ;;
+      *.bz2) bunzip2 "$1" ;;
+      *.rar) unrar e "$1" ;;
+      *.gz) gunzip "$1" ;;
+      *.tar) tar xf "$1" ;;
+      *.tbz2) tar xjf "$1" ;;
+      *.tgz) tar xzf "$1" ;;
+      *.zip) unzip "$1" ;;
+      *.Z) uncompress "$1" ;;
+      *.7z) 7z x "$1" ;;
       *)
         echo "'$1' cannot be extracted via extract()" ;;
     esac
@@ -1573,8 +1809,11 @@ extract () {
     echo "'$1' is not a valid file"
   fi
 }
-
 ```
+
+!!! Note
+
+    The tools for some formats, such as `unrar` and `7z`, are not in the base repositories of Rocky Linux.
 
 * If `alias cmount` returns the following: `alias cmount="mount | column -t"`
 
@@ -1592,15 +1831,9 @@ none        on  /dev/shm                                   type  tmpfs        (r
 none        on  /proc/sys/fs/binfmt_misc                   type  binfmt_misc  (rw,relatime)
 ```
 
-### The character `;`
+!!! Tip
 
-The `;` character strings the commands.
-
-The commands will all run sequentially in the order of input once the user presses ++enter++.
-
-```bash
-ls /; cd /home; ls -lia; cd /
-```
+    On recent distributions, the `findmnt` command displays the mounted file systems in a similar way, without any alias.
 
 ## Check your Knowledge
 
