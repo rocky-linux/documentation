@@ -1,0 +1,14 @@
+sort:
+    type: alphabetical
+    ignore_case: false
+
+nav:
+    - index*.md
+    - Guides: guides
+    - Books: books
+    - Labs: labs
+    - Gemstones: gemstones
+    - Desktop: desktop
+    - Releases: releases
+    - Teams: teams
+    - Links Directory: links

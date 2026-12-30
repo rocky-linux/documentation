@@ -1,5 +1,5 @@
 mkdocs
-mkdocs-awesome-pages-plugin
+mkdocs-awesome-nav
 mkdocs-git-revision-date-localized-plugin
 mkdocs-localsearch
 mkdocs-material

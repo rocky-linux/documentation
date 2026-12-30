@@ -1,0 +1,38 @@
+nav:
+    - index*.md
+    - minimum_hardware_requirements*.md
+    - installation*.md
+    - migrate2rocky*.md
+    - update_versions*.md
+    - custom-linux-kernel*.md
+    - Contribute: contribute
+    - Automation: automation
+    - Backup & Sync: backup
+    - Content Management: cms
+    - Communications: communications
+    - Containers: containers
+    - Cloud: cloud
+    - Database: database
+    - Desktop: desktop
+    - DNS: dns
+    - Editors: editors
+    - Email: email
+    - File Sharing Services: file_sharing
+    - Filesystems: filesystems
+    - Hardware: hardware
+    - HPC: hpc
+    - Interoperability: interoperability
+    - ISOs: isos
+    - Kernel: kernel
+    - migrating_cgroup_v1_to_v2*.md
+    - Mirror Management: mirror_management
+    - Network: network
+    - Package Management: package_management
+    - Proxies: proxies
+    - Repositories: repositories
+    - Security: security
+    - Troubleshooting: troubleshooting
+    - Virtualization: virtualization
+    - Web: web
+    - Rocky Insights: rocky_insights
+    - '*'

@@ -51,7 +51,9 @@ markdown_extensions:
   - meta
 
 plugins:
-  - awesome-pages
+  - awesome-nav:
+      logs:
+        no_matches: info
   - tags
 
 # Page tree
