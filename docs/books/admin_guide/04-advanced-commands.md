@@ -1,10 +1,12 @@
 ---
 title: Advanced Linux Commands
 ---
-
+<!-- markdownlint-disable MD025 -->
 # Advanced Commands for Linux users
 
 Advanced commands provide greater customization and controls in more specialized situations once you become familiar with basic commands.
+
+This chapter is optional. You can skip it for now and come back to it later, once you have some experience with the basic user commands of the [previous chapter](03-commands.md). It can also serve as a memory aid, to review these notions or to discover new commands.
 
 ****
 
@@ -15,10 +17,9 @@ Advanced commands provide greater customization and controls in more specialized
 
 :checkered_flag: **user commands**, **Linux**  
 
-**Knowledge**: :star:  
-**Complexity**: :star: :star: :star:  
-
-**Reading time**: 20 minutes
+| Knowledge | Complexity           | Reading time |
+| --------- | -------------------- | ------------ |
+| :star:    | :star: :star: :star: | 20 minutes   |
 
 ****
 
@@ -99,7 +100,7 @@ $ sort firstnames.txt | uniq -cd
       2 xavier
 ```
 
-## `xargs` commands
+## `xargs` command
 
 The `xargs` command allows the construction and execution of command lines from standard input.
 
@@ -280,12 +281,12 @@ or
 $ dnf download --downloadonly --downloaddir /var/tmp  --resolve  samba
 ```
 
-| Options     |  Comments                                                       |
-|-------------|-----------------------------------------------------------------|
+| Options     | Comments                                                        |
+| ----------- | --------------------------------------------------------------- |
 | `--destdir` | The downloaded packages will be stored in the specified folder. |
 | `--resolve` | Also downloads the package dependencies.                        |
 
-## `psmisc` packages
+## `psmisc` package
 
 The `psmisc` package contains utilities for managing system processes:
 
@@ -369,25 +370,25 @@ watch -t -n 1 date
 
 Contrary to what its name might suggest, the `install` command is not used to install new packages.
 
-This command combines file copying (`cp`) and directory creation (`mkdir`), with rights management (`chmod`, `chown`) and other useful functionalities (like backups).
+This `install` command combines file copying (`cp`) and directory creation (`mkdir`), with rights management (`chmod`, `chown`) and other useful functionalities (like backups).
 
 ```bash
-install source dest
-install -t directory source [...]
-install -d directory
+install source dest
+install -t directory source [...]
+install -d directory
 ```
 
 Options:
 
-| Options | Remarks                                                      |
-| ------- | ------------------------------------------------------------ |
-| `-b` or `--backup[=suffix]` | creates a backup of destination file     |
-| `-d`    | treats arguments as directory names                          |
-| `-D`    | creates all leading components before copying SOURCE to DEST |
-| `-g` and `-o`    | sets ownership                                      |
-| `-m`    | sets permissions                                             |
-| `-p`    | preserves the timestamps of the sources files                |
-| `-t`    | copies all source arguments to the directory                 |
+| Options                     | Remarks                                                       |
+| --------------------------- | ------------------------------------------------------------- |
+| `-b` or `--backup[=suffix]` | Creates a backup of destination file.                         |
+| `-d`                        | Treats arguments as directory names.                          |
+| `-D`                        | Creates all leading components before copying SOURCE to DEST. |
+| `-g` and `-o`               | Sets ownership.                                               |
+| `-m`                        | Sets permissions.                                             |
+| `-p`                        | Preserves the timestamps of the sources files.                |
+| `-t`                        | Copies all source arguments to the directory.                 |
 
 !!! note
 
@@ -445,13 +446,13 @@ $ install -v -b -S ".bak" -D -t ~/samples/ src/sample.txt
 
 Expand the files or directories in the directory in a tree-like manner.
 
-| options | description |
-| :--- | :--- |
-| `-a` | All files are listed |
-| `-h` | Prints the size in a more human-readable way |
-| `-u` | Displays file owner or UID number |
-| `-g` | Displays file group owner or GID number |
-| `-p` | Print the protections for each file |
+| Options | Description                                   |
+| ------- | --------------------------------------------- |
+| `-a`    | All files are listed.                         |
+| `-h`    | Prints the size in a more human-readable way. |
+| `-u`    | Displays file owner or UID number.            |
+| `-g`    | Displays file group owner or GID number.      |
+| `-p`    | Print the protections for each file.          |
 
 For example:
 
@@ -495,28 +496,57 @@ Change: 2024-01-24 16:37:34.315995221 +0800
  Birth: 2
 ```
 
-* `File` - Displays the path location of the file.
-* `Size` - Displays the file size in bytes. If this is a directory, it displays the fixed 4096 bytes occupied by the directory name.
-* `Blocks` - Displays the number of allocated blocks. Attention, please! The size of each block in this command is 512 bytes. The default size of each block in `ls -ls` is 1024 bytes.
-* `Device` - Device number in decimal or hexadecimal notation.
-* `Inode` - Inode is a unique ID number the Linux kernel assigns to a file or directory.
-* `Links` - Number of hard links. Hard links are sometimes referred to as physical links.
-* `Access` - The last access time of files and directories, i.e. `atime` in GNU/Linux.
-* `Modify` - The last modification time of files and directories, i.e. `mtime` in GNU/Linux.
-* `Change` - The last time the property is changed, i.e. `ctime` in GNU/Linux.
-* `Birth` - Birth time (Creation time). In some documents, it is abbreviated as `btime` or `crtime`. You need a file system and kernel version higher than a certain version to display the creation time.
+`File`
+:   Displays the path location of the file.
+
+`Size`
+:   Displays the file size in bytes. If this is a directory, it displays the fixed 4096 bytes occupied by the directory name.
+
+`Blocks`
+:   Displays the number of allocated blocks. Attention, please! The size of each block in this command is 512 bytes. The default size of each block in `ls -ls` is 1024 bytes.
+
+`Device`
+:   Device number in decimal or hexadecimal notation.
+
+`Inode`
+:   Inode is a unique ID number the Linux kernel assigns to a file or directory.
+
+`Links`
+:   Number of hard links. Hard links are sometimes referred to as physical links.
+
+`Access`
+:   The last access time of files and directories, i.e. `atime` in GNU/Linux.
+
+`Modify`
+:   The last modification time of files and directories, i.e. `mtime` in GNU/Linux.
+
+`Change`
+:   The last time the property is changed, i.e. `ctime` in GNU/Linux.
+
+`Birth`
+:   Birth time (Creation time). In some documents, it is abbreviated as `btime` or `crtime`. You need a file system and kernel version higher than a certain version to display the creation time.
 
 For files:
 
-**atime** - After accessing the file content using commands such as `cat`, `less`, `more`, and `head`, the `atime` of the file can be updated. Please pay attention! The `atime` of the file is not updated in real-time, and for performance reasons, it needs to wait for a period of time before it can be displayed.
-**mtime** - Modifying the file content can update the `mtime` of the file (such as appending or overwriting the file content through redirection), because the file size is a property of the file, the `ctime` will also be updated simultaneously.
-**ctime** - Changing the owner, group, permissions, file size, and links (soft and hard links) of the file will update ctime.
+**atime**
+:   After accessing the file content using commands such as `cat`, `less`, `more`, and `head`, the `atime` of the file can be updated. Please pay attention! The `atime` of the file is not updated in real-time, and for performance reasons, it needs to wait for a period of time before it can be displayed.
+
+**mtime**
+:   Modifying the file content can update the `mtime` of the file (such as appending or overwriting the file content through redirection), because the file size is a property of the file, the `ctime` will also be updated simultaneously.
+
+**ctime**
+:   Changing the owner, group, permissions, file size, and links (soft and hard links) of the file will update ctime.
 
 For directories:
 
-**atime** - After using the `cd` command to enter a new directory that has never been accessed before, you can update and fix the `atime` of that directory.
-**mtime** - Performing operations such as creating, deleting, and renaming files in this directory will update the `mtime` and `ctime` of the directory.
-**ctime** - When the permissions, owner, group, etc. of a directory change, the `ctime` of the directory will be updated.
+**atime**
+:   After using the `cd` command to enter a new directory that has never been accessed before, you can update and fix the `atime` of that directory.
+
+**mtime**
+:   Performing operations such as creating, deleting, and renaming files in this directory will update the `mtime` and `ctime` of the directory.
+
+**ctime**
+:   When the permissions, owner, group, etc. of a directory change, the `ctime` of the directory will be updated.
 
 !!! tip
 
