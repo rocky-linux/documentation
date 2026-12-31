@@ -63,7 +63,7 @@ Linus a publié le noyau Linux en Open Source, et de nombreux passionnés de log
 
 En **2002**, alors que la taille du code du noyau Linux augmentait de façon significative, sa maintenance est devenue de plus en plus difficile.        L’ensemble de l’équipe de projet a donc adopté un système de contrôle de version distribué propriétaire, [BitKeeper](https://www.bitkeeper.org/), pour gérer et maintenir le code.
 
-De nombreux experts techniques de la communauté du logiciel libre se seraient préparé à étudier et à décortiquer BitKeeper, notamment le programmeur australien **Andrew Tridgwell**, créateur de Samba.
+De nombreux experts techniques de la communauté du logiciel libre se seraient préparés à étudier et à décortiquer BitKeeper, notamment le programmeur australien **Andrew Tridgell**, créateur de Samba.
 
 En **2005**, l’entreprise commerciale BitMover, qui a développé BitKeeper, a mis fin à son partenariat avec la communauté du noyau Linux — un projet à code source ouvert — et a révoqué le droit de cette communauté d’utiliser BitKeeper gratuitement. L'entreprise BitMover aurait soupçonné un développeur (Andrew Tridgell) d'avoir fait de l'ingénierie inverse sur le protocole.
 
@@ -74,7 +74,7 @@ Au moment de la publication du présent document, la version de Git est 2.98.0 (
 ## Installation
 
 - Pour le système d’exploitation Windows, téléchargez le [paquet d’installation](https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-64-bit.exe) sur l’ordinateur local et procédez à l’installation. Après l’installation, un clic droit sur une zone vide du bureau vous invitera à utiliser Git.
-- Pour le système d’exploitation GNU/Linux – Pour les distributions en amont et en aval basées sur RHEL, exécutez la commande  
+- Concernant Linux, pour les distributions basées sur RHEL, exécutez la commande  
   `dnf -y install git`
 
 Pour des instructions d’installation détaillées, [veuillez consulter le site officiel](https://git-scm.com/install/).
@@ -103,7 +103,7 @@ Les versions actuelles des logiciels adoptent principalement deux conventions de
     2.1.005
     ```
 
-  Pour plus d’information, [consultez le site officiel](https://semver.org/).
+  Pour plus d’informations, [consultez le site officiel](https://semver.org/).
 
 - **CalVer (versionnage par calendrier)** – c'est une convention de nommage des versions axée sur le calendrier de publication du projet. <br/> Les formats les plus populaires sont les suivants :
 
