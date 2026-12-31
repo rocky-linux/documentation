@@ -27,7 +27,7 @@ This chapter is optional. You can skip it for now and come back to it later, onc
 
 ## `uniq` command
 
-The `uniq` command is a very powerful command, used with the `sort` command, especially for log file analysis. It allows you to sort and display entries by removing duplicates.
+The `uniq` command is a very powerful command, used with the `sort` command, especially for log file analysis. It allows you to display the entries of a sorted file by removing duplicates.
 
 To illustrate how the `uniq` command works, let us use a `firstnames.txt` file containing a list of first names:
 
@@ -72,7 +72,7 @@ steven
 xavier
 ```
 
-To simply delete lines that appear only once, use the `-D` option:
+To display all the lines that appear several times, with all their duplicates, use the `-D` option:
 
 ```bash
 $ sort firstnames.txt | uniq -D
@@ -94,6 +94,8 @@ $ sort firstnames.txt | uniq -c
       2 steven
       2 xavier
 ```
+
+The options can be combined, for example to count only the lines that appear at least twice:
 
 ```bash
 $ sort firstnames.txt | uniq -cd
@@ -136,9 +138,9 @@ $ xargs ls -ld
 /tmp
 /root
 <CTRL+D>
-drwxr-xr-x. 9 root root 4096  5 avril 11:10 /home
-dr-xr-x---. 2 root root 4096  5 avril 15:52 /root
-drwxrwxrwt. 3 root root 4096  6 avril 10:25 /tmp
+drwxr-xr-x. 9 root root 4096 Apr  5 11:10 /home
+dr-xr-x---. 2 root root 4096 Apr  5 15:52 /root
+drwxrwxrwt. 3 root root 4096 Apr  6 10:25 /tmp
 ```
 
 In practice, the `xargs` command executed the `ls -ld /home /tmp /root` command.
@@ -159,7 +161,7 @@ $ find /var/log -name "*.old" "*.log"
 find: paths must precede expression: *.log
 ```
 
-In this case, the `xargs` command must be forced to execute the `find` command several times (once per line entered as standard input). The `-L` option followed by an **integer** allows you to specify the maximum number of entries to be processed with the command at one time:
+In this case, the `xargs` command must be forced to execute the `find` command several times (once per line entered as standard input). The `-L` option followed by an **integer** allows you to specify the maximum number of lines to be processed with the command at one time:
 
 ```bash
 $ xargs -L 1 find /var/log -name
@@ -178,7 +180,7 @@ $ xargs -L 1 find /var/log -name
 <CTRL+D>
 ```
 
-To specify both arguments on the same line, use the `-n 1` option:
+To specify both arguments on the same line, use the `-n 1` option, which limits the number of arguments instead of the number of lines:
 
 ```bash
 $ xargs -n 1 find /var/log -name
@@ -204,6 +206,16 @@ $ tar tvfP /root/log.tar
 -rw-r--r-- root/root      1720 2017-04-05 15:43 /var/log/boot.log
 -rw-r--r-- root/root    499270 2017-04-06 11:01 /var/log/audit/audit.log
 ```
+
+!!! Warning
+
+    This example is only suitable for a small number of files. When the list is too long for a single command, `xargs` runs `tar` several times, and each run overwrites the previous archive: the backup is incomplete, without any error message.
+
+    Moreover, `xargs` cuts the file names that contain spaces. For a real backup, let `tar` read the list itself, with names separated by a null character:
+
+    ```bash
+    find /var/log/ -name "*.log" -mtime -1 -print0 | tar cvfP /root/log.tar --null -T -
+    ```
 
 The special feature of the `xargs` command is that it places the input argument at the end of the called command. This works very well with the above example since the files passed in will form the list of files to be added to the archive.
 
@@ -237,31 +249,23 @@ Examples of use:
 repoquery --requires <package-name>
 ```
 
-* Display the files provided by an installed package (does not work for packages that are not installed), equivalent to `rpm -ql <package-name>`
+* Display the files provided by a package, installed or not. For an installed package, it is equivalent to `rpm -ql <package-name>`
 
 ```bash
 $ repoquery -l yum-utils
-/etc/bash_completion.d
-/etc/bash_completion.d/yum-utils.bash
 /usr/bin/debuginfo-install
 /usr/bin/find-repos-of-install
 /usr/bin/needs-restarting
 /usr/bin/package-cleanup
 /usr/bin/repo-graph
-/usr/bin/repo-rss
 /usr/bin/repoclosure
 /usr/bin/repodiff
 /usr/bin/repomanage
 /usr/bin/repoquery
 /usr/bin/reposync
 /usr/bin/repotrack
-/usr/bin/show-changed-rco
-/usr/bin/show-installed
-/usr/bin/verifytree
 /usr/bin/yum-builddep
 /usr/bin/yum-config-manager
-/usr/bin/yum-debug-dump
-/usr/bin/yum-debug-restore
 /usr/bin/yum-groups-manager
 /usr/bin/yumdownloader
 …
@@ -279,7 +283,7 @@ Example: `yumdownloader` will download the _samba_ rpm package and all its depen
 
 ```bash
 $ yumdownloader --destdir /var/tmp --resolve samba
-or
+# or
 $ dnf download --downloadonly --downloaddir /var/tmp  --resolve  samba
 ```
 
@@ -322,10 +326,10 @@ systemd─┬─NetworkManager───2*[{NetworkManager}]
 # killall httpd
 ```
 
-Kill processes (option `-k`) that access the `/etc/httpd/conf/httpd.conf` file:
+Kill processes (option `-k`) that access the `/var/log/httpd/access_log` file:
 
 ```bash
-# fuser -k /etc/httpd/conf/httpd.conf
+# fuser -k /var/log/httpd/access_log
 ```
 
 ## `watch` command
@@ -382,15 +386,16 @@ install -d directory
 
 Options:
 
-| Options                     | Remarks                                                       |
-| --------------------------- | ------------------------------------------------------------- |
-| `-b` or `--backup[=suffix]` | Creates a backup of destination file.                         |
-| `-d`                        | Treats arguments as directory names.                          |
-| `-D`                        | Creates all leading components before copying SOURCE to DEST. |
-| `-g` and `-o`               | Sets ownership.                                               |
-| `-m`                        | Sets permissions.                                             |
-| `-p`                        | Preserves the timestamps of the sources files.                |
-| `-t`                        | Copies all source arguments to the directory.                 |
+| Options       | Remarks                                                       |
+| ------------- | ------------------------------------------------------------- |
+| `-b`          | Creates a backup of destination file.                         |
+| `-S suffix`   | Specifies the suffix of the backup file (`~` by default).     |
+| `-d`          | Treats arguments as directory names.                          |
+| `-D`          | Creates all leading components before copying SOURCE to DEST. |
+| `-g` and `-o` | Sets ownership.                                               |
+| `-m`          | Sets permissions.                                             |
+| `-p`          | Preserves the timestamps of the sources files.                |
+| `-t`          | Copies all source arguments to the directory.                 |
 
 !!! note
 
@@ -410,12 +415,12 @@ Copy a file from a source location to a directory:
 install src/sample.txt ~/samples/
 ```
 
-These two orders could have been carried out with a single command:
+These two commands could have been carried out with a single command:
 
 ```bash
 $ install -v -D -t ~/samples/ src/sample.txt
-install: creating directory '~/samples'
-'src/sample.txt' -> '~/samples/sample.txt'
+install: creating directory '/home/rocky/samples'
+'src/sample.txt' -> '/home/rocky/samples/sample.txt'
 ```
 
 This command already saves time. Combine it with owner, owner group, and rights management to improve the time savings:
@@ -432,7 +437,7 @@ You can also create a backup of existing files thanks to the `-b` option:
 
 ```bash
 $ install -v -b -D -t ~/samples/ src/sample.txt
-'src/sample.txt' -> '~/samples/sample.txt' (archive: '~/samples/sample.txt~')
+'src/sample.txt' -> '/home/rocky/samples/sample.txt' (backup: '/home/rocky/samples/sample.txt~')
 ```
 
 As you can see, the `install` command creates a backup file with a `~` tilde appended to the original file name.
@@ -441,7 +446,7 @@ The suffix can be specified thanks to the `-S` option:
 
 ```bash
 $ install -v -b -S ".bak" -D -t ~/samples/ src/sample.txt
-'src/sample.txt' -> '~/samples/sample.txt' (archive: '~/samples/sample.txt.bak')
+'src/sample.txt' -> '/home/rocky/samples/sample.txt' (backup: '/home/rocky/samples/sample.txt.bak')
 ```
 
 ## `tree` command
@@ -495,64 +500,46 @@ Access: (0755/-rwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
 Access: 2024-01-20 13:04:57.012033583 +0800
 Modify: 2023-09-25 14:04:48.524760784 +0800
 Change: 2024-01-24 16:37:34.315995221 +0800
- Birth: 2
+ Birth: 2023-09-25 14:04:48.500760789 +0800
 ```
 
+!!! Note
+
+    Many of the notions below (inodes, blocks, links, rights) are covered in the [File System](07-file-systems.md) chapter. You do not need to know them all for now.
+
 `File`
-:   Displays the path location of the file.
+:   Path of the file.
 
 `Size`
-:   Displays the file size in bytes. If this is a directory, it displays the fixed 4096 bytes occupied by the directory name.
+:   Size in bytes. For a directory, it is the space occupied by the names of the files, not the size of its contents.
 
 `Blocks`
-:   Displays the number of allocated blocks. Attention, please! The size of each block in this command is 512 bytes. The default size of each block in `ls -ls` is 1024 bytes.
+:   Number of allocated blocks, of 512 bytes each (`ls -s` uses blocks of 1024 bytes).
 
 `Device`
-:   Device number in decimal or hexadecimal notation.
+:   Number of the device that contains the file.
 
 `Inode`
-:   Inode is a unique ID number the Linux kernel assigns to a file or directory.
+:   Unique number of the file in its file system.
 
 `Links`
-:   Number of hard links. Hard links are sometimes referred to as physical links.
+:   Number of hard links.
 
-`Access`
-:   The last access time of files and directories, i.e. `atime` in GNU/Linux.
+`Access` (first line)
+:   Rights, owner, and group of the file.
 
-`Modify`
-:   The last modification time of files and directories, i.e. `mtime` in GNU/Linux.
+`Access` (`atime`)
+:   Date of the last access: reading a file, or displaying the contents of a directory.
 
-`Change`
-:   The last time the property is changed, i.e. `ctime` in GNU/Linux.
+`Modify` (`mtime`)
+:   Date of the last modification of the contents: writing to a file, or creating, deleting, or renaming a file in a directory.
+
+`Change` (`ctime`)
+:   Date of the last change of the properties: rights, owner, links, etc. A modification of the contents also updates it.
 
 `Birth`
-:   Birth time (Creation time). In some documents, it is abbreviated as `btime` or `crtime`. You need a file system and kernel version higher than a certain version to display the creation time.
+:   Date of creation, if the file system supports it.
 
-For files:
+!!! Tip
 
-**atime**
-:   After accessing the file content using commands such as `cat`, `less`, `more`, and `head`, the `atime` of the file can be updated. Please pay attention! The `atime` of the file is not updated in real-time, and for performance reasons, it needs to wait for a period of time before it can be displayed.
-
-**mtime**
-:   Modifying the file content can update the `mtime` of the file (such as appending or overwriting the file content through redirection), because the file size is a property of the file, the `ctime` will also be updated simultaneously.
-
-**ctime**
-:   Changing the owner, group, permissions, file size, and links (soft and hard links) of the file will update ctime.
-
-For directories:
-
-**atime**
-:   After using the `cd` command to enter a new directory that has never been accessed before, you can update and fix the `atime` of that directory.
-
-**mtime**
-:   Performing operations such as creating, deleting, and renaming files in this directory will update the `mtime` and `ctime` of the directory.
-
-**ctime**
-:   When the permissions, owner, group, etc. of a directory change, the `ctime` of the directory will be updated.
-
-!!! tip
-
-    * If you create a new file or directory, its `atime`, `mtime`, and `ctime` are exactly the same
-    * If the file content is modified, the `mtime` and `ctime` of the file will inevitably be updated.
-    * If a brand new file is created in the directory, the `atime`, `ctime`, and `mtime` of that directory will be updated simultaneously.
-    * If the `mtime` of a directory is updated, then the `ctime` of that directory must be updated.
+    For performance reasons, the `atime` is not updated at each access: by default, it is only updated if the file has been modified since the last access, or if the last access was more than one day ago.
