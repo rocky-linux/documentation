@@ -369,3 +369,41 @@ In step 7, `sudo` must refuse the last command:
 ```text
 Sorry, user support is not allowed to execute '/bin/cat /etc/shadow' as root on srv.
 ```
+
+## Check your Knowledge
+
+:heavy_check_mark: Which password does `sudo` ask for?
+
+* [ ] That of `root`  
+* [ ] Yours  
+* [ ] The one on the sticky note under the keyboard  
+
+:heavy_check_mark: What does the dash of `su -` do?
+
+* [ ] It loads the complete environment of the new user  
+* [ ] It removes the rights of the new user  
+* [ ] It is purely decorative  
+
+:heavy_check_mark: How do you make `rockstar` an administrator on Rocky Linux?
+
+* [ ] `usermod -aG wheel rockstar`  
+* [ ] `usermod -aG root rockstar`  
+* [ ] By giving them the password of `root` and a big smile  
+
+:heavy_check_mark: Why use `visudo` rather than opening `/etc/sudoers` with an editor?
+
+* [ ] It is the only editor that can read this file  
+* [ ] It encrypts the file  
+* [ ] It checks the syntax before saving  
+
+:heavy_check_mark: Your rule is in `/etc/sudoers.d/support.conf`, but it does not apply. Why?
+
+* [ ] The server must be restarted  
+* [ ] The name of the file contains a dot  
+* [ ] `sudo` does not like the support team  
+
+:heavy_check_mark: You must run a single administration command. What do you type?
+
+* [ ] `sudo command`  
+* [ ] `su -`, and you stay `root` until the evening  
+* [ ] `sudo su -`, then the command  
