@@ -21,9 +21,62 @@ This chapter is optional. You can skip it for now and come back to it later, onc
 
 | Knowledge | Complexity           | Reading time |
 | --------- | -------------------- | ------------ |
-| :star:    | :star: :star: :star: | 20 minutes   |
+| :star:    | :star: :star: :star: | 30 minutes   |
 
 ****
+
+## `cut` command
+
+The `cut` command extracts columns from a file or from the result of a command.
+
+```bash
+cut [-d delimiter] [-f columns] [-c characters] [file]
+```
+
+Example, to display the login and the shell of the users:
+
+```bash
+$ cut -d ":" -f 1,7 /etc/passwd
+root:/bin/bash
+bin:/sbin/nologin
+…
+```
+
+| Option          | Description                                                            |
+| --------------- | ---------------------------------------------------------------------- |
+| `-d delimiter`  | Specifies the column delimiter (a tab by default).                     |
+| `-f columns`    | Specifies the columns to extract (e.g., `-f 1,7` or `-f 1-3`).         |
+| `-c characters` | Specifies the positions of the characters to extract (e.g., `-c 1-4`). |
+
+## `tr` command
+
+The `tr` command replaces or deletes characters. It does not accept a file name as an argument: it is used after a pipe, or with an input redirection.
+
+```bash
+tr [-d] [-s] characters1 [characters2]
+```
+
+Example, to convert a text to uppercase:
+
+```bash
+$ echo "rocky" | tr "a-z" "A-Z"
+ROCKY
+```
+
+| Option | Description                                              |
+| ------ | -------------------------------------------------------- |
+| `-d`   | Deletes the characters instead of replacing them.        |
+| `-s`   | Replaces a sequence of the same character with only one. |
+
+The `-s` option is useful before `cut`, when several spaces separate the columns:
+
+```bash
+ls -l /etc | tr -s " " | cut -d " " -f 5,9
+```
+
+!!! Tip
+
+    The `cut` and `tr` commands are often used in scripts. You will find other examples in the [Learning Bash](../learning_bash/03-data-entry-and-manipulations.md#the-cut-command) book.
 
 ## `uniq` command
 
@@ -103,6 +156,51 @@ $ sort firstnames.txt | uniq -cd
       2 steven
       2 xavier
 ```
+
+The `-i` option ignores the case: `Steven` and `steven` are then considered identical.
+
+!!! Tip
+
+    To sort the result from the most frequent to the least frequent, add a second `sort`. This is a classic of log file analysis, to find the most frequent IP addresses or errors:
+
+    ```bash
+    $ sort firstnames.txt | uniq -c | sort -nr
+          3 antoine
+          2 xavier
+          2 steven
+          1 patrick
+    ```
+
+## `diff` command
+
+The `diff` command displays the differences between two files. It is very useful to compare a configuration file with its backup, for example.
+
+```bash
+diff [-u] [-y] [-r] [-q] file1 file2
+```
+
+Example:
+
+```bash
+$ diff -u old.conf new.conf
+--- old.conf    2026-12-30 16:21:16.111821356 +0000
++++ new.conf    2026-12-30 16:21:16.111821356 +0000
+@@ -1,3 +1,4 @@
+-port=80
++port=8080
+ name=web
+ log=on
++ssl=on
+```
+
+The lines that begin with a `-` only exist in the first file, and those that begin with a `+` only exist in the second one. If the files are identical, the command displays nothing.
+
+| Option | Description                                               |
+| ------ | --------------------------------------------------------- |
+| `-u`   | Displays the differences in the unified format, as above. |
+| `-y`   | Displays the two files side by side.                      |
+| `-r`   | Compares two directories and their subdirectories.        |
+| `-q`   | Only indicates whether the files are different.           |
 
 ## `xargs` command
 
@@ -227,6 +325,17 @@ find /var/log -type f -name "*.log" | xargs -I % cp % /root/backup
 
 The `-I` option allows you to specify a character (the `%` character in the above example) where the input files to `xargs` will be placed.
 
+The main options of the `xargs` command are:
+
+| Option | Description                                                                                                              |
+| ------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `-L n` | Uses at most `n` lines for each run of the command.                                                                      |
+| `-n n` | Uses at most `n` arguments for each run of the command.                                                                  |
+| `-I %` | Places each input line where the `%` character is.                                                                       |
+| `-0`   | Expects names separated by a null character, as displayed by `find -print0`. Required for the names that contain spaces. |
+| `-r`   | Does not run the command if the input is empty.                                                                          |
+| `-t`   | Displays each command before running it.                                                                                 |
+
 ## `yum-utils` package
 
 The `yum-utils` package is a collection of utilities, built for `yum` by various authors, which make it easier and more powerful to use.
@@ -332,11 +441,68 @@ Kill processes (option `-k`) that access the `/var/log/httpd/access_log` file:
 # fuser -k /var/log/httpd/access_log
 ```
 
+## `df` and `du` commands
+
+A full disk is one of the most common failures on a server. The `df` command displays the space used on each file system, and the `du` command displays the space used by files and directories.
+
+```bash
+$ df -h /
+Filesystem           Size  Used Avail Use% Mounted on
+/dev/mapper/rl-root   17G  4.2G   13G  25% /
+```
+
+| Option of `df` | Description                                                   |
+| -------------- | ------------------------------------------------------------- |
+| `-h`           | Displays the sizes in a readable format (K, M, G).            |
+| `-T`           | Also displays the type of the file system.                    |
+| `-i`           | Displays the number of inodes used instead of the space used. |
+
+| Option of `du`  | Description                                            |
+| --------------- | ------------------------------------------------------ |
+| `-h`            | Displays the sizes in a readable format (K, M, G).     |
+| `-s`            | Displays only the total size of each argument.         |
+| `--max-depth=n` | Limits the display to this number of directory levels. |
+
+When a file system is full, `df` shows which one, then `du` helps to find the largest directories:
+
+```bash
+du -h --max-depth=1 /home/rockstar | sort -hr | head
+```
+
+!!! Note
+
+    File systems and inodes are covered in the [File System](07-file-systems.md) chapter.
+
+## `uptime` and `uname` commands
+
+The `uptime` command displays how long the system has been running, the number of connected users, and the load of the system:
+
+```bash
+$ uptime
+ 16:21:16 up 2 days,  8:18,  1 user,  load average: 0.42, 0.73, 0.79
+```
+
+The three values of the load average correspond to the last 1, 5, and 15 minutes. They are to be compared with the number of processors, displayed by the `nproc` command: a load that stays higher than this number means that processes are waiting.
+
+The `uname` command displays information about the system. The most useful options are:
+
+| Option | Description                                 |
+| ------ | ------------------------------------------- |
+| `-r`   | Displays the version of the running kernel. |
+| `-m`   | Displays the architecture (e.g., `x86_64`). |
+| `-a`   | Displays all the information.               |
+
+!!! Tip
+
+    To display the version of Rocky Linux, use `cat /etc/redhat-release`.
+
 ## `watch` command
 
 The `watch` command regularly executes a command and displays the result in the terminal in full screen.
 
 The `-n` option allows you to specify the number of seconds between each execution of the command.
+
+The `-d` option highlights what changed since the previous execution, and the `-g` option stops the command as soon as the result changes.
 
 !!! Note
 
@@ -401,6 +567,8 @@ Options:
 
     There are options for managing the SELinux context (see the manual page).
 
+    Without the `-m` option, the copied file gets the `755` rights, and is therefore executable, whatever the rights of the source file.
+
 Examples:
 
 Create a directory with the `-d` option:
@@ -453,13 +621,15 @@ $ install -v -b -S ".bak" -D -t ~/samples/ src/sample.txt
 
 Expand the files or directories in the directory in a tree-like manner.
 
-| Options | Description                                   |
-| ------- | --------------------------------------------- |
-| `-a`    | All files are listed.                         |
-| `-h`    | Prints the size in a more human-readable way. |
-| `-u`    | Displays file owner or UID number.            |
-| `-g`    | Displays file group owner or GID number.      |
-| `-p`    | Print the protections for each file.          |
+| Options | Description                                      |
+| ------- | ------------------------------------------------ |
+| `-a`    | All files are listed.                            |
+| `-h`    | Prints the size in a more human-readable way.    |
+| `-u`    | Displays file owner or UID number.               |
+| `-g`    | Displays file group owner or GID number.         |
+| `-p`    | Print the protections for each file.             |
+| `-d`    | Displays only the directories.                   |
+| `-L n`  | Limits the display to `n` levels of directories. |
 
 For example:
 
@@ -543,3 +713,12 @@ Change: 2024-01-24 16:37:34.315995221 +0800
 !!! Tip
 
     For performance reasons, the `atime` is not updated at each access: by default, it is only updated if the file has been modified since the last access, or if the last access was more than one day ago.
+
+The `-c` option displays only the chosen information, which is useful in a script:
+
+```bash
+$ stat -c "%a %U %n" /etc/passwd
+644 root /etc/passwd
+```
+
+In this example, `%a` displays the rights, `%U` the owner, and `%n` the name of the file.
