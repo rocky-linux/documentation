@@ -1,5 +1,7 @@
 ---
 title: Learning Linux With Rocky
+author: Steven Spencer
+contributors: Antoine Le Morvan, Gerard Arthus, yangxuan74, Patrick Starrenburg, Serge Croisé, Krista Burdine
 ---
 <!-- markdownlint-disable MD025 MD007 -->
 

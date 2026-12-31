@@ -1,7 +1,7 @@
 ---
 title: Introduction to Linux
 author: Antoine Le Morvan
-contributors: Steven Spencer, tianci li, Ganna Zhyrnova
+contributors: Steven Spencer, tianci li, Aditya Putta, Patrick Starrenburg, Serge Croisé, Krista Burdine, Srinivas Nishant Viswanadha, Ganna Zhyrnova
 ---
 <!-- markdownlint-disable MD025 -->
 
