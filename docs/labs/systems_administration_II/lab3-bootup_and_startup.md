@@ -38,7 +38,7 @@ The exercises in this lab will begin from the booting-up process down to the log
 7. `systemd` starts the units needed and configured to run the default boot target
 8. `getty` programs are spawned on each defined terminal
 9. `getty` prompts for login
-10. `getty` executes /bin/login to authentic user
+10. `getty` executes /bin/login to authenticate user
 11. login starts shell
 
 ### `systemd`
@@ -383,7 +383,7 @@ The exercises in this section will show you how to configure system/user process
 
 ### To start services
 
-1. Login as Administrative user account. Use the `pgrep` command to see if a `crond` process appears in the list of processes running on the system.
+1. Log in as administrative user account. Use the `pgrep` command to see if a `crond` process appears in the list of processes running on the system.
 
     ```bash
     [root@localhost ~]# pgrep  -a crond

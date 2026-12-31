@@ -38,7 +38,7 @@ All items in this category are ⬇️ - Low priority. It would be good to have t
 
 ## Setup
 
-For this test you will need to install every module stream on its own, so it's best to set up a new system which gets snapshotted after the initial setup. After that it can be rolled back for every module install.
+For this test you will need to install every module stream on its own, so it is best to set up a new system which gets snapshotted after the initial setup. After that it can be rolled back for every module install.
 
 It's enough to setup a system with the Minimal Install group.
 
