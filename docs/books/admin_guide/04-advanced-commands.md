@@ -813,3 +813,43 @@ $ dnf download --downloadonly --downloaddir /var/tmp  --resolve  samba
 | ----------- | --------------------------------------------------------------- |
 | `--destdir` | The downloaded packages will be stored in the specified folder. |
 | `--resolve` | Also downloads the package dependencies.                        |
+
+## Check your Knowledge
+
+:heavy_check_mark: Which command displays the most frequent lines of a file first?
+
+* [ ] `sort firstnames.txt | uniq -c | sort -nr`  
+* [ ] `uniq -c firstnames.txt`  
+* [ ] `sort -nr firstnames.txt`  
+* [ ] None, you have to count by hand, on a rainy Sunday  
+
+:heavy_check_mark: Which command displays only the login and the shell of the users?
+
+* [ ] `cut -f 1,7 /etc/passwd`  
+* [ ] `cut -d ":" -f 1,7 /etc/passwd`  
+* [ ] `tr ":" /etc/passwd`  
+
+:heavy_check_mark: The `diff file1 file2` command displays nothing. Why?
+
+* [ ] The files are too different  
+* [ ] The files are identical  
+* [ ] `diff` is sulking  
+
+:heavy_check_mark: The disk is full. Which command shows which file system is concerned?
+
+* [ ] `uptime`  
+* [ ] `du -sh`  
+* [ ] `df -h`  
+* [ ] `rm -rf /`, and the problem is solved  
+
+:heavy_check_mark: Which option of `xargs` handles the names that contain spaces, when used with `find -print0`?
+
+* [ ] `-n 1`  
+* [ ] `-t`  
+* [ ] `-0`  
+
+:heavy_check_mark: What is the risk of `find ~ -type f | xargs tar cvf /tmp/backup.tar` with 40,000 files?
+
+* [ ] An incomplete backup, without any error message  
+* [ ] A backup that is too big  
+* [ ] None, it worked very well with 3 files  
