@@ -306,3 +306,41 @@ grep -c "/bin/bash" ~/users.txt
 | 7    | ++control+home++, type the comment, then ++enter++                        |
 | 8    | ++control+o++, then ++enter++                                             |
 | 9    | ++control+home++, then ++alt+t++, then ++control+x++, then ++"n"++        |
+
+## Check your Knowledge
+
+:heavy_check_mark: What does `^X` mean at the bottom of the screen?
+
+* [ ] Type `^`, then `X`  
+* [ ] Press ++control+x++  
+* [ ] The treasure is buried here  
+
+:heavy_check_mark: Which keys copy a line, without cutting it?
+
+* [ ] ++control+c++  
+* [ ] ++control+k++  
+* [ ] ++alt+6++  
+
+:heavy_check_mark: Which keys paste the text?
+
+* [ ] ++control+u++  
+* [ ] ++control+v++  
+* [ ] ++control+p++  
+
+:heavy_check_mark: How do you exit without saving?
+
+* [ ] `:q!`, out of habit  
+* [ ] ++control+x++, then ++"n"++  
+* [ ] ++control+x++, then ++"y"++  
+
+:heavy_check_mark: A script fails at line 42. How do you open it at this line?
+
+* [ ] `nano -42 script.sh`  
+* [ ] `nano script.sh`, then ++arrow-down++ and a lot of patience  
+* [ ] `nano +42 script.sh`  
+
+:heavy_check_mark: `nano` displays `File '/etc/hosts' is unwritable`. What does it mean?
+
+* [ ] The disk is full  
+* [ ] You do not have the right to modify this file  
+* [ ] The file is badly written  
