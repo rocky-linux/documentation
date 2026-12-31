@@ -1,5 +1,7 @@
 ---
 title: Advanced Linux Commands
+author: Antoine Le Morvan
+contributors: Steven Spencer, tianci li, Wale Soyinka, Srinivas Nishant Viswanadha, Serge Croisé, Patrick Starrenburg, Krista Burdine, Ganna Zhyrnova
 ---
 <!-- markdownlint-disable MD025 -->
 # Advanced Commands for Linux users
