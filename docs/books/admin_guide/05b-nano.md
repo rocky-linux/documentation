@@ -34,7 +34,7 @@ This simplicity explains its success. More and more administrators, especially t
 
     Both editors do the job, so choose the one that you prefer. If you choose `nano`, still learn how to open, modify, save, and exit a file with VI: one day, you will work on a server where `nano` is not installed.
 
-    As for the legend that says that real administrators have a beard and use VIM, nobody has ever proved it. The beard is optional too.
+    As for the legend that real administrators have a beard and use VIM, nobody has ever proved it. The beard is optional too.
 
 ## First steps
 
@@ -77,9 +77,9 @@ nano -l /home/rockstar/file
 | `-B`   | Keeps the previous version of the file, with a `~` at the end of its name, when saving. |
 | `-l`   | Shows the line numbers.                                                                 |
 | `-v`   | Opens the file in read-only mode, to read it without modifying it by mistake.           |
-| `+n`   | Opens the file at line `n`, for example the line given by an error message.             |
+| `+n`   | Opens the file at line `n`, for example, the line given by an error message.            |
 
-If the file does not exist, `nano` opens a blank page, and creates the file when you save it.
+If the file does not exist, `nano` opens a blank page and creates the file when you save it.
 
 !!! Note
 
@@ -87,7 +87,7 @@ If the file does not exist, `nano` opens a blank page, and creates the file when
 
 !!! Note "A bit of history"
 
-    The older versions of `nano` cut the long lines automatically, which could break a configuration file. Administrators learned to always type `nano -w` to avoid it. You will still find this option in many tutorials, but it is no longer necessary.
+    Older versions of `nano` cut long lines automatically, which could break a configuration file. To avoid it, administrators learned to always type `nano -w`. You will still find this option in many tutorials, but it is no longer necessary.
 
 ## Reading the screen
 
@@ -152,7 +152,7 @@ Without a selection, these shortcuts act on the whole line:
 
 To cut or copy several lines, press ++control+k++ or ++alt+6++ several times in a row: `nano` keeps them all, and ++control+u++ pastes them together. A single ++alt+u++ also brings back all the lines cut this way.
 
-To act on a part of the text only, select it first:
+To act on only part of the text, select it first:
 
 1. Move the cursor to the beginning of the text.
 2. Press ++alt+a++ to start the selection.
@@ -192,7 +192,7 @@ To replace a string:
 3. Type the new string, then press ++enter++.
 4. `nano` stops at each occurrence: press ++"y"++ to replace it, ++"n"++ to skip it, or ++"a"++ to replace them all.
 
-There is no special character to worry about: a path such as `/etc/hosts` is typed as it is.
+You do not need to worry about special characters: type a path such as `/etc/hosts` as it is.
 
 ## Saving and exiting
 
@@ -212,7 +212,7 @@ If there are unsaved changes, ++control+x++ asks `Save modified buffer?`:
 
 !!! Warning
 
-    If you do not have the right to modify the file, `nano` opens it anyway, but displays `File '/etc/hosts' is unwritable`. You can type, but when you save, the `Permission denied` error is displayed.
+    If you do not have the right to modify the file, `nano` opens it anyway, but displays `File '/etc/hosts' is unwritable`. You can type, but when you save, `nano` displays the `Permission denied` error.
 
     To keep your work, press ++control+o++ and save a copy in your home directory.
 
@@ -246,7 +246,7 @@ set tabstospaces
 
 ### Default editor
 
-Some commands open an editor by themselves, and it is often VI. They read the `EDITOR` variable to know which one you prefer. To choose `nano`, add this line at the end of your `~/.bashrc` file:
+Some commands open an editor themselves, often VI. They read the `EDITOR` variable to know which one you prefer. To choose `nano`, add this line at the end of your `~/.bashrc` file:
 
 ```bash
 export EDITOR=nano
