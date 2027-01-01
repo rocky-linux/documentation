@@ -6,9 +6,9 @@ contributors: Steven Spencer, tianci li, Wale Soyinka, Srinivas Nishant Viswanad
 <!-- markdownlint-disable MD025 -->
 # Advanced Commands for Linux users
 
-Advanced commands provide greater customization and controls in more specialized situations once you become familiar with basic commands.
+Once you are familiar with the basic commands, advanced commands give you more control in specialized situations.
 
-This chapter is optional. You can skip it for now and come back to it later, once you have some experience with the basic user commands of the [previous chapter](03-commands.md). It can also serve as a memory aid, to review these notions or to discover new commands.
+This chapter is optional. You can skip it for now and come back to it later, once you have some experience with the basic user commands of the [previous chapter](03-commands.md). It can also serve as a memory aid, to review these notions or discover new commands.
 
 If you are preparing for the LPIC-1 certification, do come back to it: most of these commands are part of the exam.
 
@@ -59,7 +59,7 @@ bin:/sbin/nologin
 
 ### `tr` command
 
-The `tr` command replaces or deletes characters. It does not accept a file name as an argument: it is used after a pipe, or with an input redirection.
+The `tr` command replaces or deletes characters. It does not accept a file name as an argument: use it after a pipe, or with an input redirection.
 
 ```bash
 tr [-d] [-s] characters1 [characters2]
@@ -85,13 +85,13 @@ ls -l /etc | tr -s " " | cut -d " " -f 5,9
 
 !!! Tip
 
-    The `cut` and `tr` commands are often used in scripts. You will find other examples in the [Learning Bash](../learning_bash/03-data-entry-and-manipulations.md#the-cut-command) book.
+    Scripts often use the `cut` and `tr` commands. You will find other examples in the [Learning Bash](../learning_bash/03-data-entry-and-manipulations.md#the-cut-command) book.
 
 ### `uniq` command
 
-The `uniq` command is a very powerful command, used with the `sort` command, especially for log file analysis. It allows you to display the entries of a sorted file by removing duplicates.
+The `uniq` command displays the lines of a sorted file without the duplicates. Combined with the `sort` command, it is powerful, especially for log file analysis.
 
-To illustrate how the `uniq` command works, let us use a `firstnames.txt` file containing a list of first names:
+The following examples use a `firstnames.txt` file, which contains a list of first names:
 
 ```text
 antoine
@@ -106,9 +106,9 @@ steven
 
 !!! Note
 
-    `uniq` requires the input file to be sorted before running because it only compares consecutive lines.
+    Sort the file before you run `uniq`, because it only compares consecutive lines.
 
-With no argument, the `uniq` command will not display identical lines that follow each other in the `firstnames.txt` file:
+Without any option, the `uniq` command displays only once the identical lines that follow each other in the `firstnames.txt` file:
 
 ```bash
 $ sort firstnames.txt | uniq
@@ -118,7 +118,7 @@ steven
 xavier
 ```
 
-To display only the rows that appear only once, use the `-u` option:
+To display only the lines that appear once, use the `-u` option:
 
 ```bash
 $ sort firstnames.txt | uniq -u
@@ -157,7 +157,7 @@ $ sort firstnames.txt | uniq -c
       2 xavier
 ```
 
-The options can be combined, for example to count only the lines that appear at least twice:
+You can combine the options, for example to count only the lines that appear at least twice:
 
 ```bash
 $ sort firstnames.txt | uniq -cd
@@ -170,7 +170,7 @@ The `-i` option ignores the case: `Steven` and `steven` are then considered iden
 
 !!! Tip
 
-    To sort the result from the most frequent to the least frequent, add a second `sort`. This is a classic of log file analysis, to find the most frequent IP addresses or errors:
+    To sort the result from the most frequent to the least frequent, add a second `sort`. Administrators often do this in log file analysis, to find the most frequent IP addresses or errors:
 
     ```bash
     $ sort firstnames.txt | uniq -c | sort -nr
@@ -182,7 +182,7 @@ The `-i` option ignores the case: `Steven` and `steven` are then considered iden
 
 ### `diff` command
 
-The `diff` command displays the differences between two files. It is very useful to compare a configuration file with its backup, for example.
+The `diff` command displays the differences between two files. For example, use it to compare a configuration file with its backup.
 
 ```bash
 diff [-u] [-y] [-r] [-q] file1 file2
@@ -223,7 +223,7 @@ These small commands each do a single thing. They are less common, but useful to
 | `od -c file`               | Displays all the characters, including the invisible ones.                                                       |
 | `zcat file.gz`             | Displays a compressed file without decompressing it. `bzcat` and `xzcat` do the same for `.bz2` and `.xz` files. |
 
-The `od` command helps to understand why a file that looks correct does not work. Here, the `\r` shows that the file comes from Windows:
+The `od` command helps you understand why a file that looks correct does not work. Here, the `\r` shows that the file comes from Windows:
 
 ```bash
 $ od -c windows.conf
@@ -239,17 +239,17 @@ $ od -c windows.conf
 
 ### `tree` command
 
-Expand the files or directories in the directory in a tree-like manner.
+The `tree` command displays the contents of a directory as a tree.
 
-| Options | Description                                      |
-| ------- | ------------------------------------------------ |
-| `-a`    | All files are listed.                            |
-| `-h`    | Prints the size in a more human-readable way.    |
-| `-u`    | Displays file owner or UID number.               |
-| `-g`    | Displays file group owner or GID number.         |
-| `-p`    | Print the protections for each file.             |
-| `-d`    | Displays only the directories.                   |
-| `-L n`  | Limits the display to `n` levels of directories. |
+| Options | Description                                          |
+| ------- | ---------------------------------------------------- |
+| `-a`    | Displays all the files, even the hidden ones.        |
+| `-h`    | Displays the sizes in a human-readable format.       |
+| `-u`    | Displays the owner of the files, or their UID.       |
+| `-g`    | Displays the group owner of the files, or their GID. |
+| `-p`    | Displays the permissions of each file.               |
+| `-d`    | Displays only the directories.                       |
+| `-L n`  | Limits the display to `n` levels of directories.     |
 
 For example:
 
@@ -295,7 +295,7 @@ Change: 2024-01-24 16:37:34.315995221 +0800
 
 !!! Note
 
-    Many of the notions below (inodes, blocks, links, rights) are covered in the [File System](07-file-systems.md) chapter. You do not need to know them all for now.
+    The [File System](07-file-systems.md) chapter covers many of the notions below (inodes, blocks, links, rights). You do not need to know them all for now.
 
 `File`
 :   Path of the file.
@@ -332,7 +332,7 @@ Change: 2024-01-24 16:37:34.315995221 +0800
 
 !!! Tip
 
-    For performance reasons, the `atime` is not updated at each access: by default, it is only updated if the file has been modified since the last access, or if the last access was more than one day ago.
+    For performance reasons, the system does not update the `atime` at each access: by default, it updates it only if the file has changed since the last access, or if the last access was more than one day ago.
 
 The `-c` option displays only the chosen information, which is useful in a script:
 
@@ -352,7 +352,7 @@ $ sha256sum src/sample.txt
 87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7  src/sample.txt
 ```
 
-It is mostly used to check that a downloaded file is complete and has not been modified. For example, the Rocky Linux download site provides a `CHECKSUM` file next to the ISO images. Download both files to the same directory, then use the `-c` option:
+Use it mostly to check that a downloaded file is complete and that nobody has modified it. For example, the Rocky Linux download site provides a `CHECKSUM` file next to the ISO images. Download both files to the same directory, then use the `-c` option:
 
 ```bash
 $ sha256sum -c CHECKSUM --ignore-missing
@@ -366,13 +366,13 @@ Rocky-10.3-20261112.0-x86_64-boot.iso: OK
 
 !!! Note
 
-    There are similar commands for other algorithms, such as `sha512sum` and `md5sum`. They are used in the same way. You will still find `md5sum` on many download sites, but it only protects against transfer errors: it is possible to create two different files with the same MD5 checksum.
+    Similar commands exist for other algorithms, such as `sha512sum` and `md5sum`, and work in the same way. You will still find MD5 checksums on many download sites, but they only protect against transfer errors: anyone can create two different files with the same MD5 checksum.
 
 ### `install` command
 
-Contrary to what its name might suggest, the `install` command is not used to install new packages.
+Contrary to what its name suggests, the `install` command does not install new packages.
 
-This `install` command combines file copying (`cp`) and directory creation (`mkdir`), with rights management (`chmod`, `chown`) and other useful functionalities (like backups).
+It combines file copying (`cp`) and directory creation (`mkdir`) with rights management (`chmod`, `chown`) and other useful features, such as backups.
 
 ```bash
 install source dest
@@ -382,20 +382,20 @@ install -d directory
 
 Options:
 
-| Options       | Remarks                                                       |
-| ------------- | ------------------------------------------------------------- |
-| `-b`          | Creates a backup of destination file.                         |
-| `-S suffix`   | Specifies the suffix of the backup file (`~` by default).     |
-| `-d`          | Treats arguments as directory names.                          |
-| `-D`          | Creates all leading components before copying SOURCE to DEST. |
-| `-g` and `-o` | Sets ownership.                                               |
-| `-m`          | Sets permissions.                                             |
-| `-p`          | Preserves the timestamps of the sources files.                |
-| `-t`          | Copies all source arguments to the directory.                 |
+| Options       | Remarks                                                                 |
+| ------------- | ----------------------------------------------------------------------- |
+| `-b`          | Creates a backup of the destination file.                               |
+| `-S suffix`   | Specifies the suffix of the backup file (`~` by default).               |
+| `-d`          | Creates the directories given as arguments.                             |
+| `-D`          | Creates the missing directories of the destination path before copying. |
+| `-g` and `-o` | Set the group owner and the owner.                                      |
+| `-m`          | Sets the permissions.                                                   |
+| `-p`          | Preserves the timestamps of the source files.                           |
+| `-t`          | Copies all the source files to this directory.                          |
 
 !!! Note
 
-    There are options for managing the SELinux context (see the manual page).
+    Other options manage the SELinux context (see the manual page).
 
     Without the `-m` option, the copied file gets the `755` rights, and is therefore executable, whatever the rights of the source file.
 
@@ -413,7 +413,7 @@ Copy a file from a source location to a directory:
 install src/sample.txt ~/samples/
 ```
 
-These two commands could have been carried out with a single command:
+A single command can do the same thing:
 
 ```bash
 $ install -v -D -t ~/samples/ src/sample.txt
@@ -421,7 +421,7 @@ install: creating directory '/home/rockstar/samples'
 'src/sample.txt' -> '/home/rockstar/samples/sample.txt'
 ```
 
-This command already saves time. Combine it with rights management to improve the time savings:
+This command already saves time. To save even more, combine it with rights management:
 
 ```bash
 install -v -m 644 -D -t ~/samples/ src/sample.txt
@@ -429,18 +429,18 @@ install -v -m 644 -D -t ~/samples/ src/sample.txt
 
 !!! Note
 
-    The `-o` and `-g` options, which change the owner and the owner group, are mostly used by administrators: an ordinary user cannot give a file to someone else.
+    The `-o` and `-g` options, which change the owner and the owner group, are mostly for administrators: an ordinary user cannot give a file to someone else.
 
-You can also create a backup of existing files thanks to the `-b` option:
+The `-b` option creates a backup of the existing files:
 
 ```bash
 $ install -v -b -D -t ~/samples/ src/sample.txt
 'src/sample.txt' -> '/home/rockstar/samples/sample.txt' (backup: '/home/rockstar/samples/sample.txt~')
 ```
 
-As you can see, the `install` command creates a backup file with a `~` tilde appended to the original file name.
+The `install` command adds a tilde (`~`) at the end of the original file name to name the backup.
 
-The suffix can be specified thanks to the `-S` option:
+The `-S` option specifies another suffix:
 
 ```bash
 $ install -v -b -S ".bak" -D -t ~/samples/ src/sample.txt
@@ -458,7 +458,7 @@ $ which find
 /usr/bin/find
 ```
 
-With the `-a` option, it displays all the locations, and not only the first one. It is useful when two versions of the same program are installed.
+With the `-a` option, it displays all the locations, not only the first one, for example when the system has two versions of the same program.
 
 ### `uptime` and `uname` commands
 
@@ -469,7 +469,7 @@ $ uptime
  16:21:16 up 2 days,  8:18,  1 user,  load average: 0.42, 0.73, 0.79
 ```
 
-The three values of the load average correspond to the last 1, 5, and 15 minutes. They are to be compared with the number of processors, displayed by the `nproc` command: a load that stays higher than this number means that processes are waiting.
+The three values of the load average correspond to the last 1, 5, and 15 minutes. Compare them with the number of processors, which the `nproc` command displays: a load that stays higher than this number means that processes are waiting.
 
 The `uname` command displays information about the system. The most useful options are:
 
@@ -501,7 +501,7 @@ Swap:          2.0Gi          0B       2.0Gi
 
 !!! Tip
 
-    Look at the `available` column rather than `free`. Linux uses the free memory as a cache to speed up the access to files, and gives it back to the applications when they need it: a low `free` value is not a problem.
+    Look at the `available` column rather than `free`. Linux uses the free memory as a cache to speed up file access, and gives it back to the applications when they need it: a low `free` value is not a problem.
 
 ### `df` and `du` commands
 
@@ -525,7 +525,7 @@ Filesystem           Size  Used Avail Use% Mounted on
 | `-s`            | Displays only the total size of each argument.         |
 | `--max-depth=n` | Limits the display to this number of directory levels. |
 
-When a file system is full, `df` shows which one, then `du` helps to find the largest directories:
+When a file system is full, `df` shows which one, and then `du` helps you find the largest directories:
 
 ```bash
 du -h --max-depth=1 /home/rockstar | sort -hr | head
@@ -533,15 +533,15 @@ du -h --max-depth=1 /home/rockstar | sort -hr | head
 
 !!! Note
 
-    File systems and inodes are covered in the [File System](07-file-systems.md) chapter.
+    The [File System](07-file-systems.md) chapter covers file systems and inodes.
 
 ### `psmisc` package
 
-The `psmisc` package contains utilities for managing system processes:
+The `psmisc` package contains utilities to manage system processes:
 
-* `pstree`: the `pstree` command displays the current processes on the system in a tree-like structure.
-* `killall`: the `killall` command sends a kill signal to all processes identified by name.
-* `fuser`: the `fuser` command identifies the `PID` of processes that use the specified files or file systems.
+* `pstree` displays the current processes on the system as a tree.
+* `killall` sends a kill signal to all the processes that have the given name.
+* `fuser` identifies the `PID` of the processes that use the specified files or file systems.
 
 Examples:
 
@@ -584,21 +584,21 @@ $ fuser -k ~/myfile
 
 !!! Note
 
-    A user can only stop their own processes. Processes, signals, and the options of `killall` and `pstree` are covered in the [Process Management](08-process.md) chapter.
+    A user can only stop their own processes. The [Process Management](08-process.md) chapter covers processes, signals, and the options of `killall` and `pstree`.
 
 ## Repeating commands
 
 ### `watch` command
 
-The `watch` command regularly executes a command and displays the result in the terminal in full screen.
+The `watch` command runs a command at regular intervals, and displays the result in full screen in the terminal.
 
-The `-n` option allows you to specify the number of seconds between each execution of the command.
+The `-n` option specifies the number of seconds between two runs of the command.
 
 The `-d` option highlights what changed since the previous execution, and the `-g` option stops the command as soon as the result changes.
 
 !!! Note
 
-    To exit the `watch` command, you must type the keys: ++control+c++ to kill the process.
+    To exit the `watch` command, press ++control+c++.
 
 Examples:
 
@@ -618,7 +618,7 @@ chrony:x:995:992::/var/lib/chrony:/sbin/nologin
 sshd:x:74:74:Privilege-separated SSH:/var/empty/sshd:/sbin/nologin
 ```
 
-* Monitoring the number of files in a folder:
+* Monitor the number of files in a directory:
 
 ```bash
 watch -n 1 'ls -l | wc -l'
@@ -632,11 +632,11 @@ watch -t -n 1 date
 
 ### `xargs` command
 
-The `xargs` command allows the construction and execution of command lines from standard input.
+The `xargs` command builds and runs command lines from the standard input.
 
-The `xargs` command reads whitespace or linefeed delimited arguments from standard input, and executes the command (`/bin/echo` by default) one or more times using the initial arguments followed by the arguments read from standard input.
+It reads arguments, separated by spaces or line feeds, from the standard input. It then runs the command (`/bin/echo` by default) one or more times, with the initial arguments followed by those read from the standard input.
 
-A first and simplest example would be the following:
+Here is the simplest example:
 
 ```bash
 $ xargs
@@ -647,16 +647,16 @@ xargs
 use of xargs
 ```
 
-The `xargs` command waits for an input from the standard **stdin** input. Three lines are entered. The end of the user input is specified to `xargs` by the keystroke sequence ++ctrl+d++. `xargs` then executes the default command `echo` followed by the three arguments corresponding to the user input, namely:
+The `xargs` command waits for an input from the standard input, **stdin**. The user enters three lines, and then presses ++ctrl+d++ to end the input. `xargs` then runs the default command, `echo`, followed by the three arguments entered by the user:
 
 ```bash
 $ echo "use" "of" "xargs"
 use of xargs
 ```
 
-It is possible to specify a command to be run by `xargs`.
+You can specify the command that `xargs` runs.
 
-In the following example, `xargs` will run the command `ls -ld` on the set of folders specified in the standard input:
+In the following example, `xargs` runs the `ls -ld` command on the directories given in the standard input:
 
 ```bash
 $ xargs ls -ld
@@ -669,9 +669,9 @@ dr-xr-x---. 2 root root 4096 Apr  5 15:52 /root
 drwxrwxrwt. 3 root root 4096 Apr  6 10:25 /tmp
 ```
 
-In practice, the `xargs` command executed the `ls -ld /home /tmp /root` command.
+In practice, `xargs` ran the `ls -ld /home /tmp /root` command.
 
-What happens if the command to be executed does not accept multiple arguments, such as with the `find` command? The following examples search a `~/logs` directory, which contains a few log files:
+What happens if the command does not accept multiple arguments, as is the case with the `-name` option of `find`? The following examples search a `~/logs` directory, which contains a few log files:
 
 ```bash
 $ xargs find ~/logs -name
@@ -681,14 +681,14 @@ $ xargs find ~/logs -name
 find: paths must precede expression: `*.log'
 ```
 
-The `xargs` command attempted to execute the `find` command with multiple arguments behind the `-name` option, which caused `find` to generate an error:
+`xargs` tried to run `find` with several arguments after the `-name` option, which caused an error:
 
 ```bash
 $ find ~/logs -name "*.old" "*.log"
 find: paths must precede expression: `*.log'
 ```
 
-In this case, the `xargs` command must be forced to execute the `find` command several times (once per line entered as standard input). The `-L` option followed by an **integer** allows you to specify the maximum number of lines to be processed with the command at one time:
+In this case, force `xargs` to run `find` several times, once per line of the standard input. The `-L` option, followed by an **integer**, specifies the maximum number of lines to process in each run:
 
 ```bash
 $ xargs -L 1 find ~/logs -name
@@ -700,7 +700,7 @@ $ xargs -L 1 find ~/logs -name
 <CTRL+D>
 ```
 
-To specify both arguments on the same line, use the `-n 1` option, which limits the number of arguments instead of the number of lines:
+If both arguments are on the same line, use the `-n 1` option, which limits the number of arguments instead of the number of lines:
 
 ```bash
 $ xargs -n 1 find ~/logs -name
@@ -711,7 +711,7 @@ $ xargs -n 1 find ~/logs -name
 <CTRL+D>
 ```
 
-Case study of a backup with a `tar` based on a search (the `tar` command is covered in the [Backup and Restore](09-backups.md) chapter):
+Here is a backup with `tar`, based on a search (the [Backup and Restore](09-backups.md) chapter covers the `tar` command):
 
 ```bash
 $ find ~/logs -name "*.log" -mtime -1 | xargs tar cvfP ~/logs.tar
@@ -730,15 +730,15 @@ $ tar tvfP ~/logs.tar
     find ~/logs -name "*.log" -mtime -1 -print0 | tar cvfP ~/logs.tar --null -T -
     ```
 
-The special feature of the `xargs` command is that it places the input argument at the end of the called command. This works very well with the above example since the files passed in will form the list of files to be added to the archive.
+`xargs` places the input arguments at the end of the command that it runs. This works well in the above example, because these arguments are the files to add to the archive.
 
-Using the example of the `cp` command, to copy a list of files in a directory, this list of files will be added at the end of the command... but what the `cp` command expects at the end of the command is the destination. To do this,  use the `-I` option to put the input arguments somewhere else than at the end of the line.
+With the `cp` command, it does not work: `xargs` adds the list of files at the end, where `cp` expects the destination. In this case, use the `-I` option to place the input arguments elsewhere in the line.
 
 ```bash
 find ~/logs -type f -name "*.log" | xargs -I % cp % ~/backup
 ```
 
-The `-I` option allows you to specify a character (the `%` character in the above example) where the input files to `xargs` will be placed.
+The `-I` option specifies a character (`%` in the above example), which `xargs` replaces with the input files.
 
 The main options of the `xargs` command are:
 
@@ -755,21 +755,21 @@ The main options of the `xargs` command are:
 
 ### `yum-utils` package
 
-The `yum-utils` package is a collection of utilities, built for `yum` by various authors, which make it easier and more powerful to use.
+The `yum-utils` package is a collection of utilities, written by various authors, which make `yum` easier to use and more powerful.
 
 !!! Note
 
-    While `yum` has been replaced by `dnf` in Rocky Linux 8, the package name has remained `yum-utils`, although it can be installed as `dnf-utils` as well. These are classic YUM utilities implemented as CLI shims on top of DNF to maintain backwards compatibility with `yum-3`.
+    While `dnf` has replaced `yum` in Rocky Linux 8, the package is still named `yum-utils`, although you can also install it as `dnf-utils`. These are classic YUM utilities implemented as CLI shims on top of DNF to maintain backwards compatibility with `yum-3`.
 
-Here are some examples of these utilities. They only query or download packages. Installing them is covered in the [Software Management](13-softwares.md) chapter.
+Here are some examples of these utilities. They only query or download packages. The [Software Management](13-softwares.md) chapter explains how to install them.
 
 #### `repoquery` command
 
-The `repoquery` command is used to query the packages in the repository.
+The `repoquery` command queries the packages in the repositories.
 
 Examples of use:
 
-* Display the dependencies of a package (it can be a software package that has been installed or not installed), equivalent to `dnf deplist <package-name>`
+* Display the dependencies of a package (installed or not), equivalent to `dnf deplist <package-name>`
 
 ```bash
 repoquery --requires <package-name>
@@ -799,13 +799,13 @@ $ repoquery -l yum-utils
 
 #### `yumdownloader` command
 
-The `yumdownloader` command downloads RPM packages from the repositories.  Equivalent to `dnf download --downloadonly --downloaddir ./  package-name`
+The `yumdownloader` command downloads RPM packages from the repositories. It is equivalent to `dnf download --downloadonly --downloaddir ./  package-name`
 
 !!! Note
 
-    This command is very useful to quickly build a local repository of a few rpms!
+    With this command, you can quickly build a local repository of a few RPM packages.
 
-Example: `yumdownloader` will download the _samba_ rpm package and all its dependencies:
+Example, to download the _samba_ RPM package and all its dependencies:
 
 ```bash
 $ yumdownloader --destdir /var/tmp --resolve samba
@@ -813,10 +813,10 @@ $ yumdownloader --destdir /var/tmp --resolve samba
 $ dnf download --downloadonly --downloaddir /var/tmp  --resolve  samba
 ```
 
-| Options     | Comments                                                        |
-| ----------- | --------------------------------------------------------------- |
-| `--destdir` | The downloaded packages will be stored in the specified folder. |
-| `--resolve` | Also downloads the package dependencies.                        |
+| Options     | Comments                                                   |
+| ----------- | ---------------------------------------------------------- |
+| `--destdir` | Stores the downloaded packages in the specified directory. |
+| `--resolve` | Also downloads the package dependencies.                   |
 
 ## Practical exercise
 
