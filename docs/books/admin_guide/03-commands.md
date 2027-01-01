@@ -2040,3 +2040,16 @@ grep -c nologin ../logs/users.txt
 
 * [ ] `cd /tmp/work && rm -rf *`  
 * [ ] `cd /tmp/work ; rm -rf *`
+
+:heavy_check_mark: You are in `/home/rockstar/docs`. Which path leads to `/home/rockstar/logs`? (2 answers)
+
+* [ ] `./logs`  
+* [ ] `../logs`  
+* [ ] `~/logs`  
+* [ ] `/logs`  
+
+:heavy_check_mark: Which command deletes the file named `my notes.txt`?
+
+* [ ] `rm my notes.txt`  
+* [ ] `rm "my notes.txt"`  
+* [ ] `rm my, notes.txt, and nothing else please`  
