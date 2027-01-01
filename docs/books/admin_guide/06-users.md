@@ -1017,3 +1017,47 @@ In step 8, `ls -l` displays the old `UID` of Carine instead of her name, `1002` 
 -rw-r--r--. 1 1002 project 0 Jan  1 14:02 budget.txt
 -rw-r--r--. 1 1002 project 0 Jan  1 14:02 plan.txt
 ```
+
+## Check your Knowledge
+
+:heavy_check_mark: What makes `root` the superuser?
+
+* [ ] Its name  
+* [ ] Its `UID`, which is 0  
+* [ ] Its strong character  
+
+:heavy_check_mark: Where are the encrypted passwords of the users?
+
+* [ ] In `/etc/passwd`, as its name says  
+* [ ] In `/etc/shadow`  
+* [ ] In `/etc/login.defs`  
+
+:heavy_check_mark: Alain is a member of `GroupA`. You run `sudo usermod -G wheel alain`. What happens?
+
+* [ ] Alain joins `wheel`, and stays in `GroupA`  
+* [ ] Nothing, `-G` only works with `useradd`  
+* [ ] Alain joins `wheel`, but leaves `GroupA`  
+
+:heavy_check_mark: Each new user must find a `README.txt` file in their home directory. Where do you put it?
+
+* [ ] In `/etc/skel`  
+* [ ] In `/home`  
+* [ ] In an email, and you hope that someone reads it  
+
+:heavy_check_mark: What does `sudo chage -d 0 philippe` do?
+
+* [ ] It deletes the account of Philippe  
+* [ ] It removes the password of Philippe  
+* [ ] It forces Philippe to change the password at the next login  
+
+:heavy_check_mark: `ls -l` displays `1002` instead of the owner of a file. Why?
+
+* [ ] The account of the owner no longer exists  
+* [ ] The file is encrypted  
+* [ ] The owner wants to stay anonymous  
+
+:heavy_check_mark: A colleague leaves the company, and has an SSH key. How do you block the account?
+
+* [ ] `sudo passwd -l carine`  
+* [ ] `sudo usermod -L -e 1 carine`  
+* [ ] By asking them kindly not to log in anymore  
