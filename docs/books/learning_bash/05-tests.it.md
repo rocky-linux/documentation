@@ -263,7 +263,7 @@ echo $?
 La combinazione di test consente di eseguire più test con un unico comando. È possibile testare più volte lo stesso argomento (file, stringa o numero) o argomenti diversi.
 
 ```bash
-[ option1 argument1 [-a|-o] option2 argument 2 ]
+[ option1 argument1 [-a|-o] option2 argument2 ]
 ```
 
 ```bash
