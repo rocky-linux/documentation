@@ -1,7 +1,9 @@
 ---
 title: User Management
+author: Antoine Le Morvan
+contributors: Steven Spencer, tianci li, Serge Croisé, Ganna Zhyrnova, Patrick Starrenburg, Ezequiel Bruni, Stephen Simpson
 ---
-
+<!-- markdownlint-disable MD025 -->
 # User Management
 
 In this chapter you will learn how to manage users.
