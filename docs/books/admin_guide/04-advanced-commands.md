@@ -10,6 +10,8 @@ Advanced commands provide greater customization and controls in more specialized
 
 This chapter is optional. You can skip it for now and come back to it later, once you have some experience with the basic user commands of the [previous chapter](03-commands.md). It can also serve as a memory aid, to review these notions or to discover new commands.
 
+If you are preparing for the LPIC-1 certification, do come back to it: most of these commands are part of the exam.
+
 All the examples work with an ordinary user account. Some packages, such as `tree`, `psmisc`, and `yum-utils`, may be missing from a minimal installation: in this case, ask your administrator to install them.
 
 ****
@@ -26,7 +28,7 @@ All the examples work with an ordinary user account. Some packages, such as `tre
 
 | Knowledge | Complexity           | Reading time |
 | --------- | -------------------- | ------------ |
-| :star:    | :star: :star: :star: | 40 minutes   |
+| :star:    | :star: :star: :star: | 45 minutes   |
 
 ****
 
@@ -209,6 +211,30 @@ The lines that begin with a `-` only exist in the first file, and those that beg
 | `-r`   | Compares two directories and their subdirectories.        |
 | `-q`   | Only indicates whether the files are different.           |
 
+### Other text commands
+
+These small commands each do a single thing. They are less common, but useful to know:
+
+| Command                    | Description                                                                                                      |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `nl file`                  | Displays the file with the line numbers. Unlike `cat -n`, it does not number the empty lines.                    |
+| `paste file1 file2`        | Displays the files side by side: line 1 of each file, then line 2, etc.                                          |
+| `split -l 1000 file part-` | Cuts the file into files of 1000 lines, named `part-aa`, `part-ab`, etc.                                         |
+| `od -c file`               | Displays all the characters, including the invisible ones.                                                       |
+| `zcat file.gz`             | Displays a compressed file without decompressing it. `bzcat` and `xzcat` do the same for `.bz2` and `.xz` files. |
+
+The `od` command helps to understand why a file that looks correct does not work. Here, the `\r` shows that the file comes from Windows:
+
+```bash
+$ od -c windows.conf
+0000000   p   o   r   t   =   8   0  \r  \n
+0000011
+```
+
+!!! Note
+
+    Two other commands are essential to process text: `sed` and `awk`. They have their own book, [Sed, Awk, and Grep](../sed_awk_grep/index.md).
+
 ## File management
 
 ### `tree` command
@@ -338,6 +364,10 @@ Rocky-10.3-20261112.0-x86_64-boot.iso: OK
 | `-c file`          | Checks the files against the checksums listed in this file.                     |
 | `--ignore-missing` | Ignores the files of the list that are not present, instead of failing on them. |
 
+!!! Note
+
+    There are similar commands for other algorithms, such as `sha512sum` and `md5sum`. They are used in the same way. You will still find `md5sum` on many download sites, but it only protects against transfer errors: it is possible to create two different files with the same MD5 checksum.
+
 ### `install` command
 
 Contrary to what its name might suggest, the `install` command is not used to install new packages.
@@ -419,42 +449,16 @@ $ install -v -b -S ".bak" -D -t ~/samples/ src/sample.txt
 
 ## System information
 
-### `env` command and `$PATH` variable
+### `which` command
 
-The shell keeps settings in **environment variables**. The `env` command displays them:
-
-```bash
-$ env
-SHELL=/bin/bash
-HISTSIZE=1000
-HOME=/home/rockstar
-LANG=en_US.UTF-8
-USER=rockstar
-PATH=/home/rockstar/.local/bin:/home/rockstar/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
-…
-```
-
-To display only one of them, use `echo` with a `$` before its name.
-
-The `$PATH` variable is the most important one: it contains the list of the directories, separated by a `:`, where the shell looks for commands. The shell runs the first one it finds. The `which` command displays its location:
+The `which` command displays the location of a command. It searches the directories of the [`$PATH` variable](03-commands.md#environment-variables-and-path), in order:
 
 ```bash
-$ which ls
-/usr/bin/ls
+$ which find
+/usr/bin/find
 ```
 
-If the command is not in any of these directories, the shell does not find it, even if the file is in the current directory. You must then give its path:
-
-```bash
-$ hello.sh
-bash: hello.sh: command not found
-$ ./hello.sh
-Hello!
-```
-
-!!! Tip
-
-    `~/bin` is in the `$PATH` of the users by default: create this directory, and put your own scripts in it to run them from anywhere. Variables are covered in the [Learning Bash](../learning_bash/02-using-variables.md) book.
+With the `-a` option, it displays all the locations, and not only the first one. It is useful when two versions of the same program are installed.
 
 ### `uptime` and `uname` commands
 
@@ -813,6 +817,63 @@ $ dnf download --downloadonly --downloaddir /var/tmp  --resolve  samba
 | ----------- | --------------------------------------------------------------- |
 | `--destdir` | The downloaded packages will be stored in the specified folder. |
 | `--resolve` | Also downloads the package dependencies.                        |
+
+## Practical exercise
+
+You receive a small log file from a web server. Each line contains an address, a page, and a result code. Do this exercise with your standard user account.
+
+1. Create the `~/lab` directory, and go to it. Create the `access.log` file with the lines below: type `cat > access.log`, paste the lines, press ++enter++, and then ++ctrl+d++.
+
+    ```text
+    192.168.1.10 /index.html 200
+    192.168.1.12 /login 401
+    192.168.1.12 /login 401
+    192.168.1.10 /style.css 200
+    192.168.1.15 /index.html 200
+    192.168.1.12 /login 401
+    ```
+
+2. Display only the addresses.
+3. Count the lines of each address, the most frequent first. Which address fails to log in?
+4. Save the checksum of `access.log` in the `SUMS` file, and check it.
+5. Copy `access.log` to `new.log`, and add a line to `new.log`. Display the differences between both files.
+6. Replace `access.log` with `new.log`, and check the checksum again. What happens?
+7. Create an empty file named `my report.txt`. With `find` and `xargs`, run `ls -l` on all the files of `~/lab`.
+8. Display the size of `~/lab`, and the free space of the file system that contains it.
+9. Return to your home directory, and delete `~/lab`.
+
+### Solution
+
+For step 3, the address is `192.168.1.12`. In step 6, the check fails, because the file has changed.
+
+```bash
+# Step 1
+mkdir ~/lab
+cd ~/lab
+# Step 2
+cut -d " " -f 1 access.log
+# Step 3
+cut -d " " -f 1 access.log | sort | uniq -c | sort -nr
+# Step 4
+sha256sum access.log > SUMS
+sha256sum -c SUMS
+# Step 5
+cp access.log new.log
+echo "192.168.1.15 /old-page 404" >> new.log
+diff -u access.log new.log
+# Step 6
+mv new.log access.log
+sha256sum -c SUMS
+# Step 7
+touch "my report.txt"
+find ~/lab -type f -print0 | xargs -0 ls -l
+# Step 8
+du -sh ~/lab
+df -h ~/lab
+# Step 9
+cd
+rm -r ~/lab
+```
 
 ## Check your Knowledge
 
