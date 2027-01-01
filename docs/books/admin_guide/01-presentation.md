@@ -24,7 +24,7 @@ In this chapter, you will learn about GNU/Linux distributions.
 
 | Knowledge | Complexity | Reading time |
 | --------- | ---------- | ------------ |
-| :star:    | :star:     | 40 minutes   |
+| :star:    | :star:     | 45 minutes   |
 
 ****
 
@@ -36,19 +36,19 @@ Linux, UNIX, BSD, Windows, and macOS are all **operating systems**.
 
     An operating system is a **set of programs that manages the available resources of a computer**.
 
-As part of this management of resources, the operating system has to:
+As part of this management of resources, the operating system must:
 
 * Manage the **physical** or **virtual** memory.
 
-    * The **physical memory** is made up of the RAM modules and the processor cache memory, which are used for program execution.
+    * The **physical memory** consists of the RAM modules and the processor cache memory, which programs use to run.
 
-    * The **virtual memory** is the memory space that the system presents to programs. It combines the physical memory with a location on the disk (the **swap** space), which allows the unloading of the physical memory when it is full.
+    * The **virtual memory** is the memory space that the system presents to programs. It combines the physical memory with a location on the disk (the **swap** space), which relieves the physical memory when it is full.
 
 * Intercept **access to peripherals**.
   Software can rarely access hardware directly (except for graphics cards for specific needs).
 
 * Provide applications with proper **task management**.
-  The operating system is responsible for scheduling processes to occupy the processor.
+  The operating system schedules the processes that occupy the processor.
 
 * **Protect files** from unauthorized access.
 
@@ -63,11 +63,11 @@ As part of this management of resources, the operating system has to:
 #### UNIX
 
 * **1964 — 1968**:
-  MULTICS (MULTiplexed Information and Computing Service) is developed by MIT, Bell Labs (AT&T) and General Electric.
+  MULTICS (MULTiplexed Information and Computing Service) is developed by MIT, Bell Labs (AT&T), and General Electric.
 
-* **1969 — 1971**: After the withdrawal of Bell Labs from the project (1969), two developers, Ken Thompson and Dennis Ritchie (joined later by Brian Kernighan), judging MULTICS to be too complex, begin development of UNIX (UNiplexed Information and Computing Service). While it was created in Assembly language, the creators of UNIX eventually developed the B language and then the C language (1972), and rewrote the UNIX kernel in C (1973). As it was developed in 1970, the reference (epoch) date for the start of time of UNIX/Linux systems is set at January 01, 1970.
+* **1969 — 1971**: After the withdrawal of Bell Labs from the project (1969), two developers, Ken Thompson and Dennis Ritchie (joined later by Brian Kernighan), judging MULTICS to be too complex, begin development of UNIX (UNiplexed Information and Computing Service). They first write it in assembly language, and eventually develop the B language and then the C language (1972), and rewrite the UNIX kernel in C (1973). UNIX dates from this period, so the reference date (epoch) of UNIX/Linux systems is January 1, 1970.
 
-C remains one of the most popular programming languages today. A low-level language close to the hardware, it allows the operating system to be adapted to any machine architecture having a C compiler.
+C remains one of the most popular programming languages today. This low-level language, close to the hardware, makes it possible to adapt the operating system to any machine architecture that has a C compiler.
 
 UNIX is an open and evolving operating system that has played a major role in the history of computing. It forms the basis for many other systems, such as Linux, BSD, macOS, etc.
 
@@ -75,13 +75,13 @@ UNIX remains relevant today (HP-UX, AIX, Solaris, etc.).
 
 #### GNU Project
 
-* **1984**: Richard Matthew Stallman launched the GNU (GNU's Not Unix) Project, which aims to establish a **free** and **open** Unix system, in which the more important tools are: gcc compiler, bash shell, Emacs editor and so on. GNU is a Unix-like operating system. The development of GNU, started in January 1984, is known as the GNU Project. Many of the programs in GNU are released under the auspices of the GNU Project; those we call GNU packages.
+* **1984**: Richard Matthew Stallman launched the GNU (GNU's Not Unix) Project, which aims to establish a **free** and **open** Unix system, in which the more important tools are: gcc compiler, bash shell, Emacs editor, etc. GNU is a Unix-like operating system. The development of GNU, started in January 1984, is known as the GNU Project. Many of the programs in GNU are released under the auspices of the GNU Project; those we call GNU packages.
 
 * **1990**: GNU's own kernel, the GNU Hurd, was started in 1990 (before Linux was started).
 
 #### MINIX
 
-* **1987**: Andrew S. Tanenbaum develops MINIX, a simplified UNIX, to teach operating systems in a simple way. Mr. Tanenbaum makes the source code of his operating system available.
+* **1987**: Andrew S. Tanenbaum develops MINIX, a simplified UNIX, to teach operating systems in a simple way, and makes its source code available.
 
 #### Linux
 
@@ -89,7 +89,7 @@ UNIX remains relevant today (HP-UX, AIX, Solaris, etc.).
 
 * **1993**: Patrick Volkerding creates the Slackware distribution. It is the oldest distribution that still receives updates.
 
-* **1993**: The Debian distribution is created. Debian is a non-commercial, community-based distribution. Originally developed for use on servers, it is  well-suited for this role; however it is a universal system, usable on a personal computer as well. Debian forms the basis for many other distributions, such as Mint or Ubuntu.
+* **1993**: The Debian distribution is created. Debian is a non-commercial, community-based distribution. Originally developed for use on servers, it is well suited to this role; however, it is a universal system that also works on a personal computer. Debian forms the basis for many other distributions, such as Mint or Ubuntu.
 
 * **1994**: The commercial distribution Red Hat is created by the company Red Hat, which is today the leading distributor of the GNU/Linux operating system. Red Hat also sponsors the community distributions Fedora and CentOS Stream (see "The Red Hat Enterprise Linux family" later in this chapter).
 
@@ -97,11 +97,11 @@ UNIX remains relevant today (HP-UX, AIX, Solaris, etc.).
 
 * **1997**: The GNOME desktop environment project is launched (version 1.0 in 1999). It is based on the GTK component library.
 
-* **2002**: The Arch distribution is created. Its distinctive is that it offers rolling release (continuous update).
+* **2002**: The Arch distribution is created. Its distinctive feature is the rolling release (continuous update).
 
 * **2004**: Ubuntu is created by the Canonical company (Mark Shuttleworth). It is based on Debian but includes free and proprietary software.
 
-* **2021**: Rocky Linux is created, based on Red Hat distribution.
+* **2021**: Rocky Linux is created, based on the Red Hat distribution.
 
 !!! info
 
@@ -133,15 +133,15 @@ Since November 2017, Linux runs on all the supercomputers of the [TOP500](https:
 
     * Main shells: Bourne shell, C shell, Korn shell, and Bourne-Again shell (bash).
 
-* **Applications** are user programs including but not limited to:
+* **Applications** are user programs, such as:
 
     * Internet browsers
     * Word processors
     * Spreadsheets
 
-#### Multi-task
+#### Multitasking
 
-Linux belongs to the family of time-sharing operating systems. It divides processing time between several programs, transparently switching from one to another for the user. This implies:
+Linux belongs to the family of time-sharing operating systems. It divides processing time between several programs, and switches from one to another without the user noticing. This implies:
 
 * Simultaneous execution of several programs.
 * Distribution of CPU time by the scheduler.
@@ -150,15 +150,15 @@ Linux belongs to the family of time-sharing operating systems. It divides proces
 
 #### Multi-user
 
-MULTICS's purpose was to allow users to work from several terminals (screen and keyboard) on a single computer (which was very expensive at the time). Inspired by this operating system, Linux kept this ability to work with several users simultaneously and independently, each with its user account with memory space and access rights to files and software.
+With MULTICS, users could work from several terminals (screen and keyboard) on a single computer, which was very expensive at the time. Inspired by this operating system, Linux kept this ability to work with several users simultaneously and independently. Each user has an account, memory space, and access rights to files and software.
 
 #### Multi-processor
 
-Linux can work with multi-processor computers or with multi-core processors.
+Linux works with multi-processor computers and multi-core processors.
 
 #### Multi-platform
 
-Linux is written in a high-level language that can be adapted to different platforms during compilation. This allows it to run on:
+Linux is written in a high-level language, which compilers adapt to different platforms. It therefore runs on:
 
 * Home computers (PC and laptop)
 * Servers (data and applications)
@@ -169,7 +169,7 @@ Linux is written in a high-level language that can be adapted to different platf
 
 #### Open
 
-Linux is based on recognized standards such as [POSIX](https://en.wikipedia.org/wiki/POSIX), [TCP/IP](https://en.wikipedia.org/wiki/Internet_protocol_suite), [NFS](https://en.wikipedia.org/wiki/Network_File_System), and SMB (implemented by [Samba](https://en.wikipedia.org/wiki/Samba_(software))), which allow it to share data and services with other application systems.
+Linux is based on recognized standards such as [POSIX](https://en.wikipedia.org/wiki/POSIX), [TCP/IP](https://en.wikipedia.org/wiki/Internet_protocol_suite), [NFS](https://en.wikipedia.org/wiki/Network_File_System), and SMB (implemented by [Samba](https://en.wikipedia.org/wiki/Samba_(software))), which it uses to share data and services with other systems.
 
 ### The UNIX/Linux Philosophy
 
@@ -182,52 +182,52 @@ Linux is based on recognized standards such as [POSIX](https://en.wikipedia.org/
 
 ## The GNU/Linux distributions
 
-A Linux distribution is a **consistent set of software** assembled around the Linux kernel, ready to be installed along with the necessary components to manage itself (installation, removal, configuration). There are **associative** or **community** distributions (Debian, Rocky) and **commercial** distributions (Red Hat, Ubuntu).
+A Linux distribution is a **consistent set of software** assembled around the Linux kernel, ready to be installed along with the necessary components to manage itself (installation, removal, configuration). Distributions are **associative** or **community** projects (Debian, Rocky), or **commercial** products (Red Hat, Ubuntu).
 
-Each distribution offers one or more **desktop environments**, and provides a set of pre-installed software and a library of additional software. Configuration options (kernel or services options for example) are specific to each distribution.
+Each distribution offers one or more **desktop environments**, and provides a set of pre-installed software and a library of additional software. Each distribution has its own configuration options, for the kernel or the services, for example.
 
-This principle allows distributions to be geared to **beginners** (Ubuntu, Linux Mint...) or fully customizable for **advanced users** (Gentoo, Arch);  distributions can also be more adept with **servers** (Debian, Red Hat) or **workstations** (Fedora).
+Some distributions therefore target **beginners** (Ubuntu, Linux Mint, etc.), and others offer **advanced users** full customization (Gentoo, Arch); some are better suited to **servers** (Debian, Red Hat) or **workstations** (Fedora).
 
 ### Desktop environments
 
-There are many graphic environments such as **GNOME**, **KDE**, **LXDE**, **XFCE**, etc. There is something for everyone, and their **ergonomics** hold their own against Microsoft or Apple systems.
+Linux has many graphical environments, such as **GNOME**, **KDE**, **LXDE**, **XFCE**, etc. There is something for everyone, and their **ergonomics** hold their own against Microsoft or Apple systems.
 
 So why is Linux not more common on personal computers? Some software editors (Adobe, for example) do not provide a version of their software for GNU/Linux. It may also be fear of change, or the difficulty of finding a computer sold with Linux. Two former obstacles are less of a problem today: manufacturers such as Nvidia provide **drivers** for Linux, and many Windows games run on Linux with Steam.
 
 ![GNOME Desktop](images/01-presentation-gnome.png)
 
-The **GNOME** desktop environment has used, since version 3, GNOME Shell instead of the traditional desktop (not to be confused with the command line shell). It serves as a desktop, a dashboard, a notification area and a window selector. The GNOME desktop environment is based on the **GTK** component library. It is the default desktop environment of Rocky Linux (version 40 on Rocky Linux 9, version 49 on Rocky Linux 10).
+Since version 3, the **GNOME** desktop environment uses GNOME Shell instead of the traditional desktop (not to be confused with the command line shell). It serves as a desktop, a dashboard, a notification area, and a window selector. The GNOME desktop environment is based on the **GTK** component library. It is the default desktop environment of Rocky Linux (version 40 on Rocky Linux 9, version 49 on Rocky Linux 10).
 
 ![KDE Desktop](images/01-presentation-kde.png)
 
-The **KDE** desktop environment is based on the **Qt** component library. It is traditionally recommended for users familiar with a Windows environment. On Rocky Linux, it is available from the EPEL repository.
+The **KDE** desktop environment is based on the **Qt** component library. It traditionally suits users familiar with a Windows environment. On Rocky Linux, the EPEL repository provides it.
 
 ![Tux - The Linux mascot](images/tux.png)
 
 ### Free / Open Source
 
-A Microsoft or Mac operating system user must purchase a license to use the system. This license has a cost, although it is usually transparent (the price of the license is included in the price of the computer).
+Users of a Microsoft or Mac operating system must purchase a license. They often do not notice its cost, because the price of the computer includes it.
 
 The Free Software movement provides mostly free distributions in the **GNU/Linux** world.
 
 **Free** means free as in freedom, not as in price!
 
-**Open Source**: the source code is available, so consulting and modifying it under certain conditions is possible.
+**Open Source**: the source code is available, so you can consult it and modify it under certain conditions.
 
-A free software is necessarily open-source, but the opposite is not true since open-source software is distinct from the freedom offered by the GPL license.
+Free software is necessarily open source, but the opposite is not true: open-source software does not always offer the freedom of the GPL license.
 
 #### GNU GPL (GNU General Public License)
 
-The **GPL** guarantees the author of a software its intellectual property, but allows modification, redistribution or resale of software by third parties, provided that the source code is included with the software. The GPL is the license that came out of the **GNU** (GNU is Not UNIX) project, which was instrumental in creating Linux.
+The **GPL** guarantees the intellectual property of the author of a program, but third parties can modify, redistribute, or resell it, provided that they include the source code. This license comes from the **GNU** (GNU is Not UNIX) project, which was instrumental in creating Linux.
 
 It implies:
 
 * The freedom to run the program, for any purpose.
 * The freedom to study how the program works and adapt it to your needs.
 * The freedom to redistribute copies.
-* The freedom to improve the program, and publish those improvements for the benefit of the whole community.
+* The freedom to improve the program, and publish those improvements for the benefit of the community.
 
-On the other hand, even products licensed under the GPL can have a cost. This is not for the product itself, but the **guarantee that a team of developers will continue to work on it to make it evolve and troubleshoot errors, or even provide support to users**.
+On the other hand, even products licensed under the GPL can have a cost. You do not pay for the product itself, but for the **guarantee that a team of developers will continue to improve it, fix errors, or even support users**.
 
 ## The Red Hat Enterprise Linux family
 
@@ -271,7 +271,7 @@ Now:    Fedora -> CentOS Stream -> RHEL -> Rocky Linux and other compatible dist
 * **CentOS Linux** was **downstream** of RHEL: a copy of a version already released.
 * **CentOS Stream** is **upstream** of RHEL: it contains what Red Hat plans for the next minor version.
 
-As a consequence, CentOS Stream has no minor versions (no 9.1, 9.2, etc.). Its life cycle is also shorter than that of RHEL. Use it to prepare for the next version of RHEL or to contribute to it. It does not replace an identical copy of RHEL.
+CentOS Stream therefore has no minor versions (no 9.1, 9.2, etc.). Its life cycle is also shorter than that of RHEL. Use it to prepare for the next version of RHEL or to contribute to it. It does not replace an identical copy of RHEL.
 
 !!! warning
 
@@ -306,29 +306,29 @@ A Linux distribution excels for:
 * **Central computers**: Banks, insurance, industry, etc.
 * **Embedded systems**: Routers, Internet boxes, SmartTVs, etc.
 
-Linux is a suitable choice for hosting databases or websites, or as a mail server, DNS or firewall. In short, Linux can do just about anything, which explains the quantity of specific distributions.
+Linux is a suitable choice to host databases or websites, or as a mail server, DNS server, or firewall. In short, Linux can do just about anything, which explains the number of specialized distributions.
 
 ## Shell
 
 ### Generalities
 
-The **shell**, known as _command interface_, allows users to send commands to the operating system. It is less visible today since the implementation of graphical interfaces, but remains a privileged means on Linux systems which do not all have graphical interfaces and whose services do not always have a setting interface.
+The **shell**, also known as the _command interface_, sends the users' commands to the operating system. Graphical interfaces have made it less visible, but it remains the preferred tool on Linux: not all systems have a graphical interface, and not all services have a configuration interface.
 
-It offers a real programming language including classical structures (loops, alternatives) and common constituents (variables, passing of parameters, and sub-programs). It allows the creation of scripts to automate certain actions (backups, creation of users, system monitoring, etc.).
+It offers a real programming language, including classical structures (loops, alternatives) and common components (variables, parameters, and subprograms). With scripts, you can automate certain actions (backups, user creation, system monitoring, etc.).
 
-There are several types of shells available and configurable on a platform or according to the user's preference. A few examples include:
+Several shells are available, depending on the platform and the user's preference. For example:
 
 * sh, the POSIX standard shell
 * csh, a shell with a syntax close to the C language
 * bash, Bourne-Again Shell, Linux shell
 
-### Functionalities
+### Features
 
 * Command execution (checks the command given and executes it).
 * Input/Output redirection (returns data to a file instead of writing it on the screen).
 * Connection process (manages the user's connection).
-* Interpreted programming language (allowing the creation of scripts).
-* Environment variables (access to information specific to the system during operation).
+* Interpreted programming language (creates scripts).
+* Environment variables (give access to system information during operation).
 
 ### Principle
 
