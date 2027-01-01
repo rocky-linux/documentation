@@ -20,7 +20,7 @@ In this chapter you will learn Linux commands and how to use them.
 
 | Knowledge | Complexity | Reading time |
 | --------- | ---------- | ------------ |
-| :star:    | :star:     | 100 minutes  |
+| :star:    | :star:     | 115 minutes  |
 
 ****
 
@@ -44,7 +44,7 @@ The user of a Linux system will be defined in the `/etc/passwd` file, by:
 * A numeric identifier: **UID** (User Identifier).
 * A group identifier: **GID** (Group Identifier).
 * A **command interpreter**, e.g., a shell, which can be different from one user to another.
-* A **connection directory**, e.g., the **home directory**.
+* A **home directory**, also called "login directory" or "connection directory".
 
 In other files the user will be defined by:
 
@@ -58,7 +58,7 @@ Depending on the security policy implemented on the system, the password will re
 
 Among the existing command interpreters, the **Bourne-Again Shell** (`/bin/bash`) is the one most frequently used. It is assigned by default to new users. For various reasons, advanced Linux users can choose alternative shells such as the Korn Shell (`ksh`), the C Shell (`csh`), etc.
 
-The user's login directory is by convention stored in the `/home` directory of the workstation. It will contain the user's personal data and the configuration files of his applications. By default, at login, the login directory is selected as the current directory.
+The user's home directory is by convention stored in the `/home` directory of the workstation. It will contain the user's personal data and the configuration files of his applications. By default, at login, the home directory is selected as the current directory.
 
 A workstation-type installation (with graphical interface) starts this interface on terminal 1. Linux being multi-user, it is possible to connect several users several times, on different **physical terminals** (TTY) or **virtual terminals** (PTS). Virtual terminals are available within a graphical environment. A user switches from one physical terminal to another using  ++alt+"Fx"++ from the command line or using ++ctrl+alt+"Fx"++.
 
@@ -248,7 +248,7 @@ Options:
 
 The `history` command displays the history of commands that have been entered by the user.
 
-The commands are stored in the `.bash_history` file in the user's login directory. This file is only written at the end of the session: until then, the commands of the session are kept in memory.
+The commands are stored in the `.bash_history` file in the user's home directory. This file is only written at the end of the session: until then, the commands of the session are kept in memory.
 
 Example of a history command
 
@@ -463,9 +463,9 @@ In Linux, the file tree is an inverted tree, called a **single hierarchical tree
 
 The **current directory** is the directory where the user is located.
 
-The **connection directory** is the working directory associated with the user. The login directories are, by default, stored in the `/home` directory.
+The **home directory** is the working directory associated with the user. The home directories are, by default, stored in the `/home` directory.
 
-When the user logs in, the current directory is the login directory.
+When the user logs in, the current directory is the home directory.
 
 An **absolute path** references a file from the root by traversing the entire tree to the file level:
 
@@ -483,6 +483,8 @@ A directory, even if it is empty, will necessarily contain at least **two refere
 * `..`: reference to the parent directory of the current directory.
 
 A relative path can thus start with `./` or `../`. When the relative path refers to a subdirectory or file in the current directory, then the `./` is often omitted. Mentioning the first `./` in the tree will only really be required to run an executable file.
+
+The `~` character (_tilde_) is a shortcut to your home directory. For the user `rockstar`, `~/file` is the same as `/home/rockstar/file`, whatever the current directory is. Followed by a login, it refers to the home directory of this user: `~alice` is the home directory of `alice`.
 
 Errors in paths can cause many problems: creating folders or files in the wrong places, unintentional deletions, etc. It is therefore strongly recommended to use auto-completion when entering paths.
 
@@ -522,7 +524,7 @@ $ pwd
 /home/rockstar
 ```
 
-As you can see in the last example above, the command `cd` with no arguments moves the current directory to the `home directory`.
+As you can see in the last example above, the command `cd` with no arguments moves the current directory to the home directory. `cd ~` does the same thing.
 
 To go back to the previous directory, use `cd -`. The command displays the directory where you arrive:
 
@@ -1471,7 +1473,7 @@ The square brackets also accept a range of values, such as `[a-z]` or `[0-9]`. W
 
 !!! Note
 
-    Always surround words containing meta-characters with `"` to prevent them from being replaced by the names of files that meet the criteria.
+    Always surround words containing meta-characters with `"` to prevent them from being replaced by the names of files that meet the criteria. The [Quotes](#quotes) section explains why.
 
 !!! Warning
 
@@ -1695,6 +1697,83 @@ ls /wrongrep || echo "This directory does not exist"
 
     Never write `cd /tmp/work ; rm -rf *`: if the directory does not exist, `cd` fails, and `rm` deletes the contents of the current directory! With `cd /tmp/work && rm -rf *`, nothing is deleted.
 
+### Environment variables and `$PATH`
+
+The shell keeps settings in **variables**. To display the value of a variable, use `echo` with a `$` before its name:
+
+```bash
+$ echo $HOME
+/home/rockstar
+```
+
+To create a variable, or to change its value, write its name without the `$`, and without any space around the `=`. By default, only the shell knows this variable. With `export`, it becomes an **environment variable**, which the shell passes to the commands that it starts:
+
+```bash
+$ COLOR=green
+$ echo $COLOR
+green
+$ export COLOR
+```
+
+Like an alias, a variable disappears at the end of the session. To keep it, add the `export` line to your `~/.bashrc` file.
+
+The `env` command displays the environment variables:
+
+```bash
+$ env
+SHELL=/bin/bash
+HISTSIZE=1000
+HOME=/home/rockstar
+LANG=en_US.UTF-8
+USER=rockstar
+PATH=/home/rockstar/.local/bin:/home/rockstar/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+…
+```
+
+The `$PATH` variable is the most important one: it contains the list of the directories, separated by a `:`, where the shell looks for commands. The shell runs the first one that it finds.
+
+If the command is not in any of these directories, the shell does not find it, even if the file is in the current directory. You must then give its path:
+
+```bash
+$ hello.sh
+bash: hello.sh: command not found
+$ ./hello.sh
+Hello!
+```
+
+!!! Tip
+
+    `~/bin` is in the `$PATH` of the users by default: create this directory, and put your own scripts in it to run them from anywhere. The [Learning Bash](../learning_bash/02-using-variables.md) book covers variables in detail.
+
+### Quotes
+
+Before running a command, the shell uses the spaces to separate the arguments, and replaces the variables and the meta-characters. Quotes prevent it from doing so:
+
+| Characters | Effect                                                                       |
+| ---------- | ---------------------------------------------------------------------------- |
+| `"…"`      | Protects the spaces and the wildcards, but the variables are still replaced. |
+| `'…'`      | Protects everything: the text is used exactly as it is written.              |
+| `\`        | Protects only the character that follows.                                    |
+
+```bash
+$ echo "My directory is $HOME"
+My directory is /home/rockstar
+$ echo 'My directory is $HOME'
+My directory is $HOME
+$ echo My directory is \$HOME
+My directory is $HOME
+```
+
+Quotes are essential when a file name contains a space:
+
+```bash
+touch "my notes.txt"
+```
+
+!!! Warning
+
+    Without the quotes, `rm my notes.txt` does not delete this file: it tries to delete two files, `my` and `notes.txt`. If one of them exists, it is lost.
+
 ### `alias` and `unalias` commands
 
 Using **alias** is a way to ask the shell to remember a particular command with its options and give it a name.
@@ -1726,7 +1805,7 @@ The aliases are only defined temporarily, for the time of the user session.
 
 For permanent use, they must be created in the:
 
-* `.bashrc` file in the user's login directory;
+* `.bashrc` file in the user's home directory (`~/.bashrc`);
 * `/etc/bashrc` file for all users, or preferably a file such as `/etc/profile.d/custom.sh`, which is not affected by system updates.
 
 !!! Warning
@@ -1752,6 +1831,8 @@ unalias -a
 ```
 
 To disable an alias temporarily, the combination is `\<alias name>`.
+
+The `type` command indicates what the shell runs when you type a name: an alias, a function, a command of the shell itself, or a file.
 
 For example if we do:
 
@@ -1792,7 +1873,7 @@ Move to a folder and list its contents: `cls() { cd "$1" && ls; }`
 
 * `backup` function
 
-Create a backup copy of a file: `backup() { cp "$1"{,.bak}; }`
+Create a backup copy of a file: `backup() { cp "$1"{,.bak}; }`. The shell replaces `file{,.bak}` with `file file.bak`, so there is no need to type the name twice.
 
 * `extract` function
 
@@ -1846,6 +1927,56 @@ none        on  /proc/sys/fs/binfmt_misc                   type  binfmt_misc  (r
 !!! Tip
 
     On recent distributions, the `findmnt` command displays the mounted file systems in a similar way, without any alias.
+
+## Practical exercise
+
+Do this exercise with your standard user account. Everything happens in your home directory.
+
+1. Go to your home directory, and display its path.
+2. With a single command, create the `training/docs` and `training/logs` directories.
+3. Go to `training/docs`. Create the `names.txt` file, which contains three names, one per line: `patrick`, `alain`, and `carine`.
+4. Sort these names in a new file, `sorted.txt`, and display it.
+5. Without leaving `docs`, copy `/etc/passwd` to the `logs` directory, under the name `users.txt`. Use a relative path.
+6. Count the lines of `users.txt` that contain `nologin`, with a pipe.
+7. Create a file named `my notes.txt`, with the space, and then rename it `notes.txt`.
+8. List the contents of `/etc` and `/root`, with all their subdirectories. Some directories are forbidden to you, so there will be errors. Send the result to `etc.txt` and the errors to `errors.txt`, both in the `logs` directory. Display the last line of `errors.txt`.
+9. Find all the files whose name ends with `.txt` in `training`.
+10. Return to your home directory, and delete `training` and its contents.
+
+Check your work after step 9: `find` must display these six files, in any order.
+
+```text
+/home/rockstar/training/docs/names.txt
+/home/rockstar/training/docs/sorted.txt
+/home/rockstar/training/docs/notes.txt
+/home/rockstar/training/logs/users.txt
+/home/rockstar/training/logs/etc.txt
+/home/rockstar/training/logs/errors.txt
+```
+
+### Solution
+
+There are often several ways to do the same thing. Here is one of them:
+
+| Step | Commands                                                                                                   |
+| ---- | ---------------------------------------------------------------------------------------------------------- |
+| 1    | `cd`, then `pwd`                                                                                           |
+| 2    | `mkdir -p training/docs training/logs`                                                                     |
+| 3    | `cd training/docs`, `echo patrick > names.txt`, `echo alain >> names.txt`, then `echo carine >> names.txt` |
+| 4    | `sort names.txt > sorted.txt`, then `cat sorted.txt`                                                       |
+| 5    | `cp /etc/passwd ../logs/users.txt`                                                                         |
+| 6    | See below.                                                                                                 |
+| 7    | `touch "my notes.txt"`, then `mv "my notes.txt" notes.txt`                                                 |
+| 8    | `ls -R /etc /root > ../logs/etc.txt 2> ../logs/errors.txt`, then `tail -n 1 ../logs/errors.txt`            |
+| 9    | `find ~/training -name "*.txt"`                                                                            |
+| 10   | `cd`, then `rm -r training`                                                                                |
+
+For step 6, with a pipe, and then without it:
+
+```bash
+cat ../logs/users.txt | grep nologin | wc -l
+grep -c nologin ../logs/users.txt
+```
 
 ## Check your Knowledge
 
