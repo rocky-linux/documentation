@@ -23,7 +23,7 @@ In this chapter you will learn how to manage users.
 
 | Knowledge     | Complexity    | Reading time |
 | ------------- | ------------- | ------------ |
-| :star: :star: | :star: :star: | 50 minutes   |
+| :star: :star: | :star: :star: | 55 minutes   |
 
 ****
 
@@ -939,3 +939,81 @@ grpck: no changes
 !!! Note
 
     `pwck` may report that the home directory of a system account does not exist. This is not a problem.
+
+## Practical exercise
+
+Three people join the team of a new project: Alain, who leads it, Patrick, and Carine, who has a fixed-term contract. Do this exercise on a virtual machine, with an account that can use `sudo`.
+
+1. Check that the `alain`, `patrick`, and `carine` users and the `project` group do not exist yet. If they do, because you tried the examples of this chapter, delete them.
+2. Each new user must find a `README.txt` file in their home directory. Prepare this file.
+3. Create the `project` group with the `GID` 2000, and then the three users. `project` is their supplementary group, and the account of Carine expires on December 31, 2027.
+4. Give a password to each user. Patrick must change his at the next login. Check the accounts of Patrick and Carine.
+5. Create the `/srv/project` directory, with the `plan.txt` and `budget.txt` files. Everything belongs to `carine` and to the `project` group.
+6. Make Alain the administrator of the `project` group. Become `alain`, remove Patrick from the group without `sudo`, and add him again.
+7. Carine leaves earlier than planned. Block her account, and check the result in `/etc/shadow`.
+8. Nobody needs the account of Carine anymore: delete it. Find the files that have no owner, and give them to Alain.
+9. Check the files of the users and the groups, and then delete everything that you created.
+
+### Solution
+
+```bash
+# Step 1: no result means that the entry does not exist
+getent passwd alain patrick carine
+getent group project
+# Step 2
+echo "Read the house rules on the wiki." | sudo tee /etc/skel/README.txt
+# Step 3
+sudo groupadd -g 2000 project
+sudo useradd -c "Project leader" -G project alain
+sudo useradd -G project patrick
+sudo useradd -G project -e 2027-12-31 carine
+sudo ls /home/alain
+# Step 4
+sudo passwd alain
+sudo passwd patrick
+sudo passwd carine
+sudo chage -d 0 patrick
+sudo chage -l patrick
+sudo chage -l carine
+# Step 5
+sudo mkdir /srv/project
+sudo touch /srv/project/plan.txt /srv/project/budget.txt
+sudo chown -R carine:project /srv/project
+ls -l /srv/project
+# Step 6
+sudo gpasswd -A alain project
+su - alain
+gpasswd -d patrick project
+gpasswd -a patrick project
+exit
+getent group project
+# Step 7
+sudo usermod -L -e 1 carine
+sudo grep carine /etc/shadow
+# Step 8
+sudo userdel -r carine
+ls -l /srv/project
+sudo find /srv -nouser
+sudo chown -R alain /srv/project
+# Step 9
+sudo pwck -r
+sudo grpck -r
+sudo userdel -r alain
+sudo userdel -r patrick
+sudo groupdel project
+sudo rm -r /srv/project
+sudo rm /etc/skel/README.txt
+```
+
+In step 7, the password of Carine starts with `!`, and the eighth field contains `1`:
+
+```text
+carine:!$6$...:20819:0:99999:7::1:
+```
+
+In step 8, `ls -l` displays the old `UID` of Carine instead of her name, `1002` here:
+
+```text
+-rw-r--r--. 1 1002 project 0 Jan  1 14:02 budget.txt
+-rw-r--r--. 1 1002 project 0 Jan  1 14:02 plan.txt
+```
