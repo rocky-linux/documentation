@@ -6,7 +6,7 @@ contributors: Steven Spencer, Aditya Putta, tianci li, Grammaresque, Ganna Zhyrn
 <!-- markdownlint-disable MD025 MD007 -->
 # Commands for Linux Users
 
-In this chapter you will learn Linux commands and how to use them.
+In this chapter, you will learn Linux commands and how to use them.
 
 ****
 
@@ -27,19 +27,19 @@ In this chapter you will learn Linux commands and how to use them.
 
 ## Generalities
 
-Current Linux systems have graphical utilities dedicated to the work of an administrator. However, it is important to be able to use the interface in command line mode for several reasons:
+Current Linux systems have graphical utilities dedicated to administrative work. However, it is important to be able to use the interface in command-line mode for several reasons:
 
 * The majority of system commands are common to all Linux distributions, which is not the case for graphical tools.
-* It can happen that the system does not start correctly but that a backup command interpreter remains accessible.
+* It can happen that the system does not start correctly, but a backup command interpreter remains accessible.
 * Remote administration is done on the command line with an SSH terminal.
 * In order to preserve server resources, the graphical interface is either not installed or launched on demand.
 * Administration is done by scripts.
 
-Learning these commands allows the administrator to connect to a Linux terminal, to manage its resources and files, to identify the station, the terminal, and the connected users, etc.
+Learning these commands allows the administrator to connect to a Linux terminal, manage its resources and files, and identify the station, terminal, and connected users, etc.
 
 ### The users
 
-The user of a Linux system will be defined in the `/etc/passwd` file, by:
+The user of a Linux system will be defined in the `/etc/passwd` file by:
 
 * A **login name**, more commonly called "login", containing no spaces.
 * A numeric identifier: **UID** (User Identifier).
@@ -47,7 +47,7 @@ The user of a Linux system will be defined in the `/etc/passwd` file, by:
 * A **command interpreter**, e.g., a shell, which can be different from one user to another.
 * A **connection directory**, e.g., the **home directory**.
 
-In other files the user will be defined by:
+In other files, the user will be defined by:
 
 * A **password**, which is encrypted before being stored (`/etc/shadow`).
 * A **command prompt**, or **prompt** login, which is symbolized by a
@@ -55,13 +55,13 @@ In other files the user will be defined by:
     * `#` for administrators
     * and a `$` for other users (`/etc/profile`).
 
-Depending on the security policy implemented on the system, the password will require a certain number of characters and meet certain complexity requirements.
+Depending on the security policy implemented on the system, the password must meet certain length and complexity requirements.
 
-Among the existing command interpreters, the **Bourne-Again Shell** (`/bin/bash`) is the one most frequently used. It is assigned by default to new users. For various reasons, advanced Linux users can choose alternative shells such as the Korn Shell (`ksh`), the C Shell (`csh`), etc.
+Among the existing command interpreters, the **Bourne-Again Shell** (`/bin/bash`) is the one most frequently used. It is the default shell for new users. For various reasons, advanced Linux users can choose alternative shells such as the Korn Shell (`ksh`) or the C Shell (`csh`).
 
-The user's login directory is by convention stored in the `/home` directory of the workstation. It will contain the user's personal data and the configuration files of his applications. By default, at login, the login directory is selected as the current directory.
+By convention, the user's login directory is stored in the `/home` directory of the workstation. It contains the user's personal data and application configuration files. By default, at login, the login directory becomes the current directory.
 
-A workstation-type installation (with graphical interface) starts this interface on terminal 1. Linux being multi-user, it is possible to connect several users several times, on different **physical terminals** (TTY) or **virtual terminals** (PTS). Virtual terminals are available within a graphical environment. A user switches from one physical terminal to another using  ++alt+"Fx"++ from the command line or using ++ctrl+alt+"Fx"++.
+A workstation-type installation (with a graphical interface) starts this interface on terminal 1. Because Linux is multi-user, several users can connect multiple times on different **physical terminals** (TTY) or **virtual terminals** (PTS). Virtual terminals are available within a graphical environment. A user switches from one physical terminal to another using  ++alt+"Fx"++ from the command line or using ++ctrl+alt+"Fx"++.
 
 ### The shell
 
@@ -83,7 +83,7 @@ The use of a command generally follows this sequence:
 command [option(s)] [argument(s)]
 ```
 
-The name of the command is often **lower case**.
+The command name is often **lowercase**.
 
 A space separates each item.
 
@@ -108,13 +108,13 @@ There can be several arguments after an option:
 ls -lia /etc /home /var
 ```
 
-In the literature, the term "option" is equivalent to the term "parameter," which is more commonly used in programming. The optional side of an option or argument is symbolized by enclosing it in square brackets `[` and `]`. When more than one option is possible, a vertical bar called a "pipe" separates them `[a|e|i]`.
+In the literature, the term "option" is equivalent to the term "parameter," which is more commonly used in programming. The optional side of an option or argument is symbolized by enclosing it in square brackets `[` and `]`. When more than one option is possible, a vertical bar called a "pipe" separates them: `[a|e|i]`.
 
 ## General commands
 
 ### `apropos`, `whatis` and `man` commands
 
-It is impossible for an administrator at any level to know all the commands and options in detail. A manual is usually available for all installed commands.
+No administrator, at any level, can know all the commands and options in detail. A manual is usually available for all installed commands.
 
 #### `apropos` command
 
@@ -155,7 +155,7 @@ passwd (1)           - change user password
 
 #### `whatis` command
 
-The `whatis` command displays the description of the command passed as argument:
+The `whatis` command displays the description of the command passed as an argument:
 
 ```bash
 whatis clear
@@ -191,15 +191,15 @@ The command:
 man passwd
 ```
 
-will tell the administrator about the passwd command, its options, etc. While a:
+will tell the administrator about the passwd command, its options, etc. While:
 
 ```bash
 man 5 passwd
 ```
 
-will inform him about the files related to the command.
+will show the files related to the command.
 
-Navigate through the manual with the arrows ++arrow-up++ and ++arrow-down++. Exit the manual by pressing the ++q++ key.
+Navigate through the manual with the ++arrow-up++ and ++arrow-down++ keys. Exit the manual by pressing the ++q++ key.
 
 ### `shutdown` command
 
@@ -211,7 +211,7 @@ shutdown [-h] [-r] time [message]
 
 Specify the shutdown time in the format `hh:mm` for a precise time, or `+mm` for a delay in minutes.
 
-To force an immediate stop, use the word `now` in place of the time. In this case, the optional message is not sent to other users of the system.
+To force an immediate stop, use `now` instead of the time. In this case, the optional message is not sent to other users.
 
 Examples:
 
@@ -229,7 +229,7 @@ Options:
 
 ### `history` command
 
-The `history` command displays the history of commands that have been entered by the user.
+The `history` command displays the history of commands the user has entered.
 
 The commands are stored in the `.bash_history` file in the user's login directory.
 
@@ -252,7 +252,7 @@ To manipulate the history, the following commands entered from the command promp
 
 | Keys               | Function                                                  |
 | ------------------ | --------------------------------------------------------- |
-| ++exclam+exclam++      | Recalls the last command placed.                           |
+| ++exclam+exclam++      | Recalls the last command entered.                           |
 | ++exclam+n++      | Recalls the command by its number in the list.             |
 | ++exclam+"string"++ | Recalls the most recent command beginning with the string. |
 | ++arrow-up++       | Navigates through your history working backward in time from the most recent command. |
@@ -272,9 +272,9 @@ If double-pressing the ++tab++ key presents no options, then there is no solutio
 
 ### `clear` command
 
-The `clear` command clears the contents of the terminal screen. More accurately, it shifts the display so that the command prompt is at the top of the screen on the first line.
+The `clear` command clears the terminal screen. More accurately, it shifts the display so that the command prompt is at the top of the screen on the first line.
 
-On a physical terminal, the display will be permanently hidden, whereas in a graphical interface, a scrollbar will allow you to go back in the history of the virtual terminal.
+On a physical terminal, the display is permanently hidden, whereas in a graphical interface, a scrollbar lets you go back through the virtual terminal's history.
 
 !!! Tip
 
@@ -282,11 +282,11 @@ On a physical terminal, the display will be permanently hidden, whereas in a gra
 
 ### `echo` command
 
-The `echo` command is used to display a string of characters.
+The `echo` command displays a string of characters.
 
 This command is most commonly used in administration scripts to inform the user during execution.
 
-The `-n` option indicates no newline output string (by default, newline output string).
+The `-n` option indicates no newline output (by default, a newline is output).
 
 ```bash
 shell > echo -n "123";echo "456"
@@ -297,7 +297,7 @@ shell > echo "123";echo "456"
 456
 ```
 
-For various reasons, the script developer may need to use special sequences (starting with a `\` character). In this case, the `-e` option will be stipulated, allowing interpretation of the sequences.
+For various reasons, the script developer may need to use special sequences (starting with a `\` character). In this case, specify the `-e` option to allow interpretation of the sequences.
 
 Among the frequently used sequences, we can mention:
 
@@ -330,7 +330,7 @@ In this last example, the `-d` option displays a given date. The `+%j` option fo
 
 !!! Warning
 
-    The format of a date can change depending on the value of the language defined in the environment variable `$LANG`.
+    The date format can change depending on the value of the language defined in the environment variable `$LANG`.
 
 The date display can follow the following formats:
 
@@ -368,18 +368,18 @@ date -s "yyyy-MM-dd hh:mm[:ss]"
 
 ### `id`, `who` and `whoami` commands
 
-The `id` command is used to display information about users and groups. By default, no user parameter is added, and the information of the currently logged in user and group is displayed。
+The `id` command displays information about users and groups. By default, no user parameter is added, and the currently logged-in user and group information is displayed.
 
 ```bash
 $ id rockstar
 uid=1000(rockstar) gid=1000(rockstar) groups=1000(rockstar),10(wheel)
 ```
 
-The `-g`, `-G`, `-n` and `-u` options display the main group GID, subgroup GIDs, names instead of numeric identifiers, and the user's UID respectively.
+The `-g`, `-G`, `-n` and `-u` options display the main group GID, subgroup GIDs, names instead of numeric identifiers, and the user's UID, respectively.
 
-The `whoami` command displays the login of the current user.
+The `whoami` command displays the current user's login.
 
-The `who` command alone displays the names of logged in users:
+The `who` command alone displays the names of logged-in users:
 
 ```bash
 $ who
@@ -387,20 +387,20 @@ rockstar tty1   2021-05-24 10:30
 root     pts/0  2021-05-24 10:31
 ```
 
-Since Linux is multi-user, it is possible that multiple sessions are open on the same station, either physically or over the network. It is interesting to know which users are logged in, if only to communicate with them by sending messages.
+Since Linux is multi-user, multiple sessions may be open on the same station, either physically or over the network. It is interesting to know which users are logged in, if only to communicate with them by sending messages.
 
 * tty: represents a terminal.
-* pts/: represents a virtual console in a graphical environment with the number after representing the instance of the virtual console (0, 1, 2...)
+* pts/: represents a virtual console in a graphical environment, with the number after representing the instance of the virtual console (0, 1, 2...)
 
 The `-r` option also displays the runlevel (see chapter "startup").
 
 ## File Tree
 
-In Linux, the file tree is an inverted tree, called a **single hierarchical tree**, whose root is the directory `/`.
+In Linux, the file tree is an inverted tree, called a **single hierarchical tree**, with the root at `/`.
 
 The **current directory** is the directory where the user is located.
 
-The **connection directory** is the working directory associated with the user. The login directories are, by default, stored in the `/home` directory.
+The **connection directory** is the working directory associated with the user. By default, login directories are stored in the `/home` directory.
 
 When the user logs in, the current directory is the login directory.
 
@@ -419,15 +419,15 @@ A directory, even if it is empty, will necessarily contain at least **two refere
 * `.`: reference to itself.
 * `..`: reference to the parent directory of the current directory.
 
-A relative path can thus start with `./` or `../`. When the relative path refers to a subdirectory or file in the current directory, then the `./` is often omitted. Mentioning the first `./` in the tree will only really be required to run an executable file.
+A relative path can thus start with `./` or `../`. When the relative path refers to a subdirectory or file in the current directory, then the `./` is often omitted. The first `./` in the tree is only really required to run an executable file.
 
-Errors in paths can cause many problems: creating folders or files in the wrong places, unintentional deletions, etc. It is therefore strongly recommended to use auto-completion when entering paths.
+Errors in paths can cause many problems, such as creating folders or files in the wrong places and unintentional deletions. It is therefore strongly recommended to use auto-completion when entering paths.
 
 ![our example tree](images/commands-pathabsolute.png)
 
-In the above example, we are looking to give the location of the file `myfile` from the directory of bob.
+In the above example, we are looking to give the location of the file `myfile` from bob's directory.
 
-* By an **absolute path**, the current directory does not matter. We start at the root, and work our way down to the directories `home`, `groupA`, `alice` and finally the file `myfile`: `/home/groupA/alice/myfile`.
+* By an **absolute path**, the current directory does not matter. We start at the root and work our way down to the directories `home`, `groupA`, `alice,` and finally the file `myfile`: `/home/groupA/alice/myfile`.
 * By a **relative path**, our starting point being the current directory `bob`, we go up one level through `..` (i.e., into the `groupA` directory), then down into the alice directory, and finally the `myfile` file: `../alice/myfile`.
 
 ### `pwd` command
@@ -439,13 +439,13 @@ $ pwd
 /home/rockstar
 ```
 
-To use a relative path to reference a file or directory, or use the `cd` command to move to another directory, you must know its location in the file tree.
+To use a relative path to reference a file or directory, or to use `cd` to move to another directory, you must know its location in the file tree.
 
-Depending on the type of shell and the different parameters of its configuration file, the terminal prompt (also known as the command prompt) will display the absolute or relative path of the current directory.
+Depending on the shell type and its configuration settings, the terminal prompt (also known as the command prompt) will display the absolute or relative path of the current directory.
 
 ### `cd` command
 
-The `cd` (Change Directory) command allows you to change the current directory -- in other words, to move through the tree.
+The `cd` (Change Directory) command lets you change the current directory — in other words, move through the tree.
 
 ```bash
 $ cd /tmp
@@ -480,18 +480,18 @@ The main options of the `ls` command are:
 
 | Option                                                       | Information                                                                                                                          |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `-a`                                                         | Displays all files, even hidden ones. Hidden files in Linux are those beginning with `.`.                                            |
+| `-a`                                                         | Displays all files, even hidden ones. In Linux, hidden files begin with `.`.                                            |
 | `-i`                                                         | Displays inode numbers.                                                                                                              |
-| `-l`                                                         | Use a long listing format, that is, each line displays long format information for a file or directory.                                 |
+| `-l`                                                         | Use a long listing format; each line displays detailed information for a file or directory.                                 |
 
 The `ls` command, however, has a lot of options (see `man`):
 
 | Option                                                       | Information                                                                                                                          |
 | ------                                                       | ------------                                                                                                                         |
 | `-d`                                                         | Displays information about a directory instead of listing its contents.                                                              |
-| `-g`                                                         | Like -l option, but do not list owner.                                                                                               |
-| `-h`                                                         | Displays file sizes in the most appropriate format (byte, kilobyte, megabyte, gigabyte, ...). `h` stands for Human Readable. Needs to be used with -l option.         |
-| `-s`                                                         | Displays the allocated size of each file, in blocks. In the `ls` command, the default size of a single block is 1024-Byte. In the GNU/Linux operating system, "block" is the smallest unit of storage in the file system, and generally speaking, one block is equal to 4096-Byte. In the Windows operating system, taking the NTFS file system as an example, its smallest storage unit is called a "Cluster". The definition of the minimum storage unit name may vary depending on different file systems. |
+| `-g` | Like the -l option, but do not list the owner.                                                                                               |
+| `-h`                                                         | Displays file sizes in the most appropriate format (byte, kilobyte, megabyte, gigabyte, ...). `h` stands for Human Readable. Use with the -l option.         |
+| `-s`                                                         | Displays the allocated size of each file, in blocks. In the `ls` command, the default block size is 1024 bytes. In GNU/Linux, a "block" is the smallest unit of storage in the file system; generally, one block equals 4096 bytes. In Windows, using the NTFS file system as an example, the smallest storage unit is called a "Cluster". The name of the minimum storage unit may vary depending on the file system. |
 | `-A`                                                         | Displays all files in the directory except `.` and `..`                                                                              |
 | `-R`                                                         | Displays the contents of subdirectories recursively.                                                                                 |
 | `-F`                                                         | Displays the type of files. Prints a `/` for a directory, `*` for executables, `@` for a symbolic link, and nothing for a text file. |
@@ -501,23 +501,23 @@ The `ls` command, however, has a lot of options (see `man`):
 
 ```bash
 $ ls -lia /home
-78489 drwx------ 4 rockstar rockstar 4096 25 oct. 08:10 rockstar
+78489 drwx------ 4 rockstar rockstar 4096 25 Oct. 08:10 rockstar
 ```
 
 | Value           | Information                                                                                                   |
 | --------------- | ------------------------------------------------------------------------------------------------------------- |
 | `78489`         | Inode Number.                                                                                                 |
 | `drwx------`    | File type (`d`) and rights (`rwx------`).                                                                     |
-| `4`             | Number of subdirectories (`.` and `..` included). For a file, it represents the number of hard links, and 1 represents itself. |
+| `4`             | Number of subdirectories (`.` and `..` included). For a file, it represents the number of hard links; 1 represents the file itself. |
 | `rockstar`      | User ownership.                                                                                               |
 | `rockstar`      | Group ownership.                                                                                              |
-| `4096`          | For files, it shows the size of the file. For directories, it shows the fixed value of 4096 bytes occupied by the file naming. To calculate the total size of a directory, use `du -sh rockstar/` |
+| `4096`          | For files, it shows the file size. For directories, it shows the fixed value of 4096 bytes occupied by the file name. To calculate the total size of a directory, use `du -sh rockstar/` |
 | `25 oct. 08:10` | Last modified date.                                                                                           |
 | `rockstar`      | The name of the file (or directory).                                                                          |
 
 !!! Note
 
-    **Aliases** are frequently positioned in common distributions.
+    **Aliases** are common in many distributions.
 
     This is the case of the alias `ll`:
 
@@ -525,7 +525,7 @@ $ ls -lia /home
     alias ll='ls -l --color=auto'
     ```
 
-The `ls` command has many options. Here are some advanced examples of uses:
+The `ls` command has many options. Here are some advanced examples of use:
 
 * List the files in `/etc` in order of last modification:
 
@@ -541,7 +541,7 @@ total 1332
 -rw-r--r--.  1 root root    283 18 may.  17:05 mtab
 ```
 
-* List `/var` files larger than 1 megabyte but less than 1 gigabyte. The example here uses advanced `grep` commands with regular expressions. Novices don't have to struggle too much, there will be a special tutorial to introduce these regular expressions in the future.
+* List `/var` files larger than 1 megabyte but less than 1 gigabyte. The example here uses advanced `grep` commands with regular expressions. Novices don't have to struggle too much; a special tutorial will introduce these regular expressions in the future.
 
 ```bash
 $ ls -lhR /var/ | grep ^\- | grep -E "[1-9]*\.[0-9]*M" 
@@ -552,7 +552,7 @@ $ ls -lhR /var/ | grep ^\- | grep -E "[1-9]*\.[0-9]*M"
 ...
 ```
 
-Of course, we highly recommend that you use the `find` command.
+We highly recommend using the `find` command.
 
 ```bash
 find /var -size +1M -a -size -1024M  -a -type f  -exec ls -lh {} \;
@@ -597,7 +597,7 @@ dr-xr-xr-x. 5 root root 1024 2014-11-23 11-23 05:29 boot
 * Add the _trailing slash_ to the end of folders:
 
 By default, the `ls` command does not display the last slash of a folder.
-In some cases, like for scripts for example, it is useful to display them:
+In some cases, like for scripts, for example, it is useful to display them:
 
 ```bash
 $ ls -dF /etc
@@ -624,9 +624,9 @@ Example:
 mkdir /home/rockstar/work
 ```
 
-The "rockstar" directory must exist to create the "work" directory.
+The "rockstar" directory must exist before you can create the "work" directory.
 
-Otherwise, the `-p` option should be used. The `-p` option creates the parent directories if they do not exist.
+Otherwise, use the `-p` option. The `-p` option creates the parent directories if they do not exist.
 
 !!! Danger
 
@@ -634,7 +634,7 @@ Otherwise, the `-p` option should be used. The `-p` option creates the parent di
 
 ### `touch` command
 
-The `touch` command changes the timestamp of a file or creates an empty file if the file does not exist.
+The `touch` command updates a file's timestamp or creates an empty file if it doesn't exist.
 
 ```bash
 touch [-t date] file
@@ -648,13 +648,13 @@ touch /home/rockstar/myfile
 
 | Option                            | Information                                                                |
 | --------------------------------- | -------------------------------------------------------------------------- |
-| `-t date`                         | Changes the date of last modification of the file with the specified date. |
+| `-t date`                         | Changes the date of last modification of the file to the specified date. |
 
 Date format: `[AAAA]MMJJhhmm[ss]`
 
 !!! Tip
 
-    The `touch` command is primarily used to create an empty file, but it can be useful for incremental or differential backups for example. Indeed, the only effect of executing a `touch` on a file will be to force it to be saved during the next backup.
+    The `touch` command is primarily used to create an empty file, but it can also be useful for incremental or differential backups. Indeed, the only effect of running `touch` on a file is to force it to be saved during the next backup.
 
 ### `rmdir` command
 
@@ -694,9 +694,9 @@ rm [-f] [-r] file [file] [...]
 
 !!! Note
 
-    The `rm` command itself does not ask for confirmation when deleting files. However, with a Red Hat/Rocky distribution, `rm` does ask for confirmation of deletion because the `rm` command is an `alias` of the `rm -i` command. Don't be surprised if on another distribution, like Debian for example, you don't get a confirmation request.
+    The `rm` command itself does not ask for confirmation when deleting files. However, with a Red Hat/Rocky distribution, `rm` does ask for confirmation of deletion because the `rm` command is an `alias` of the `rm -i` command. Don't be surprised if, on another distribution like Debian, you don't get a confirmation prompt.
 
-Deleting a folder with the `rm` command, whether the folder is empty or not, will require the `-r` option to be added.
+Deleting a folder with the `rm` command, whether the folder is empty or not, requires the `-r` option.
 
 The end of the options is signaled to the shell by a double dash `--`.
 
@@ -730,7 +730,7 @@ mv /home/rockstar/file1 /home/rockstar/file2 /tmp
 | Options                                                                        | Information                                                     |
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------- |
 | `-f`                                                                           | Don't ask for confirmation if overwriting the destination file. |
-| `-i`                                                                           | Request confirmation if overwriting destination file (default). |
+| `-i`                                                                           | Request confirmation if overwriting the destination file (default). |
 
 A few concrete cases will help you understand the difficulties that can arise:
 
@@ -820,7 +820,7 @@ If the destination directory does not exist, `file1` is copied under the name `w
 
 ### `file` command
 
-The `file` command displays the type of a file.
+The `file` command displays a file's type.
 
 ```bash
 file file1 [files]
@@ -850,11 +850,11 @@ root:x:0:0:root:/root:/bin/bash
 ...
 ```
 
-Using the ++enter++ key, the move is line by line. Using the ++space++ key, the move is page by page. `/text` allows you to search for the occurrence in the file.
+Using the ++enter++ key moves line by line. Using the ++space++ key, the move is page by page. `/text` lets you search for occurrences in the file.
 
 ### `less` command
 
-The `less` command displays the contents of one or more files. The `less` command is interactive and has its own commands for use.
+The `less` command displays the contents of one or more files. `less` is interactive and has its own commands.
 
 ```bash
 less file1 [files]
@@ -927,7 +927,7 @@ $ cat -b /etc/profile
 
 ### `tac` command
 
-The `tac` command does almost the opposite of the `cat` command. It displays the contents of a file starting from the end (which is particularly interesting for reading logs!).
+The `tac` command does almost the opposite of `cat`. It displays a file's contents starting from the end (which is particularly useful for reading logs!).
 
 Example: Display a log file by displaying the last line first:
 
@@ -971,7 +971,7 @@ tcpdump::x:72:72::/:/sbin/nologin
 user1:x:500:500:grp1:/home/user1:/bin/bash
 ```
 
-With the `-f` option, the change information of the file will always be output unless the user exits the monitoring state with ++control+c++. This option is very frequently used to track log files (the logs) in real time.
+With the `-f` option, the file's change information is always output unless the user exits the monitoring state with ++control+c++. This option is very frequently used to track log files (the logs) in real time.
 
 Without the `-n` option, the `tail` command displays the last 10 lines of the file.
 
@@ -979,7 +979,7 @@ Without the `-n` option, the `tail` command displays the last 10 lines of the fi
 
 The `sort` command sorts the lines of a file.
 
-It allows you to order the result of a command or the content of a file in a given order, numerically, alphabetically, by size (KB, MB, GB) or in reverse order.
+It lets you sort the output of a command or the contents of a file numerically, alphabetically, by size (KB, MB, GB), or in reverse order.
 
 ```bash
 sort [-k] [-n] [-u] [-o file] [-t] file
@@ -998,15 +998,15 @@ adm:x:3:4:adm:/var/adm/:/sbin/nologin
 | `-k`     | Specify the columns to be separated. You can specify multiple columns.         |
 | `-n`      | Requests a numeric sort.                     |
 | `-o file` | Saves the sort to the specified file.        |
-| `-t`     | Specify a delimiter, which requires that the contents of the corresponding file must be regularly delimited column contents, otherwise they cannot be sorted properly. |
+| `-t` | Specify a delimiter, which requires that the contents of the corresponding file be regularly delimited column contents; otherwise, they cannot be sorted properly. |
 | `-r`      | Reverse the order of the result. Used in conjunction with the `-n` option to sort in order from largest to smallest.             |
-| `-u`     | Remove duplicates after sorting. Equivalent to `sort FILE | uniq` command.                   |
+| `-u`     | Remove duplicates after sorting. Equivalent to the `sort FILE | uniq` command.                   |
 
 The `sort` command sorts the file only on the screen. The file is not modified by the sorting. To save the sort, use the `-o` option or an output redirection `>`.
 
-By default, the numbers are sorted according to their character. Thus, "110" will be before "20", which will itself be before "3". The `-n` option must be specified so that the numeric character blocks are sorted by their value.
+By default, numbers are sorted by character. Thus, "110" comes before "20", which comes before "3". The `-n` option must be specified so that the numeric character blocks are sorted by their value.
 
-The `sort` command reverses the order of the results, with the `-r` option:
+The `sort` command reverses the order of the results with the `-r` option:
 
 ```bash
 $ sort -k 3 -t ":" -n -r /etc/passwd
@@ -1015,7 +1015,7 @@ systemd-coredump:x:999:997:systemd Core Dumper:/:/sbin/nologin
 polkitd:x:998:996:User for polkitd:/:/sbin/nologin
 ```
 
-In this example, the `sort` command will sort the contents of the `/etc/passwd` file this time from largest uid (user identifier) to smallest.
+In this example, the `sort` command sorts the contents of `/etc/passwd` from largest UID (user identifier) to smallest.
 
 Some advanced examples of using the `sort` command:
 
@@ -1029,7 +1029,7 @@ sort -R /etc/passwd
 
 * Sorting IP addresses
 
-A system administrator is quickly confronted with the processing of IP addresses from the logs of his services such as SMTP, VSFTP or Apache. These addresses are typically extracted with the `cut` command.
+A system administrator is often faced with processing IP addresses from the logs of services such as SMTP, VSFTP, or Apache. These addresses are typically extracted with the `cut` command.
 
 Here is an example with the file `dns-client.txt`:
 
@@ -1050,9 +1050,9 @@ $ sort -nr dns-client.txt
 5.1.150.146
 ```
 
-* Sorting file by removing duplicates
+* Sorting a file by removing duplicates
 
-The `sort` command knows how to remove the duplicates from the file output using `-u` as option.
+The `sort` command can remove duplicates from a file using the `-u` option.
 
 Here is an example with the file `colours.txt`:
 
@@ -1072,9 +1072,9 @@ Pink
 Red
 ```
 
-* Sorting file by sizes
+* Sorting files by sizes
 
-The `sort` command knows how to recognize file sizes, from commands like `ls` with the `-h` option.
+The `sort` command can recognize file sizes, as in commands like `ls` with the `-h` option.
 
 Here is an example with the file `size.txt`:
 
@@ -1107,7 +1107,7 @@ $ sort -hr size.txt
 
 ### `wc` command
 
-The `wc` command counts the number of lines, words and/or bytes in a file.
+The `wc` command counts the number of lines, words, and/or bytes in a file.
 
 ```bash
 wc [-l] [-m] [-w] file [files]
@@ -1124,7 +1124,7 @@ wc [-l] [-m] [-w] file [files]
 
 ### `find` command
 
-The `find` command searches for files or directories location.
+The `find` command searches for files or directories in a location.
 
 ```bash
 find directory [-name name] [-type type] [-user login] [-date date]
@@ -1151,9 +1151,9 @@ The previous command searches for all files in the `/tmp` directory named `*.txt
 
 !!! Tip "Understand the `-exec` option"
 
-    In the example above, the `find` command will construct a string representing the command to be executed.
+    In the example above, `find` constructs a string representing the command to execute.
 
-    If the `find` command finds three files named `log1.txt`, `log2.txt`, and `log3.txt`, then the `find` command will construct the string by replacing in the string `rm -f {} \;` the braces with one of the results of the search, and do this as many times as there are results.
+    If the `find` command finds three files named `log1.txt`, `log2.txt`, and `log3.txt`, then the `find` command will construct the string by replacing in the string `rm -f {} \;` with one of the results of the search, and do this as many times as there are results.
 
     This will give us:
 
@@ -1161,7 +1161,7 @@ The previous command searches for all files in the `/tmp` directory named `*.txt
     rm -f /tmp/log1.txt ; rm -f /tmp/log2.txt ; rm -f /tmp/log3.txt ;
     ```
 
-    The `;` character is a special shell character that must be protected by a `\` to prevent it from being interpreted too early by the `find` command (and not in the `-exec`).
+    The `;` character is a special shell character that must be escaped with a `\` to prevent it from being interpreted too early by the `find` command (and not in `-exec`).
 
 !!! Tip
 
@@ -1220,9 +1220,9 @@ The `grep` command returns the complete line containing the string you are looki
 
 !!! Note
 
-    This command is very powerful and it is highly recommended to consult its manual. It has many derivatives.
+    This command is powerful, and it is highly recommended that you consult its manual. It has many derivatives.
 
-It is possible to search for a string in a file tree with the `-R` option.
+You can search for a string in a file tree with the `-R` option.
 
 ```bash
 grep -R "Virtual" /etc/httpd
@@ -1230,11 +1230,11 @@ grep -R "Virtual" /etc/httpd
 
 ### Meta-characters (wildcards)
 
-Meta-characters replace one or more characters (or even an absence of characters) during a search. These meta-characters are also known as wildcards.
+Meta-characters replace one or more characters (or even no characters) during a search. These meta-characters are also known as wildcards.
 
 They can be combined.
 
-The `*` character replaces a string composed of any characters. The `*` character can also represent an absence of character.
+The `*` character replaces any string of characters. The `*` character can also represent no characters.
 
 ```bash
 $ find /home -name "test*"
@@ -1255,7 +1255,7 @@ $ find /home -name "test?"
 /home/rockstar/tests
 ```
 
-The square brackets `[` and `]` are used to specify the values that a single character can take.
+The square brackets `[` and `]` specify the values a single character can take.
 
 ```bash
 $ find /home -name "test[123]*"
@@ -1289,11 +1289,11 @@ By default:
 
 **stderr** receives the error streams returned by a command. The other streams are directed to **stdout**.
 
-These streams point to peripheral files, but since everything is a file in UNIX/Linux, I/O streams can easily be diverted to other files. This principle is the strength of the shell.
+These streams point to peripheral files, but since everything is a file in UNIX/Linux, I/O streams can easily be diverted to other files. This principle is the shell's strength.
 
 ### Input redirection
 
-It is possible to redirect the input stream from another file with the character `<` or `<<`. The command will read the file instead of the keyboard:
+You can redirect the input stream from another file with `<` or `<<`. The command will read the file instead of the keyboard:
 
 ```bash
 ftp -in serverftp << ftp-commands.txt
@@ -1301,9 +1301,9 @@ ftp -in serverftp << ftp-commands.txt
 
 !!! Note
 
-    Only commands that require keyboard input will be able to handle input redirection.
+    Only commands that require keyboard input can handle input redirection.
 
-Input redirection can also be used to simulate user interactivity. The command will read the input stream until it encounters the defined keyword after the input redirection.
+Input redirection can also simulate user interactivity. The command reads the input stream until it encounters the keyword defined after the input redirection.
 
 This feature is used to script interactive commands:
 
@@ -1352,15 +1352,15 @@ The simple `>` redirection overwrites the contents of the output file:
 date +%F > date_file
 ```
 
-When the `>>` character is used, it indicates that the output result of the command is appended to the file content.
+When `>>` is used, the command's output is appended to the file.
 
 ```bash
 date +%F >> date_file
 ```
 
-In both cases, the file is automatically created when it does not exist.
+In both cases, the file is automatically created if it doesn't exist.
 
-The standard error output can also be redirected to another file. This time it will be necessary to specify the channel number (which can be omitted for channels 0 and 1):
+You can also redirect standard error to another file. This time it will be necessary to specify the channel number (which can be omitted for channels 0 and 1):
 
 ```bash
 ls -R / 2> errors_file
@@ -1388,13 +1388,13 @@ Redirection of _stderr_ to a "bottomless pit" (`/dev/null`):
 ls -R / 2>> /dev/null
 ```
 
-When both output streams are redirected, no information is displayed on the screen. To use both the output redirection and to keep the display, you will have to use the command `tee`.
+When both output streams are redirected, no information is displayed on the screen. To redirect output and still display it, use the `tee` command.
 
 ### Pipes
 
-A **pipe** is a mechanism allowing you to link the standard output of a first command to the standard input of a second command.
+A **pipe** is a mechanism that lets you link the standard output of one command to the standard input of another.
 
-This communication is uni directional and is done with the `|` symbol. The pipe symbol `|` is obtained by pressing the  ++shift+bar++ simultaneously.
+This communication is unidirectional and uses the `|` symbol. The pipe symbol `|` is obtained by pressing the  ++shift+bar++ simultaneously.
 
 ![pipe](images/pipe.png)
 
@@ -1438,7 +1438,7 @@ ls -lia / | grep fichier
 
 ### `tee` command
 
-The `tee` command is used to redirect the standard output of a command to a file while maintaining the screen display.
+The `tee` command redirects a command's standard output to a file while also displaying it on the screen.
 
 It is combined with the `|` pipe to receive as input the output of the command to be redirected:
 
@@ -1448,11 +1448,11 @@ ls -lia / | tee fic
 cat fic
 ```
 
-The `-a` option adds to the file instead of overwriting it.
+The `-a` option appends to the file instead of overwriting it.
 
 ### `alias` and `unalias` commands
 
-Using **alias** is a way to ask the shell to remember a particular command with its options and give it a name.
+**alias** lets the shell remember a command with its options and give it a name.
 
 For example:
 
@@ -1466,7 +1466,7 @@ will replace the command:
 ls -l
 ```
 
-The `alias` command lists the aliases for the current session. Aliases are set by default on Linux distributions. Here, the aliases for a Rocky server:
+The `alias` command lists the aliases for the current session. Aliases are set by default on Linux distributions. Here are the aliases for a Rocky server:
 
 ```bash
 $ alias
@@ -1477,16 +1477,16 @@ alias vi='vim'
 alias which='alias | /usr/bin/which --tty-only --read-alias --show-dot --show-tilde'
 ```
 
-The aliases are only defined temporarily, for the time of the user session.
+The aliases are defined only for the current session.
 
-For permanent use, they must be created in the:
+For permanent use, they must be created in:
 
 * `.bashrc` file in the user's login directory;
 * `/etc/bashrc` file for all users.
 
 !!! Warning
 
-    Special care must be taken when using aliases which can be potentially dangerous! For example, an alias set up without the administrator's knowledge:
+    Use aliases with caution; they can be dangerous! For example, an alias set up without the administrator's knowledge:
 
     ```bash
     alias cd='rm -Rf'
@@ -1506,9 +1506,9 @@ To delete all aliases:
 unalias -a
 ```
 
-To disable an alias temporarily, the combination is `\<alias name>`.
+To disable an alias temporarily, use `\<alias name>`.
 
-For example if we do:
+For example, if we do:
 
 ```bash
 type ls
@@ -1580,7 +1580,7 @@ extract () {
 
 Then we can use `cmount` to show all of the system mounts in columns like this: `[root]# cmount`
 
-which would return our mounted filesystem in the following format:
+which would return our mounted filesystems in the following format:
 
 ```bash
 /dev/simfs  on  /                                          type  simfs        (rw,relatime,usrquota,grpquota)
@@ -1596,7 +1596,7 @@ none        on  /proc/sys/fs/binfmt_misc                   type  binfmt_misc  (r
 
 The `;` character strings the commands.
 
-The commands will all run sequentially in the order of input once the user presses ++enter++.
+The commands run sequentially in the order entered once the user presses ++enter++.
 
 ```bash
 ls /; cd /home; ls -lia; cd /
