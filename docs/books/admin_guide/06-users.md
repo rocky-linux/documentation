@@ -9,21 +9,23 @@ contributors: Steven Spencer, tianci li, Serge Croisé, Ganna Zhyrnova, Patrick 
 In this chapter you will learn how to manage users.
 
 ****
+
 **Objectives**: In this chapter, future Linux administrators will learn how to:
 
-:heavy_check_mark: add, delete or modify a **group**;  
-:heavy_check_mark: add, delete or modify a **user**;  
-:heavy_check_mark: understand the files associated with users and groups and learn how to manage them;  
-:heavy_check_mark: change the *owner* or the *group owner* of a file;  
-:heavy_check_mark: *secure* user accounts;  
-:heavy_check_mark: change identity.
+:heavy_check_mark: create, modify, and delete a **group**, and check the result in `/etc/group`;  
+:heavy_check_mark: create, modify, and delete a **user**, with the right options;  
+:heavy_check_mark: read each field of the `/etc/passwd`, `/etc/shadow`, `/etc/group`, and `/etc/gshadow` files;  
+:heavy_check_mark: change the *owner* and the *group owner* of a file;  
+:heavy_check_mark: lock an account, and define how long its password is valid;  
+:heavy_check_mark: define the default settings of the new users;  
+:heavy_check_mark: change identity.  
 
-:checkered_flag: **users**
+:checkered_flag: **users**, **groups**, **security**  
 
-**Knowledge**: :star: :star:  
-**Complexity**: :star: :star:
+| Knowledge     | Complexity    | Reading time |
+| ------------- | ------------- | ------------ |
+| :star: :star: | :star: :star: | 45 minutes   |
 
-**Reading time**: 30 minutes
 ****
 
 ## General
@@ -47,13 +49,13 @@ The kernel recognizes Both UID and GID, meaning that the Super Admin is not nece
 
 The files related to users/groups are:
 
-* /etc/passwd
-* /etc/shadow
-* /etc/group
-* /etc/gshadow
-* /etc/skel/
-* /etc/default/useradd
-* /etc/login.defs
+* `/etc/passwd`
+* `/etc/shadow`
+* `/etc/group`
+* `/etc/gshadow`
+* `/etc/skel/`
+* `/etc/default/useradd`
+* `/etc/login.defs`
 
 !!! Danger
 
@@ -61,7 +63,7 @@ The files related to users/groups are:
 
 !!! Note
 
-    Some commands in this chapter require administrator rights. 
+    Some commands in this chapter require administrator rights.
     By convention, we will specify the command `sudo` when commands are to be run with administrator rights.
     For the examples to work properly, please ensure your account has the right to use the `sudo` command.
 
@@ -86,10 +88,10 @@ Example:
 sudo groupadd -g 1012 GroupeB
 ```
 
-| Option   | Description                               |
-| -------- | ----------------------------------------- |
-| `-g GID` | Defines the `GID` of the group to create. |
-| `-f`     | The system chooses a `GID` if the one specified by the `-g` option already exists. |
+| Option   | Description                                                                                                                        |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `-g GID` | Defines the `GID` of the group to create.                                                                                          |
+| `-f`     | The system chooses a `GID` if the one specified by the `-g` option already exists.                                                 |
 | `-r`     | Creates a system group with a `GID` between `SYS_GID_MIN` and `SYS_GID_MAX`. These two variables are defined in `/etc/login.defs`. |
 
 Group naming rules:
@@ -110,12 +112,12 @@ Group naming rules:
     running a custom script, and other features.
     ```
 
-### Command `groupmod`
+### `groupmod` command
 
 The `groupmod` command allows you to modify an existing group on the system.
 
 ```bash
-groupmod [-g GID] [-n nom] group
+groupmod [-g GID] [-n name] group
 ```
 
 Example:
@@ -126,10 +128,10 @@ sudo groupmod -g 1016 GroupP
 sudo groupmod -n GroupC GroupB
 ```
 
-| Option   | Description                       |
-| -------- | --------------------------------- |
-|`-g GID`  | New `GID` of the group to modify. |
-|`-n name` | New name.                         |
+| Option    | Description                       |
+| --------- | --------------------------------- |
+| `-g GID`  | New `GID` of the group to modify. |
+| `-n name` | New name.                         |
 
 It is possible to change the name of a group, its `GID`, or both simultaneously.
 
@@ -156,19 +158,19 @@ sudo groupdel GroupC
 !!! Tip
 
     When deleting a group, two conditions can occur:
-    
+
     * If a user has a unique primary group and you issue the `groupdel` command on that group, you will be prompted that there is a specific user under the group and it cannot be deleted.
     * If a user belongs to a supplementary group (not the primary group for the user) and that group is not the primary group for another user on the system, then the `groupdel` command will delete the group without any additional prompts.
-    
-    Examples: 
-  
+
+    Examples:
+
     ```bash
     $ sudo useradd test
     $ id test
     uid=1000(test) gid=1000(test) group=1000(test)
     $ sudo groupdel test
     groupdel: cannot remove the primary group of user 'test'
-    
+
     $ sudo usermod -g users -G test test
     $ id test
     uid=1000(test) gid=100(users) group=100(users),1000(test)
@@ -181,11 +183,11 @@ sudo groupdel GroupC
 
 !!! Tip
 
-    Each group has a unique `GID`. Multiple users can use a group as a supplementary group. By convention, The GID of the super administrator is 0. The GIDS reserved for some services or processes is 201-999, called system groups or pseudo-user groups. The GID for users is usually greater than or equal to 1000. These are related to <font color=red>/etc/login.defs</font>, which we will talk about later.
+    Each group has a unique `GID`. Multiple users can use a group as a supplementary group. By convention, The GID of the super administrator is 0. The GIDS reserved for some services or processes is 201-999, called system groups or pseudo-user groups. The GID for users is usually greater than or equal to 1000. These are related to `/etc/login.defs`, which we will talk about later.
 
     ```bash
     # Comment line ignored
-    shell > cat  /etc/login.defs
+    $ cat /etc/login.defs
     MAIL_DIR        /var/spool/mail
     UMASK           022
     HOME_MODE       0700
@@ -246,7 +248,7 @@ GroupA:$6$2,9,v...SBn160:alain:rockstar
 
 !!! Warning
 
-    The name of the group in **/etc/group** and **/etc/gshadow** must correspond one by one. That is, each line in the **/etc/group** file must have a corresponding line in the **/etc/gshadow** file.
+    The name of the group in `/etc/group` and `/etc/gshadow` must correspond one by one. That is, each line in the `/etc/group` file must have a corresponding line in the `/etc/gshadow` file.
 
 An `!` in the password indicates it is locked.
 Thus, no user can use the password to access the group (since group members do not need it).
@@ -290,17 +292,17 @@ Example:
 sudo useradd -u 1000 -g 1013 -d /home/GroupC/carine carine
 ```
 
-| Option        | Description                                                            |
-| --------------| ---------------------------------------------------------------------- |
-|`-u UID`       | `UID` of the user to create.                                           |
-|`-g GID`       | `GID` of the primary group. The `GID` here can also be a `group name`. |
-|`-G GID1,[GID2]...`       | `GID` of the supplementary groups. The `GID` here can also be a `group name`. It is possible to specify many supplementary groups separated by commas. |
-|`-d directory` | Creates the home directory.                                            |
-|`-s shell`     | Specifies the user's shell.                                            |
-|`-c COMMENT`           | Adds a comment.                                                |
-|`-U`           | Adds the user to a group with the same name created simultaneously. If not specified, the creation of a group with the same name occurs when creating the user. |
-|`-M`           | Does not create the user's home directory.                             |
-|`-r`           | Creates a system account.                                              |
+| Option              | Description                                                                                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-u UID`            | `UID` of the user to create.                                                                                                                                    |
+| `-g GID`            | `GID` of the primary group. The `GID` here can also be a `group name`.                                                                                          |
+| `-G GID1,[GID2]...` | `GID` of the supplementary groups. The `GID` here can also be a `group name`. It is possible to specify many supplementary groups separated by commas.          |
+| `-d directory`      | Creates the home directory.                                                                                                                                     |
+| `-s shell`          | Specifies the user's shell.                                                                                                                                     |
+| `-c COMMENT`        | Adds a comment.                                                                                                                                                 |
+| `-U`                | Adds the user to a group with the same name created simultaneously. If not specified, the creation of a group with the same name occurs when creating the user. |
+| `-M`                | Does not create the user's home directory.                                                                                                                      |
+| `-r`                | Creates a system account.                                                                                                                                       |
 
 At creation, the account has no password and is locked.
 
@@ -313,7 +315,7 @@ When invoking the `useradd` command without any options, the following default s
 * A default shell that points to `/bin/bash` is assigned to the user;
 * The user's UID and primary group GID values are automatically deduced. This is usually a unique value between 1000 and 60,000.
 
-!!! note
+!!! Note
 
     The default settings and values are obtained from the following configuration files:
 
@@ -336,7 +338,7 @@ test1:!::
 Account naming rules:
 
 * Lowercase letters, numbers, and underscores are allowed; other special characters such as asterisks, percent signs, and full-width symbols are not accepted.
-* Although you can use an uppercase user name in RockyLinux, we do not recommend it;
+* Although you can use an uppercase user name in Rocky Linux, we do not recommend it;
 * It is not recommended to start with numbers and underscores, although you may be allowed to do so;
 * Different from the name of an existing group or system file;
 * The user name can contain up to 32 characters.
@@ -380,14 +382,14 @@ Example:
 sudo useradd -D -g 1000 -b /home -s /bin/bash
 ```
 
-| Option         | Description                                                                      |
-| -------------- | -------------------------------------------------------------------------------- |
-| `-D`           | Sets the default values for user creation.                                       |
-| `-b base_directory` | Defines the base directory for the user's home directory. If you do not specify this option, use the HOME variable in the /etc/default/useradd file or /home/  |
-| `-g group`     | Sets the default group.                                                          |
-| `-s shell`     | Sets the default shell.                                                          |
-| `-f`           | Sets the number of days after the password expires before disabling the account. |
-| `-e`           | Sets the date for disabling the account.                                         |
+| Option              | Description                                                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-D`                | Sets the default values for user creation.                                                                                                                    |
+| `-b base_directory` | Defines the base directory for the user's home directory. If you do not specify this option, use the HOME variable in the /etc/default/useradd file or /home/ |
+| `-g group`          | Sets the default group.                                                                                                                                       |
+| `-s shell`          | Sets the default shell.                                                                                                                                       |
+| `-f`                | Sets the number of days after the password expires before disabling the account.                                                                              |
+| `-e`                | Sets the date for disabling the account.                                                                                                                      |
 
 ### `usermod` command
 
@@ -405,15 +407,15 @@ sudo usermod -u 1044 carine
 
 Options identical to the `useradd` command.
 
-| Option         | Description                                                                                  |
-| -------------- | --------------------------------------------------------------------------------------------- |
-|`-m`            | Associated with the `-d` option. Moves the contents of the old login directory to the new one. If the old home directory does not exist, creation of a new home directory does not occur; Creation of the new home directory occurs when it does not exist.|
-|`-l login`      | Modifies the login name. After you modify the login name, you also need to modify the name of the home directory to match it. |
-|`-e YYYY-MM-DD` | Modifies the account expiration date.                                                         |
-|`-L`            | Locks the account permanently. That is, it adds an `!` at the beginning of the `/etc/shadow` password field.  |
-|`-U`            | Unlocks the account.                                                                          |
-|`-a`            | Appends the user's supplementary groups, which must be used together with the `-G` option.  |
-|`-G`            | Modifies the user's supplementary groups and overwrites previous supplementary groups.    |
+| Option          | Description                                                                                                                                                                                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-m`            | Associated with the `-d` option. Moves the contents of the old login directory to the new one. If the old home directory does not exist, creation of a new home directory does not occur; Creation of the new home directory occurs when it does not exist. |
+| `-l login`      | Modifies the login name. After you modify the login name, you also need to modify the name of the home directory to match it.                                                                                                                               |
+| `-e YYYY-MM-DD` | Modifies the account expiration date.                                                                                                                                                                                                                       |
+| `-L`            | Locks the account permanently. That is, it adds an `!` at the beginning of the `/etc/shadow` password field.                                                                                                                                                |
+| `-U`            | Unlocks the account.                                                                                                                                                                                                                                        |
+| `-a`            | Appends the user's supplementary groups, which must be used together with the `-G` option.                                                                                                                                                                  |
+| `-G`            | Modifies the user's supplementary groups and overwrites previous supplementary groups.                                                                                                                                                                      |
 
 !!! Tip
 
@@ -451,7 +453,7 @@ $ id test1
 uid=1000(test1) gid=1000(test1) groups=1000(test1),1002(groupA)
 
 $ sudo usermod -G groupB,groupC test1
-$ id test1 
+$ id test1
 uid=1000(test1) gid=1000(test1) groups=1000(test1),1003(groupB),1004(groupC)
 
 $ sudo usermod -aG groupD test1
@@ -467,15 +469,15 @@ The `userdel` command lets you delete a user's account.
 sudo userdel -r carine
 ```
 
-| Option | Description                                               |
-| -------| --------------------------------------------------------- |
+| Option | Description                                                                                  |
+| ------ | -------------------------------------------------------------------------------------------- |
 | `-r`   | Deletes the user's home directory and mail files located in the `/var/spool/mail/` directory |
 
 !!! Tip
 
     To be deleted, a user must be logged out and have no running processes.
 
-The `userdel` command removes the corresponding lines in `/etc/passwd`, `/ etc/shadow`, `/etc/group`, `/etc/gshadow`. As mentioned above, `userdel -r` will also delete the corresponding primary group of the user.
+The `userdel` command removes the corresponding lines in `/etc/passwd`, `/etc/shadow`, `/etc/group`, `/etc/gshadow`. As mentioned above, `userdel -r` will also delete the corresponding primary group of the user.
 
 ### `/etc/passwd` file
 
@@ -523,7 +525,7 @@ For time stamp and date conversion, please refer to the following command format
 
 ```bash
 # The timestamp is converted to a date, "17718" indicates the timestamp to be filled in.
-$ date -d "1970-01-01 17718 days" 
+$ date -d "1970-01-01 17718 days"
 
 # The date is converted to a timestamp, "2018-07-06" indicates the date to be filled in.
 $ echo $(($(date --date="2018-07-06" +%s)/86400+1))
@@ -604,10 +606,10 @@ Example:
 sudo chgrp group1 file
 ```
 
-| Option | Description                                                              |
-| ------ | ------------------------------------------------------------------------ |
+| Option | Description                                                                        |
+| ------ | ---------------------------------------------------------------------------------- |
 | `-R`   | Recursively changes the groups of the directory and all files under the directory. |
-| `-v`   | Displays the changes.                                           |
+| `-v`   | Displays the changes.                                                              |
 
 !!! Note
 
@@ -641,7 +643,7 @@ $ sudo gpasswd -A alain GroupA
 ```
 
 | Option        | Description                                                                          |
-| ----------    | ------------------------------------------------------------------------------------ |
+| ------------- | ------------------------------------------------------------------------------------ |
 | `-a USER`     | Adds the user to the group. For the added user, this group is a supplementary group. |
 | `-A USER,...` | Sets the list of administrative users.                                               |
 | `-d USER`     | Removes the user from the group.                                                     |
@@ -650,12 +652,12 @@ $ sudo gpasswd -A alain GroupA
 The command `gpasswd -M` acts as a modification, not an addition.
 
 ```bash
-# gpasswd GroupeA
+$ sudo gpasswd GroupeA
 New Password:
 Re-enter new password:
 ```
 
-!!! note
+!!! Note
 
     In addition to using `gpasswd -a` to add users to a group, you can also use the `usermod -G` or `usermod -aG` mentioned earlier.
 
@@ -676,7 +678,7 @@ uid=1000(alain) gid=1000(GroupA) groupes=1000(GroupA),1016(GroupP)
 
 ### `newgrp` command
 
-The `newgrp` command can select a group from the user's supplementary groups as the user's new **temporary** primary group. The `newgrp` command every time you switch a user's primary group, there will be a new **child shell**（child process). Be careful! **child shell** and **sub shell** are different.
+The `newgrp` command can select a group from the user's supplementary groups as the user's new **temporary** primary group. The `newgrp` command every time you switch a user's primary group, there will be a new **child shell** (child process). Be careful! **child shell** and **sub shell** are different.
 
 ```bash
 newgrp [secondarygroups]
@@ -687,7 +689,7 @@ Example:
 ```bash
 $ sudo useradd test1
 $ sudo passwd test1
-$ sudo groupadd groupA ; sudo groupadd groupB 
+$ sudo groupadd groupA ; sudo groupadd groupB
 $ sudo usermod -G groupA,groupB test1
 $ id test1
 uid=1000(test1) gid=1000(test1) groups=1000(test1),1001(groupA),1002(groupB)
@@ -698,7 +700,7 @@ $ echo $SHLVL ; echo $BASH_SUBSHELL
 $ su - test1
 $ touch a.txt
 $ ll
--rw-rw-r-- 1 test1 test1 0 10月  7 14:02 a.txt
+-rw-rw-r-- 1 test1 test1 0 Oct  7 14:02 a.txt
 $ echo $SHLVL ; echo $BASH_SUBSHELL
 1
 0
@@ -707,8 +709,8 @@ $ echo $SHLVL ; echo $BASH_SUBSHELL
 $ newgrp groupA
 $ touch b.txt
 $ ll
--rw-rw-r-- 1 test1 test1  0 10月  7 14:02 a.txt
--rw-r--r-- 1 test1 groupA 0 10月  7 14:02 b.txt
+-rw-rw-r-- 1 test1 test1  0 Oct  7 14:02 a.txt
+-rw-r--r-- 1 test1 groupA 0 Oct  7 14:02 b.txt
 $ echo $SHLVL ; echo $BASH_SUBSHELL
 2
 0
@@ -738,17 +740,17 @@ sudo passwd -l albert
 sudo passwd -n 60 -x 90 -w 80 -i 10 patrick
 ```
 
-| Option | Description                                            |
-| ------ | ------------------------------------------------------ |
-| `-d` | Permanently removes the password. For root (uid=0) use only.         |
-| `-l` | Permanently locks the user account. For root (uid=0) use only.            |
-| `-S` | Displays the account status. For root (uid=0) use only.  |
-| `-u` | Permanently unlocks user account. For root (uid=0) use only.          |
-| `-e` | Permanently expires the password. For root (uid=0) use only.         |
-| `-n DAYS` | Defines the minimum password lifetime. Permanent change. For root (uid=0) use only. |
-| `-x DAYS` | Defines the maximum password lifetime. Permanent change. For root (uid=0) use only. |
-| `-w DAYS` | Defines the warning time before expiration. Permanent change. For root (uid=0) use only. |
-| `-i DAYS` | Defines the delay before deactivation when the password expires. Permanent change. For root (uid=0) use only.|
+| Option    | Description                                                                                                   |
+| --------- | ------------------------------------------------------------------------------------------------------------- |
+| `-d`      | Permanently removes the password. For root (uid=0) use only.                                                  |
+| `-l`      | Permanently locks the user account. For root (uid=0) use only.                                                |
+| `-S`      | Displays the account status. For root (uid=0) use only.                                                       |
+| `-u`      | Permanently unlocks user account. For root (uid=0) use only.                                                  |
+| `-e`      | Permanently expires the password. For root (uid=0) use only.                                                  |
+| `-n DAYS` | Defines the minimum password lifetime. Permanent change. For root (uid=0) use only.                           |
+| `-x DAYS` | Defines the maximum password lifetime. Permanent change. For root (uid=0) use only.                           |
+| `-w DAYS` | Defines the warning time before expiration. Permanent change. For root (uid=0) use only.                      |
+| `-i DAYS` | Defines the delay before deactivation when the password expires. Permanent change. For root (uid=0) use only. |
 
 Use `password -l`, that is, add "!!" at the beginning of the password field of the user corresponding to `/etc/shadow`.
 
@@ -768,7 +770,7 @@ sudo passwd alain
 
 !!! Note
 
-    Users logged in to the system can use the `passwd` command to change their passwords (this process requires requesting the user's old password). The root(uid=0) user can change the password of any user. 
+    Users logged in to the system can use the `passwd` command to change their passwords (this process requires requesting the user's old password). The root(uid=0) user can change the password of any user.
 
 Changing passwords requires compliance with prescribed security policies, which involves **PAM (Pluggable Authentication Modules)** knowledge.
 
@@ -800,15 +802,15 @@ Example:
 sudo chage -m 60 -M 90 -W 80 -I 10 alain
 ```
 
-| Option | Description                                    |
-| ------ | ---------------------------------------------- |
-| `-I DAYS` | Defines the days to delay before deactivation, password expired. Permanent change.|
-| `-l`      | Displays the policy details.                |
-| `-m DAYS` | Defines the minimum lifetime of the password. Permanent change.          |
-| `-M DAYS` | Defines the maximum lifetime of the password. Permanent change.          |
-| `-d LAST_DAY` | Defines the number of days since the password was last changed. You can use the days' timestamp style or the YYYY-MM-DD style. Permanent change.                 |
-| `-E EXPIRE_DATE` | Defines the account expiration date. You can use the days' timestamp style or the YYYY-MM-DD style. Permanent change.             |
-| `-W WARN_DAYS` | Defines the number of days warning time before expiration. Permanent change.            |
+| Option           | Description                                                                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `-I DAYS`        | Defines the days to delay before deactivation, password expired. Permanent change.                                                               |
+| `-l`             | Displays the policy details.                                                                                                                     |
+| `-m DAYS`        | Defines the minimum lifetime of the password. Permanent change.                                                                                  |
+| `-M DAYS`        | Defines the maximum lifetime of the password. Permanent change.                                                                                  |
+| `-d LAST_DAY`    | Defines the number of days since the password was last changed. You can use the days' timestamp style or the YYYY-MM-DD style. Permanent change. |
+| `-E EXPIRE_DATE` | Defines the account expiration date. You can use the days' timestamp style or the YYYY-MM-DD style. Permanent change.                            |
+| `-W WARN_DAYS`   | Defines the number of days warning time before expiration. Permanent change.                                                                     |
 
 Examples:
 
@@ -842,12 +844,12 @@ This file contains the default data settings.
 
 !!! Tip
 
-   If the options are not specified when creating a user, the system uses the default values defined in `/etc/default/useradd`.
+    If the options are not specified when creating a user, the system uses the default values defined in `/etc/default/useradd`.
 
 This file is modified by the command `useradd -D` (`useradd -D` entered without any other option displays the contents of the `/etc/default/useradd` file).
 
 ```bash
-Shell > grep -v ^# /etc/default/useradd 
+$ grep -v ^# /etc/default/useradd
 GROUP=100
 HOME=/home
 INACTIVE=-1
@@ -857,25 +859,25 @@ SKEL=/etc/skel
 CREATE_MAIL_SPOOL=yes
 ```
 
-| Parameters | Comment                                                                            |
-| ---------- | ---------------------------------------------------------------------------------- |
-| `GROUP`    | Defines the default primary group GID.                                             |
-| `HOME`     | Defines the directory path of the upper level of the common user's home directory. |
-| `INACTIVE` | Defines the number of days of grace after password expiration. Corresponds to the 7th field of the `/etc/shadow` file. `-1` value means that the grace period feature is turned off.|
-| `EXPIRE`   | Defines the account expiration date. Corresponds to the 8th field of the `/etc/shadow` file.                                                |
-| `SHELL`    | Defines the command interpreter.                                                   |
-| `SKEL`     | Defines the skeleton directory of the login directory.                             |
-| `CREATE_MAIL_SPOOL` | Defines the mailbox creation in `/var/spool/mail/`.                       |
+| Parameters          | Comment                                                                                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GROUP`             | Defines the default primary group GID.                                                                                                                                               |
+| `HOME`              | Defines the directory path of the upper level of the common user's home directory.                                                                                                   |
+| `INACTIVE`          | Defines the number of days of grace after password expiration. Corresponds to the 7th field of the `/etc/shadow` file. `-1` value means that the grace period feature is turned off. |
+| `EXPIRE`            | Defines the account expiration date. Corresponds to the 8th field of the `/etc/shadow` file.                                                                                         |
+| `SHELL`             | Defines the command interpreter.                                                                                                                                                     |
+| `SKEL`              | Defines the skeleton directory of the login directory.                                                                                                                               |
+| `CREATE_MAIL_SPOOL` | Defines the mailbox creation in `/var/spool/mail/`.                                                                                                                                  |
 
 If you do not need a primary group with the same name when creating users, you can do this:
 
 ```bash
-Shell > useradd -N test2
-Shell > id test2
+$ sudo useradd -N test2
+$ id test2
 uid=1001(test2) gid=100(users) groups=100(users)
 ```
 
-!!! note
+!!! Note
 
     GNU/Linux has two group mechanisms:
 
@@ -886,7 +888,7 @@ uid=1001(test2) gid=100(users) groups=100(users)
 
 ```bash
 # Comment line ignored
-shell > cat  /etc/login.defs
+$ cat /etc/login.defs
 MAIL_DIR        /var/spool/mail
 UMASK           022
 HOME_MODE       0700
@@ -910,18 +912,18 @@ ENCRYPT_METHOD SHA512
 `UMASK 022`: This means that the permission to create a file is 755 (rwxr-xr-x). However, for security, GNU/Linux does not have **x** permission for newly created files. This restriction applies to root(uid=0) and ordinary users(uid>=1000). For example:
 
 ```bash
-Shell > touch a.txt
-Shell > ll
+[root]# touch a.txt
+[root]# ll
 -rw-r--r-- 1 root root     0 Oct  8 13:00 a.txt
 ```
 
 `HOME_MODE 0700`: The permissions of an ordinary user's home directory. Does not work for root's home directory.
 
 ```bash
-Shell > ll -d /root
+$ ll -d /root
 dr-xr-x---. 10 root root 4096 Oct  8 13:12 /root
 
-Shell > ls -ld /home/test1/
+$ ls -ld /home/test1/
 drwx------ 2 test1 test1 4096 Oct  8 13:10 /home/test1/
 ```
 
@@ -957,9 +959,9 @@ $ sudo su - alain
 ```
 
 | Option       | Description                                     |
-| ------------ | ------------------------------------------------|
+| ------------ | ----------------------------------------------- |
 | `-`          | Loads the user's complete environment.          |
-| `-c` command | Executes the command under the user's identity. |
+| `-c command` | Executes the command under the user's identity. |
 
 If the login is not specified, it will be `root`.
 
