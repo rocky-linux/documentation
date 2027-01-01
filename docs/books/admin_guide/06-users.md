@@ -6,7 +6,7 @@ contributors: Steven Spencer, tianci li, Serge Croisé, Ganna Zhyrnova, Patrick 
 <!-- markdownlint-disable MD025 -->
 # User Management
 
-In this chapter you will learn how to manage users.
+In this chapter, you will learn how to manage users.
 
 ****
 
@@ -38,16 +38,16 @@ Groups other than the primary group are called the user's **supplementary groups
 
 !!! Note
 
-    Each user has a primary group and can be invited into one or more supplementary groups.
+    Each user has a primary group, and can join one or more supplementary groups.
 
-Groups and users are managed by their unique numerical identifiers `GID` and `UID`.
+The system manages groups and users by their unique numerical identifiers, `GID` and `UID`.
 
 * `UID`: *User IDentifier*. Unique user ID.
 * `GID`: *Group IDentifier*. Unique group identifier.
 
 The kernel only knows these numbers, not the names. The superuser is the user whose `UID` is 0, whatever their name is: by convention, it is `root`.
 
-The files related to users/groups are:
+The files related to users and groups are:
 
 * `/etc/passwd`
 * `/etc/shadow`
@@ -59,15 +59,15 @@ The files related to users/groups are:
 
 !!! Danger
 
-    You should always use the administration commands instead of manually editing the files.
+    Always use the administration commands instead of editing the files manually.
 
 !!! Note
 
-    Most of the commands in this chapter require administrator rights, so they are preceded by `sudo`. The [previous chapter](06-administrator.md) explains `sudo`, and how to change identity with `su`.
+    Most of the commands in this chapter require administrator rights, so they start with `sudo`. The [previous chapter](06-administrator.md) explains `sudo`, and how to change identity with `su`.
 
 !!! Note
 
-    The names in the examples (`alain`, `patrick`, `carine`, `philippe`...) are fictitious. To try a command, first create the account, for example with `sudo useradd alain`. The `UID` and `GID` that you get may differ from those displayed here.
+    The names in the examples (`alain`, `patrick`, `carine`, `philippe`, etc.) are fictitious. To try a command, first create the account, for example with `sudo useradd alain`. The `UID` and `GID` that you get may differ from those displayed here.
 
 ## Group management
 
@@ -82,13 +82,13 @@ GroupP:x:1016:patrick
 ```
 
 * 1: Name of the group.
-* 2: The group password is identified by `x`. The group password is stored in `/etc/gshadow`.
+* 2: Password of the group. `x` means that it is in `/etc/gshadow`.
 * 3: GID.
 * 4: Supplementary users in the group (excluding the unique primary user).
 
 !!! Note
 
-    Each line in the `/etc/group` file corresponds to a group. The primary user info is stored in `/etc/passwd`.
+    Each line in the `/etc/group` file corresponds to a group. The `/etc/passwd` file stores the primary group of each user.
 
 ### `/etc/gshadow` file
 
@@ -107,10 +107,9 @@ GroupA:$6$2,9,v...SBn160:alain:rockstar
 
 !!! Warning
 
-    The name of the group in `/etc/group` and `/etc/gshadow` must correspond one by one. That is, each line in the `/etc/group` file must have a corresponding line in the `/etc/gshadow` file.
+    Each line in the `/etc/group` file must have a corresponding line in the `/etc/gshadow` file, with the same group name.
 
-An `!` in the password indicates it is locked.
-Thus, no user can use the password to access the group (since group members do not need it).
+An `!` in the password indicates that it is locked. No user can then use the password to access the group (group members do not need it).
 
 ### `groupadd` command
 
@@ -128,11 +127,11 @@ sudo groupadd -g 1012 GroupB
 sudo groupadd -g 1015 GroupP
 ```
 
-| Option   | Description                                                                                                                        |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `-g GID` | Defines the `GID` of the group to create.                                                                                          |
-| `-f`     | Does not fail if the group already exists. With `-g`, chooses another `GID` if this one is taken.                                  |
-| `-r`     | Creates a system group with a `GID` between `SYS_GID_MIN` and `SYS_GID_MAX`. These two variables are defined in `/etc/login.defs`. |
+| Option   | Description                                                                                                      |
+| -------- | ---------------------------------------------------------------------------------------------------------------- |
+| `-g GID` | Defines the `GID` of the group to create.                                                                        |
+| `-f`     | Does not fail if the group already exists. With `-g`, chooses another `GID` if this one is taken.                |
+| `-r`     | Creates a system group with a `GID` between `SYS_GID_MIN` and `SYS_GID_MAX`, two variables of `/etc/login.defs`. |
 
 Group naming rules:
 
@@ -145,7 +144,7 @@ Group naming rules:
 
 ### `groupmod` command
 
-The `groupmod` command allows you to modify an existing group on the system.
+The `groupmod` command modifies an existing group on the system.
 
 ```bash
 groupmod [-g GID] [-n name] group
@@ -163,9 +162,9 @@ sudo groupmod -n GroupC GroupB
 | `-g GID`  | New `GID` of the group to modify. |
 | `-n name` | New name.                         |
 
-It is possible to change the name of a group, its `GID`, or both simultaneously.
+You can change the name of a group, its `GID`, or both simultaneously.
 
-After a change of `GID`, the files that belonged to the group keep the old number. They must be reassigned to the new `GID`, with the [`chgrp` command](#chgrp-command):
+After a change of `GID`, the files that belonged to the group keep the old number. Reassign them to the new `GID`, with the [`chgrp` command](#chgrp-command):
 
 ```bash
 sudo find / -gid 1015 -exec chgrp 1016 {} \;
@@ -209,20 +208,20 @@ sudo groupdel OldGroup
 
 !!! Tip
 
-    Each group has a unique `GID`. Multiple users can use a group as a supplementary group. By convention, the GID of the super administrator is 0. The GIDs up to 999 are reserved for services and processes: these are the system groups. The GID for users is usually greater than or equal to 1000. These ranges are defined in the [`/etc/login.defs` file](#etclogindefs-file), described at the end of this chapter.
+    Each group has a unique `GID`. Multiple users can use a group as a supplementary group. By convention, the GID of the super administrator is 0. The system reserves the GIDs up to 999 for services and processes: these are the system groups. The GID for users is usually greater than or equal to 1000. The [`/etc/login.defs` file](#etclogindefs-file), described at the end of this chapter, defines these ranges.
 
 !!! Tip
 
-    Since a user is necessarily part of a group, it is best to create the groups before adding the users. Therefore, a group may not have any members.
+    Since a user is necessarily part of a group, create the groups before you add the users. A group can therefore have no members.
 
 ## User management
 
 ### Types of users
 
-There are three types of users:
+Linux has three types of users:
 
 * **root** (`UID` 0): the system administrator;
-* **system users** (`UID` from 1 to 999): used by the services, to limit their access rights;
+* **system users** (`UID` from 1 to 999): the accounts that the services use, to limit their access rights;
 * **regular users** (`UID` from 1000): the accounts used to log in to the system.
 
 ### `/etc/passwd` file
@@ -241,7 +240,7 @@ root:x:0:0:root:/root:/bin/bash
 * 4: GID of the primary group;
 * 5: Comments;
 * 6: Home directory;
-* 7: Shell (`/bin/bash`, `/sbin/nologin`, ...).
+* 7: Shell (`/bin/bash`, `/sbin/nologin`, etc.).
 
 ### `/etc/shadow` file
 
@@ -254,18 +253,18 @@ root:$6$...:15399:0:99999:7:::
 ```
 
 * 1: Login name.
-* 2: Encrypted password. The algorithm is defined by the `ENCRYPT_METHOD` of `/etc/login.defs`.
+* 2: Encrypted password. The `ENCRYPT_METHOD` variable of `/etc/login.defs` defines the algorithm.
 * 3: Date of the last password change, as a number of days since January 1, 1970.
-* 4: Minimum lifetime of the password: number of days to wait before the user can change it again. The default is 0 (no limit), defined by the `PASS_MIN_DAYS` of `/etc/login.defs`.
-* 5: Maximum lifetime of the password. That is, the validity period of the password (related to the third field). Defined by the `PASS_MAX_DAYS` of `/etc/login.defs`.
-* 6: The number of warning days before the password expires (related to the fifth field). The default is 7 days, defined by the `PASS_WARN_AGE` of `/etc/login.defs`.
-* 7: Number of days of grace after password expiration (related to the fifth field).  
-* 8: Expiration date of the account, as a number of days since January 1, 1970. **Note that an account expiration differs from a password expiration. When the account has expired, the user can no longer log in. When the password has expired, the user must change it at the next login.**
+* 4: Minimum lifetime of the password: number of days to wait before the user can change it again. The `PASS_MIN_DAYS` variable of `/etc/login.defs` defines it: 0 by default (no limit).
+* 5: Maximum lifetime of the password: number of days during which it is valid, from the date in the third field. The `PASS_MAX_DAYS` variable of `/etc/login.defs` defines it.
+* 6: Number of warning days before the password expires. The `PASS_WARN_AGE` variable of `/etc/login.defs` defines it: 7 by default.
+* 7: Number of days of grace after the password expires.  
+* 8: Expiration date of the account, as a number of days since January 1, 1970. **Do not confuse the expiration of an account with that of a password. When the account has expired, the user can no longer log in. When the password has expired, the user must change it at the next login.**
 * 9: Reserved for future use.
 
 !!! Danger
 
-    For each line in the `/etc/passwd` file there must be a corresponding line in the `/etc/shadow` file.
+    Each line in the `/etc/passwd` file must have a corresponding line in the `/etc/shadow` file.
 
 The beginning of the second field tells you more about the password:
 
@@ -280,7 +279,7 @@ The beginning of the second field tells you more about the password:
 
     Rocky Linux 8 and 9 use SHA512. Rocky Linux 10 uses yescrypt, which makes it slower to guess a password from a stolen `/etc/shadow` file. The older distributions used MD5 (`$1$`), which is no longer safe.
 
-For time stamp and date conversion, please refer to the following command format:
+To convert a number of days into a date, or the opposite, use these commands:
 
 ```bash
 # The timestamp is converted to a date, "17718" indicates the timestamp to be filled in.
@@ -339,23 +338,21 @@ sudo useradd -u 1101 -g 1012 -d /home/GroupC/carine carine
 | `-e YYYY-MM-DD`     | Expiration date of the account.                           |
 | `-f DAYS`           | Delay before deactivation, once the password has expired. |
 
-* (1) A group can be given by its `GID` or by its name. It must already exist.
+* (1) Give the `GID` or the name of the group. It must already exist.
 * (2) This is the default behavior on Rocky Linux, unless you use `-g`. This group becomes the primary group of the user.
 
 At creation, the account has no password and is locked. The administrator must define one with the [`passwd` command](#passwd-command) to unlock it.
 
-When invoking the `useradd` command without any options, the following default settings are set for the new user:
+Without any options, the `useradd` command applies these default settings to the new user:
 
-* A home directory with the same name as the username is created;
-* A primary group with the same name as the username is created;
-* A default shell that points to `/bin/bash` is assigned to the user;
-* The user's UID and primary group GID values are automatically deduced. This is usually a unique value between 1000 and 60,000.
+* a home directory with the same name as the user;
+* a primary group with the same name as the user;
+* the `/bin/bash` shell;
+* a unique UID and GID, usually between 1000 and 60,000.
 
 !!! Note
 
-    The default settings and values are obtained from the following configuration files:
-
-    `/etc/login.defs` and `/etc/default/useradd`
+    These default settings come from two configuration files: `/etc/login.defs` and `/etc/default/useradd`.
 
 ```bash
 $ sudo useradd test1
@@ -373,12 +370,12 @@ test1:!::
 
 Account naming rules:
 
-* Lowercase letters, numbers, underscores, hyphens, and dots are allowed; other special characters such as asterisks, percent signs, and full-width symbols are not accepted;
-* A name made up only of numbers is refused;
-* Although you can use an uppercase user name in Rocky Linux, we do not recommend it;
-* It is not recommended to start with numbers and underscores, although you may be allowed to do so;
-* Different from the name of an existing user or group. If a group already has this name, `useradd` fails: add `-g` to use this group as the primary group;
-* The user name can contain up to 32 characters.
+* You can use lowercase letters, numbers, underscores, hyphens, and dots, but no other special characters, such as asterisks, percent signs, and full-width symbols;
+* `useradd` refuses a name made up only of numbers;
+* Rocky Linux accepts uppercase letters, but we do not recommend them;
+* Avoid names that start with a number or an underscore, even if the system accepts them;
+* The name must be different from the name of an existing user or group. If a group already has this name, `useradd` fails: add `-g` to use this group as the primary group;
+* The name can contain up to 32 characters.
 
 !!! Warning
 
@@ -424,7 +421,7 @@ Example:
 sudo usermod -u 1044 carine
 ```
 
-Options identical to the `useradd` command.
+The options of the `useradd` command also work with `usermod`. Here are the most useful options to modify an account:
 
 | Option          | Description                                      |
 | --------------- | ------------------------------------------------ |
@@ -439,9 +436,9 @@ Options identical to the `useradd` command.
 
 * (1) The contents of the old home directory move to the new one. If the old directory does not exist, the new one is not created.
 * (2) The home directory keeps its old name: rename it too, with `-d` and `-m`.
-* (3) An `!` is added at the beginning of the password field in `/etc/shadow`. The lock is permanent, until you use `-U`. Only the password is locked: a user who has an SSH key can still log in. To block the account, see [When a user leaves](#when-a-user-leaves).
+* (3) `usermod` adds an `!` at the beginning of the password field in `/etc/shadow`. The lock is permanent, until you use `-U`. Only the password is locked: a user who has an SSH key can still log in. To block the account, see [When a user leaves](#when-a-user-leaves).
 * (4) Without `-a`, the user leaves all the supplementary groups that are not in the list.
-* (5) With `/sbin/nologin`, the user can no longer open a session. This is the usual shell of the accounts used by the services.
+* (5) With `/sbin/nologin`, the user can no longer open a session. This is the usual shell of the service accounts.
 
 !!! Warning
 
@@ -451,7 +448,7 @@ Options identical to the `useradd` command.
 
     To change the `UID`, the login, or the home directory of a user, this user must be logged out and have no running processes. The other changes are always possible, but a new group only applies at the next login.
 
-After a change of `UID`, the files in the home directory are updated, but not those located elsewhere. They must be reassigned with the [`chown` command](#chown-command). Here, `1101` is the old `UID` and `1044` is the new one:
+After a change of `UID`, `usermod` updates the files in the home directory, but not those located elsewhere. Reassign them with the [`chown` command](#chown-command). Here, `1101` is the old `UID` and `1044` is the new one:
 
 ```bash
 sudo find / -uid 1101 -exec chown 1044 {} \;
@@ -467,7 +464,7 @@ test1:!$6$n.hxglA.X5r7X0ex$qCXeTx.kQVmqsPLeuvIQnNidnSHvFiD7bQTxU7PLUCmBOcPNd5meq
 $ sudo usermod -U test1
 ```
 
-The difference between the `-aG` option and the `-G` option can be explained by the following example:
+The following example shows the difference between the `-aG` and `-G` options:
 
 ```bash
 $ sudo groupadd groupA ; sudo groupadd groupB ; sudo groupadd groupC ; sudo groupadd groupD
@@ -489,7 +486,7 @@ uid=1000(test1) gid=1000(test1) groups=1000(test1),1003(groupB),1004(groupC),100
 
 ### `userdel` command
 
-The `userdel` command lets you delete a user's account.
+The `userdel` command deletes a user's account.
 
 ```bash
 sudo userdel -r carine
@@ -503,7 +500,7 @@ sudo userdel -r carine
 
     To be deleted, a user must be logged out and have no running processes.
 
-The `userdel` command removes the corresponding lines in `/etc/passwd`, `/etc/shadow`, `/etc/group`, and `/etc/gshadow`. With or without `-r`, it also deletes the group that has the same name as the user, unless this group is still used by someone else.
+The `userdel` command removes the corresponding lines in `/etc/passwd`, `/etc/shadow`, `/etc/group`, and `/etc/gshadow`. With or without `-r`, it also deletes the group that has the same name as the user, unless someone else still uses this group.
 
 !!! Warning
 
@@ -529,7 +526,7 @@ The owner and the group of a file decide which permissions apply to each user. T
 
 ### `chown` command
 
-The `chown` command allows you to change the owners of a file.
+The `chown` command changes the owners of a file.
 
 ```bash
 chown [-R] [-v] login[:group] file
@@ -556,7 +553,7 @@ Examples:
 
 ### `chgrp` command
 
-The `chgrp` command allows you to change the owner group of a file.
+The `chgrp` command changes the owner group of a file.
 
 ```bash
 chgrp [-R] [-v] group file
@@ -616,11 +613,11 @@ New Password:
 Re-enter new password:
 ```
 
-Anyone who knows this password can join the group with `newgrp`. A shared password does not stay secret for long, so this feature is rarely used: add the users to the group instead. `sudo gpasswd -r GroupA` removes the password.
+Anyone who knows this password can join the group with `newgrp`. A shared password does not stay secret for long, so administrators rarely use this feature: they add the users to the group instead. `sudo gpasswd -r GroupA` removes the password.
 
 !!! Note
 
-    In addition to using `gpasswd -a` to add users to a group, you can also use the `usermod -aG` command mentioned earlier.
+    To add a user to a group, you can also use the `usermod -aG` command mentioned earlier.
 
 ### `newgrp` command
 
@@ -697,11 +694,9 @@ sudo passwd alain
 
     Users can change their own password with `passwd`, which first asks for the current one. `root` can change the password of any user.
 
-The new password must comply with the security policy of the system, which is checked by **PAM** (*Pluggable Authentication Modules*).
+The new password must comply with the security policy of the system, which **PAM** (*Pluggable Authentication Modules*) checks.
 
-When managing user accounts by shell script, setting a default password after creating the user may be useful.
-
-This can be done by passing the password to the `passwd` command.
+A script that creates user accounts can also set a default password: it passes the password to the `passwd` command.
 
 Example:
 
@@ -711,7 +706,7 @@ echo "azerty,1" | sudo passwd --stdin philippe
 
 !!! Warning
 
-    The password is entered in clear text, `passwd` encrypts it. It also stays in the history of the shell: force the user to change it with `passwd -e`.
+    You type the password in clear text, and `passwd` encrypts it. It also stays in the history of the shell: force the user to change it with `passwd -e`.
 
 The `--stdin` option does not exist on all distributions. The `chpasswd` command does the same thing everywhere, and can define several passwords at once. It reads lines in the `login:password` format:
 
@@ -805,17 +800,11 @@ Configuration files:
 
 !!! Note
 
-    Editing the `/etc/default/useradd` file is done with the `useradd` command.
-
-    The other files are to be modified with a text editor.
+    Use the `useradd` command to modify the `/etc/default/useradd` file, and a text editor to modify the other files.
 
 ### `/etc/default/useradd` file
 
-This file contains the default data settings.
-
-!!! Tip
-
-    If the options are not specified when creating a user, the system uses the default values defined in `/etc/default/useradd`.
+This file contains the default values that `useradd` uses when you do not give an option.
 
 The `useradd -D` command displays or modifies these values:
 
@@ -867,11 +856,11 @@ CREATE_MAIL_SPOOL=yes
 | `SKEL`              | Skeleton directory of the home directories.   |
 | `CREATE_MAIL_SPOOL` | Creates the mailbox in `/var/spool/mail/`.    |
 
-* (1) Corresponds to the 7th field of `/etc/shadow`. With `-1`, the account is never disabled for this reason.
+* (1) Corresponds to the 7th field of `/etc/shadow`. With `-1`, the system never disables the account for this reason.
 * (2) Corresponds to the 8th field of `/etc/shadow`.
-* (3) Only used when no group with the same name is created, for example with `useradd -N`.
+* (3) Used only when `useradd` does not create a group with the same name, for example with `useradd -N`.
 
-If you do not need a primary group with the same name when creating users, you can do this:
+To create a user without a group of the same name, use the `-N` option:
 
 ```bash
 $ sudo useradd -N test2
@@ -883,8 +872,8 @@ uid=1001(test2) gid=100(users) groups=100(users)
 
     GNU/Linux has two group mechanisms:
 
-    1. Public group, its primary group is GID=100
-    2. Private group, that is, when adding users, a group with the same name is created as its primary group. This group mechanism is commonly used by RHEL and related downstream distributions.
+    1. Public group: the primary group of all the users is the group with `GID` 100.
+    2. Private group: each new user gets a primary group with the same name. RHEL and its related distributions use this mechanism.
 
 ### `/etc/login.defs` file
 
