@@ -12,7 +12,7 @@ In this chapter you will learn how to work as an administrator, without spending
 **Objectives**: In this chapter, future Linux administrators will learn how to:
 
 :heavy_check_mark: list the main duties of an administrator;  
-:heavy_check_mark: explain what the `root` account is, and why it is not used every day;  
+:heavy_check_mark: explain what the `root` account is, and why administrators do not use it every day;  
 :heavy_check_mark: change identity with `su`, and tell `su` from `su -`;  
 :heavy_check_mark: run a command as an administrator with `sudo`;  
 :heavy_check_mark: give a user all the administrator rights, or only one command;  
@@ -45,10 +45,10 @@ Administrator. It usually boils down to these three things:
 
 It is a good summary of the job. In practice, an administrator must:
 
-* **Back up** the data, and check that the backups can be restored;
+* **Back up** the data, and check that they can restore it;
 * **Update** the system regularly;
 * **Monitor** the server: disk space, services, logs;
-* **Document** the changes, for colleagues and for oneself in six months;
+* **Document** the changes, for their colleagues and for themselves in six months;
 * **Respect confidentiality**: being able to read all the files does not give the right to do so.
 
 !!! Tip "Before a risky command"
@@ -75,7 +75,7 @@ The prompt shows which account you are using:
 | `$`    | A standard user.             |
 | `#`    | The `root` user. Be careful! |
 
-This is why an administrator logs in with a standard account, takes the rights of `root` only for the time of a task, and then gives them back. There are two commands to do this: `su` and `sudo`.
+This is why administrators log in with a standard account, take the rights of `root` only for the time of a task, and then give them back. Two commands do this: `su` and `sudo`.
 
 !!! Note
 
@@ -153,7 +153,7 @@ Compared with `su`, `sudo` has several advantages:
 * Nobody needs to know the password of `root`.
 * The rights last only for one command.
 * You can allow some commands only.
-* Each command is recorded in the logs, with the name of the user.
+* The logs record each command, with the name of the user.
 
 !!! Tip
 
@@ -192,7 +192,7 @@ In a `root` session, the logs only record that you have opened it, not the comma
 
 !!! Note
 
-    In this guide, the commands that need administrator rights are preceded by `sudo`, or by the `[root]#` prompt.
+    In this guide, `sudo` or the `[root]#` prompt precedes the commands that need administrator rights.
 
 ## Giving administrator rights
 
@@ -204,7 +204,7 @@ rockstar is not in the sudoers file.
 
 !!! Note "Fun fact"
 
-    For a long time, this message ended with `This incident will be reported.` Many beginners waited, a little worried, for someone to knock on their door. The incident is only written in the logs.
+    For a long time, this message ended with `This incident will be reported.` Many beginners waited, a little worried, for someone to knock on their door. The system only writes the incident in the logs.
 
 ### The `wheel` group
 
