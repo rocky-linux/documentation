@@ -2,9 +2,9 @@
 title: Advanced Linux Commands
 ---
 
-# Advanced Commands for Linux users
+# Advanced Commands for Linux Users
 
-Advanced commands provide greater customization and controls in more specialized situations once you become familiar with basic commands.
+Advanced commands offer greater customization and control in specialized situations once you are familiar with basic commands.
 
 ****
 
@@ -24,7 +24,7 @@ Advanced commands provide greater customization and controls in more specialized
 
 ## `uniq` command
 
-The `uniq` command is a very powerful command, used with the `sort` command, especially for log file analysis. It allows you to sort and display entries by removing duplicates.
+The `uniq` command is a powerful tool, often used with `sort`, especially for log file analysis. It allows you to sort and display entries by removing duplicates.
 
 To illustrate how the `uniq` command works, let us use a `firstnames.txt` file containing a list of first names:
 
@@ -101,9 +101,9 @@ $ sort firstnames.txt | uniq -cd
 
 ## `xargs` commands
 
-The `xargs` command allows the construction and execution of command lines from standard input.
+The `xargs` command constructs and executes command lines from standard input.
 
-The `xargs` command reads whitespace or linefeed delimited arguments from standard input, and executes the command (`/bin/echo` by default) one or more times using the initial arguments followed by the arguments read from standard input.
+The `xargs` command reads whitespace- or linefeed-delimited arguments from standard input, and executes the command (`/bin/echo` by default) one or more times using the initial arguments followed by the arguments read from standard input.
 
 A first and simplest example would be the following:
 
@@ -116,14 +116,14 @@ xargs
 use of xargs
 ```
 
-The `xargs` command waits for an input from the standard **stdin** input. Three lines are entered. The end of the user input is specified to `xargs` by the keystroke sequence ++ctrl+d++. `xargs` then executes the default command `echo` followed by the three arguments corresponding to the user input, namely:
+The `xargs` command waits for input from standard **stdin**. Three lines are entered. The end of the user input is specified to `xargs` by the keystroke sequence ++ctrl+d++. `xargs` then executes the default command `echo` followed by the three arguments corresponding to the user input, namely:
 
 ```bash
 $ echo "use" "of" "xargs"
 use of xargs
 ```
 
-It is possible to specify a command to be run by `xargs`.
+You can specify a command to run with `xargs`.
 
 In the following example, `xargs` will run the command `ls -ld` on the set of folders specified in the standard input:
 
@@ -138,9 +138,9 @@ dr-xr-x---. 2 root root 4096  5 avril 15:52 /root
 drwxrwxrwt. 3 root root 4096  6 avril 10:25 /tmp
 ```
 
-In practice, the `xargs` command executed the `ls -ld /home /tmp /root` command.
+In practice, `xargs` executed `ls -ld /home /tmp /root`.
 
-What happens if the command to be executed does not accept multiple arguments, such as with the `find` command?
+What happens if the command doesn't accept multiple arguments, such as `find`?
 
 ```bash
 $ xargs find /var/log -name
@@ -156,7 +156,7 @@ $ find /var/log -name "*.old" "*.log"
 find: paths must precede expression: *.log
 ```
 
-In this case, the `xargs` command must be forced to execute the `find` command several times (once per line entered as standard input). The `-L` option followed by an **integer** allows you to specify the maximum number of entries to be processed with the command at one time:
+In this case, `xargs` must be forced to execute `find` several times (once per line entered as standard input). The `-L` option followed by an **integer** allows you to specify the maximum number of entries to be processed with the command at one time:
 
 ```bash
 $ xargs -L 1 find /var/log -name
@@ -202,29 +202,29 @@ $ tar tvfP /root/log.tar
 -rw-r--r-- root/root    499270 2017-04-06 11:01 /var/log/audit/audit.log
 ```
 
-The special feature of the `xargs` command is that it places the input argument at the end of the called command. This works very well with the above example since the files passed in will form the list of files to be added to the archive.
+A key feature of the `xargs` command is that it places the input argument at the end of the command it runs. This works well with the example above, since the files passed in form the list of files to add to the archive.
 
-Using the example of the `cp` command, to copy a list of files in a directory, this list of files will be added at the end of the command... but what the `cp` command expects at the end of the command is the destination. To do this,  use the `-I` option to put the input arguments somewhere else than at the end of the line.
+Using the `cp` command as an example: to copy a list of files in a directory, you add the list at the end of the command, but `cp` expects the destination at the end. To do this,  use the `-I` option to put the input arguments somewhere other than at the end of the line.
 
 ```bash
 find /var/log -type f -name "*.log" | xargs -I % cp % /root/backup
 ```
 
-The `-I` option allows you to specify a character (the `%` character in the above example) where the input files to `xargs` will be placed.
+The `-I` option lets you specify a character (the `%` character in the example above) where `xargs` will place the input files.
 
 ## `yum-utils` package
 
-The `yum-utils` package is a collection of utilities, built for `yum` by various authors, which make it easier and more powerful to use.
+The `yum-utils` package is a collection of utilities built for `yum` by various authors that make it easier and more powerful to use.
 
 !!! Note
 
-    While `yum` has been replaced by `dnf` in Rocky Linux 8, the package name has remained `yum-utils`, although it can be installed as `dnf-utils` as well. These are classic YUM utilities implemented as CLI shims on top of DNF to maintain backwards compatibility with `yum-3`.
+    While `yum` has been replaced by `dnf` in Rocky Linux 8, the package name remains `yum-utils`, though you can also install it as `dnf-utils`. These are classic YUM utilities implemented as CLI shims on top of DNF to maintain backward compatibility with `yum-3`.
 
-Here are some examples of these utilities.
+Here are some examples.
 
 ### `repoquery` command
 
-The `repoquery` command is used to query the packages in the repository.
+The `repoquery` command queries packages in the repository.
 
 Examples of use:
 
@@ -270,9 +270,9 @@ The `yumdownloader` command downloads RPM packages from the repositories.  Equiv
 
 !!! Note
 
-    This command is very useful to quickly build a local repository of a few rpms!
+    This command is very useful for quickly building a local repository of a few RPMs!
 
-Example: `yumdownloader` will download the _samba_ rpm package and all its dependencies:
+Example: `yumdownloader` will download the _samba_ RPM package and all its dependencies:
 
 ```bash
 $ yumdownloader --destdir /var/tmp --resolve samba
@@ -291,7 +291,7 @@ The `psmisc` package contains utilities for managing system processes:
 
 * `pstree`: the `pstree` command displays the current processes on the system in a tree-like structure.
 * `killall`: the `killall` command sends a kill signal to all processes identified by name.
-* `fuser`: the `fuser` command identifies the `PID` of processes that use the specified files or file systems.
+* `fuser`: the `fuser` command identifies the `PIDs` of processes that use the specified files or file systems.
 
 Examples:
 
@@ -327,13 +327,13 @@ Kill processes (option `-k`) that access the `/etc/httpd/conf/httpd.conf` file:
 
 ## `watch` command
 
-The `watch` command regularly executes a command and displays the result in the terminal in full screen.
+The `watch` command regularly executes a command and displays the result full-screen in the terminal.
 
 The `-n` option allows you to specify the number of seconds between each execution of the command.
 
 !!! Note
 
-    To exit the `watch` command, you must type the keys: ++control+c++ to kill the process.
+    To exit the `watch` command, press ++control+c++ to kill the process.
 
 Examples:
 
@@ -367,7 +367,7 @@ watch -t -n 1 date
 
 ## `install` command
 
-Contrary to what its name might suggest, the `install` command is not used to install new packages.
+Contrary to its name, the `install` command is not used to install new packages.
 
 This command combines file copying (`cp`) and directory creation (`mkdir`), with rights management (`chmod`, `chown`) and other useful functionalities (like backups).
 
@@ -386,12 +386,12 @@ Options:
 | `-D`    | creates all leading components before copying SOURCE to DEST |
 | `-g` and `-o`    | sets ownership                                      |
 | `-m`    | sets permissions                                             |
-| `-p`    | preserves the timestamps of the sources files                |
+| `-p`    | preserves the timestamps of the source files                |
 | `-t`    | copies all source arguments to the directory                 |
 
 !!! note
 
-    There are options for managing the SELinux context (see the manual page).
+    You can manage the SELinux context (see the manual page).
 
 Examples:
 
@@ -407,7 +407,7 @@ Copy a file from a source location to a directory:
 install src/sample.txt ~/samples/
 ```
 
-These two orders could have been carried out with a single command:
+These two commands could have been carried out with a single command:
 
 ```bash
 $ install -v -D -t ~/samples/ src/sample.txt
@@ -423,7 +423,7 @@ sudo install -v -o rocky -g users -m 644 -D -t ~/samples/ src/sample.txt
 
 !!! note
 
-     `sudo` is required in this case to make property changes.
+     `sudo` is required here to change ownership.
 
 You can also create a backup of existing files thanks to the `-b` option:
 
@@ -432,7 +432,7 @@ $ install -v -b -D -t ~/samples/ src/sample.txt
 'src/sample.txt' -> '~/samples/sample.txt' (archive: '~/samples/sample.txt~')
 ```
 
-As you can see, the `install` command creates a backup file with a `~` tilde appended to the original file name.
+As you can see, the `install` command creates a backup file by appending a `~` to the original filename.
 
 The suffix can be specified thanks to the `-S` option:
 
@@ -443,7 +443,7 @@ $ install -v -b -S ".bak" -D -t ~/samples/ src/sample.txt
 
 ## `tree` command
 
-Expand the files or directories in the directory in a tree-like manner.
+Displays files and directories in a tree-like format.
 
 | options | description |
 | :--- | :--- |
@@ -497,30 +497,30 @@ Change: 2024-01-24 16:37:34.315995221 +0800
 
 * `File` - Displays the path location of the file.
 * `Size` - Displays the file size in bytes. If this is a directory, it displays the fixed 4096 bytes occupied by the directory name.
-* `Blocks` - Displays the number of allocated blocks. Attention, please! The size of each block in this command is 512 bytes. The default size of each block in `ls -ls` is 1024 bytes.
+* `Blocks` - Displays the number of allocated blocks. Attention, please! Each block in this command is 512 bytes. The default size of each block in `ls -ls` is 1024 bytes.
 * `Device` - Device number in decimal or hexadecimal notation.
 * `Inode` - Inode is a unique ID number the Linux kernel assigns to a file or directory.
-* `Links` - Number of hard links. Hard links are sometimes referred to as physical links.
-* `Access` - The last access time of files and directories, i.e. `atime` in GNU/Linux.
-* `Modify` - The last modification time of files and directories, i.e. `mtime` in GNU/Linux.
-* `Change` - The last time the property is changed, i.e. `ctime` in GNU/Linux.
+* `Links` - Number of hard links. Hard links are sometimes called physical links.
+* `Access` - The last access time of files and directories, i.e., `atime` in GNU/Linux.
+* `Modify` - The last modification time of files and directories, i.e., `mtime` in GNU/Linux.
+* `Change` - The last time the property is changed, i.e., `ctime` in GNU/Linux.
 * `Birth` - Birth time (Creation time). In some documents, it is abbreviated as `btime` or `crtime`. You need a file system and kernel version higher than a certain version to display the creation time.
 
 For files:
 
-**atime** - After accessing the file content using commands such as `cat`, `less`, `more`, and `head`, the `atime` of the file can be updated. Please pay attention! The `atime` of the file is not updated in real-time, and for performance reasons, it needs to wait for a period of time before it can be displayed.
-**mtime** - Modifying the file content can update the `mtime` of the file (such as appending or overwriting the file content through redirection), because the file size is a property of the file, the `ctime` will also be updated simultaneously.
-**ctime** - Changing the owner, group, permissions, file size, and links (soft and hard links) of the file will update ctime.
+**atime** - After accessing the file content using commands such as `cat`, `less`, `more`, and `head`, the file's atime can be updated. Please pay attention! The file's atime is not updated in real time; for performance reasons, it waits a period of time before it can be displayed.
+**mtime** - Modifying the file content can update the `mtime` of the file (such as appending to or overwriting the file content through redirection); because the file size is a property of the file, the `ctime` will also be updated simultaneously.
+**ctime** - When a directory's permissions, owner, group, etc. change, the ctime is updated.
 
 For directories:
 
-**atime** - After using the `cd` command to enter a new directory that has never been accessed before, you can update and fix the `atime` of that directory.
+**atime** - After using `cd` to enter a directory that has never been accessed before, you can update and fix that directory's `atime`.
 **mtime** - Performing operations such as creating, deleting, and renaming files in this directory will update the `mtime` and `ctime` of the directory.
 **ctime** - When the permissions, owner, group, etc. of a directory change, the `ctime` of the directory will be updated.
 
 !!! tip
 
-    * If you create a new file or directory, its `atime`, `mtime`, and `ctime` are exactly the same
+    * If you create a new file or directory, its `atime`, `mtime`, and `ctime` are the same
     * If the file content is modified, the `mtime` and `ctime` of the file will inevitably be updated.
     * If a brand new file is created in the directory, the `atime`, `ctime`, and `mtime` of that directory will be updated simultaneously.
     * If the `mtime` of a directory is updated, then the `ctime` of that directory must be updated.
