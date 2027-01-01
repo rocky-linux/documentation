@@ -914,3 +914,9 @@ rm -r ~/lab
 * [ ] An incomplete backup, without any error message  
 * [ ] A backup that is too big  
 * [ ] None, it worked very well with 3 files  
+
+:heavy_check_mark: You have downloaded an ISO image, and `sha256sum -c` answers `FAILED`. What do you do?
+
+* [ ] You install it anyway, it is probably nothing  
+* [ ] You rename the file `OK.iso`  
+* [ ] You do not use it, and you download it again  
