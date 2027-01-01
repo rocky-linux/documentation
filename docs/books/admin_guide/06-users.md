@@ -23,7 +23,7 @@ In this chapter you will learn how to manage users.
 
 | Knowledge     | Complexity    | Reading time |
 | ------------- | ------------- | ------------ |
-| :star: :star: | :star: :star: | 45 minutes   |
+| :star: :star: | :star: :star: | 50 minutes   |
 
 ****
 
@@ -136,16 +136,7 @@ Group naming rules:
 
 !!! Note
 
-    Under **Debian**, the administrator should use, except in scripts intended to be portable to all Linux distributions, the `addgroup` and `delgroup` commands as specified in the `man`:
-
-    ```
-    $ man addgroup
-    DESCRIPTION
-    adduser and addgroup add users and groups to the system according to command line options and configuration information
-    in /etc/adduser.conf. They are friendlier front ends to the low-level tools like useradd, groupadd and usermod programs,
-    by default, choosing Debian policy conformant UID and GID values, creating a home directory with skeletal configuration,
-    running a custom script, and other features.
-    ```
+    Debian recommends its own commands, `addgroup` and `delgroup`. `groupadd` also works there, and remains the right choice for a script intended for all distributions.
 
 ### `groupmod` command
 
@@ -258,7 +249,7 @@ root:$6$...:15399:0:99999:7:::
 ```
 
 * 1: Login name.
-* 2: Encrypted password. Uses the SHA512 encryption algorithm, defined by the `ENCRYPT_METHOD` of `/etc/login.defs`.
+* 2: Encrypted password. The algorithm is defined by the `ENCRYPT_METHOD` of `/etc/login.defs`.
 * 3: The time when the password was last changed, the timestamp format, in days. The so-called timestamp is based on January 1, 1970 as the standard time. Every time one day goes by, the timestamp is +1.
 * 4: Minimum lifetime of the password. That is, the time interval between two password changes (related to the third field), in days.  Defined by the `PASS_MIN_DAYS` of `/etc/login.defs`, the default is 0, that is, when you change the password for the second time, there is no restriction. However, if it is 5, it means that it is not allowed to change the password within 5 days, and only after 5 days.  
 * 5: Maximum lifetime of the password. That is, the validity period of the password (related to the third field). Defined by the `PASS_MAX_DAYS` of `/etc/login.defs`.
@@ -271,6 +262,19 @@ root:$6$...:15399:0:99999:7:::
 
     For each line in the `/etc/passwd` file there must be a corresponding line in the `/etc/shadow` file.
 
+The beginning of the second field tells you more about the password:
+
+| Beginning   | Meaning                                               |
+| ----------- | ----------------------------------------------------- |
+| `$6$`       | Encrypted with SHA512.                                |
+| `$y$`       | Encrypted with yescrypt.                              |
+| `!` or `!!` | Locked, or not defined yet.                           |
+| `*`         | No login with a password, as for the system accounts. |
+
+!!! Note
+
+    Rocky Linux 8 and 9 use SHA512. Rocky Linux 10 uses yescrypt, which makes it slower to guess a password from a stolen `/etc/shadow` file. The older distributions used MD5 (`$1$`), which is no longer safe.
+
 For time stamp and date conversion, please refer to the following command format:
 
 ```bash
@@ -280,6 +284,26 @@ $ date -u -d "1970-01-01 17718 days"
 # The date is converted to a timestamp, "2018-07-06" indicates the date to be filled in.
 $ echo $(($(date -u -d "2018-07-06" +%s)/86400))
 ```
+
+### `getent` command
+
+The `getent` command searches for an entry in the system databases, such as the users and the groups.
+
+```bash
+getent database [key]
+```
+
+Examples:
+
+```bash
+$ getent passwd root
+root:x:0:0:root:/root:/bin/bash
+
+$ getent group wheel
+wheel:x:10:
+```
+
+It displays the same line as `grep` in `/etc/passwd` or `/etc/group`, but it also finds the accounts that are not in these files. In a company, the users are often in a central directory (LDAP, Active Directory).
 
 ### `useradd` command
 
@@ -296,17 +320,19 @@ sudo mkdir /home/GroupC
 sudo useradd -u 1101 -g 1012 -d /home/GroupC/carine carine
 ```
 
-| Option              | Description                                         |
-| ------------------- | --------------------------------------------------- |
-| `-u UID`            | `UID` of the user to create.                        |
-| `-g GID`            | Primary group (1).                                  |
-| `-G GID1,[GID2]...` | Supplementary groups, separated by commas (1).      |
-| `-d directory`      | Path of the home directory.                         |
-| `-s shell`          | Specifies the user's shell.                         |
-| `-c comment`        | Adds a comment.                                     |
-| `-U`                | Creates a group with the same name as the user (2). |
-| `-M`                | Does not create the user's home directory.          |
-| `-r`                | Creates a system account.                           |
+| Option              | Description                                               |
+| ------------------- | --------------------------------------------------------- |
+| `-u UID`            | `UID` of the user to create.                              |
+| `-g GID`            | Primary group (1).                                        |
+| `-G GID1,[GID2]...` | Supplementary groups, separated by commas (1).            |
+| `-d directory`      | Path of the home directory.                               |
+| `-s shell`          | Specifies the user's shell.                               |
+| `-c comment`        | Adds a comment.                                           |
+| `-U`                | Creates a group with the same name as the user (2).       |
+| `-M`                | Does not create the user's home directory.                |
+| `-r`                | Creates a system account.                                 |
+| `-e YYYY-MM-DD`     | Expiration date of the account.                           |
+| `-f DAYS`           | Delay before deactivation, once the password has expired. |
 
 * (1) A group can be given by its `GID` or by its name. It must already exist.
 * (2) This is the default behavior on Rocky Linux, unless you use `-g`. This group becomes the primary group of the user.
@@ -363,16 +389,15 @@ Example:
 sudo useradd -u 1201 -g GroupA -G GroupP,GroupC albert
 ```
 
+Example, for a trainee who leaves at the end of the year. The account stops working on its own:
+
+```bash
+sudo useradd -c "Trainee" -e 2027-12-31 trainee
+```
+
 !!! Note
 
-    Under **Debian**, you will have to specify the `-m` option to force the creation of the login directory or set the `CREATE_HOME` variable in the `/etc/login.defs` file. In all cases, the administrator should use the `adduser` and `deluser` commands as specified in the `man`, except in scripts intended to be portable to all Linux distributions:
-
-    ```
-    $ man useradd
-    DESCRIPTION
-        **useradd** is a low-level utility for adding users. On Debian, administrators should usually use **adduser(8)**
-         instead.
-    ```
+    Under Debian, `useradd` does not create the home directory unless you add `-m`. Debian recommends its own commands, `adduser` and `deluser`, except in scripts intended for all distributions.
 
 ### `usermod` command
 
@@ -395,6 +420,7 @@ Options identical to the `useradd` command.
 | `-m`            | Moves the home directory, with `-d` (1).         |
 | `-l login`      | Modifies the login name (2).                     |
 | `-e YYYY-MM-DD` | Modifies the account expiration date.            |
+| `-s shell`      | Changes the shell (5).                           |
 | `-L`            | Locks the password (3).                          |
 | `-U`            | Unlocks the password.                            |
 | `-G`            | Replaces the supplementary groups (4).           |
@@ -402,8 +428,13 @@ Options identical to the `useradd` command.
 
 * (1) The contents of the old home directory move to the new one. If the old directory does not exist, the new one is not created.
 * (2) The home directory keeps its old name: rename it too, with `-d` and `-m`.
-* (3) An `!` is added at the beginning of the password field in `/etc/shadow`. The lock is permanent, until you use `-U`. Only the password is locked: a user who has an SSH key can still log in.
+* (3) An `!` is added at the beginning of the password field in `/etc/shadow`. The lock is permanent, until you use `-U`. Only the password is locked: a user who has an SSH key can still log in. To block the account, see [When a user leaves](#when-a-user-leaves).
 * (4) Without `-a`, the user leaves all the supplementary groups that are not in the list.
+* (5) With `/sbin/nologin`, the user can no longer open a session. This is the usual shell of the accounts used by the services.
+
+!!! Warning
+
+    Do not forget the `-a`! With `sudo usermod -G GroupA alain`, Alain joins `GroupA` but leaves all his other supplementary groups, including `wheel`: he can no longer use `sudo`. If he was the only administrator, and `root` has no password, nobody can repair the mistake without restarting the server in rescue mode.
 
 !!! Tip
 
@@ -463,6 +494,18 @@ sudo userdel -r carine
 
 The `userdel` command removes the corresponding lines in `/etc/passwd`, `/etc/shadow`, `/etc/group`, and `/etc/gshadow`. With or without `-r`, it also deletes the group that has the same name as the user, unless this group is still used by someone else.
 
+!!! Warning
+
+    `userdel -r` deletes the home directory without asking for confirmation. Make a backup first.
+
+The files located outside the home directory remain, and `ls -l` displays a number instead of their owner. To find them:
+
+```bash
+sudo find / -nouser
+```
+
+Reassign or delete these files: a new user who receives the same `UID` would become their owner.
+
 ## File owners
 
 !!! Danger
@@ -470,6 +513,8 @@ The `userdel` command removes the corresponding lines in `/etc/passwd`, `/etc/sh
     All files necessarily belong to one user and one group.
 
 By default, the primary group of the user creating the file is the group that owns the file.
+
+The owner and the group of a file decide which permissions apply to each user. The [File System](07-file-systems.md) chapter explains these permissions.
 
 ### `chown` command
 
@@ -493,6 +538,10 @@ Examples:
 | `sudo chown albert:GroupA file`     | The owner and the group.                                        |
 | `sudo chown albert: file`           | The owner, and the group becomes the primary group of `albert`. |
 | `sudo chown -R albert:GroupA /dir1` | The owner and the group of a directory and all its contents.    |
+
+!!! Danger
+
+    Read the path twice before you use `chown -R`. `chown` does not keep the old owners, so you cannot undo the command. On `/`, `/etc`, or `/usr`, it can make the system unusable.
 
 ### `chgrp` command
 
@@ -541,6 +590,7 @@ $ sudo gpasswd -A alain GroupA
 | `-a USER`     | Adds the user to the group. For the added user, this group is a supplementary group. |
 | `-A USER,...` | Sets the list of administrative users.                                               |
 | `-d USER`     | Removes the user from the group.                                                     |
+| `-r`          | Removes the password of the group.                                                   |
 | `-M USER,...` | Sets the list of group members.                                                      |
 
 The `-M` option replaces the list of members: those that are not in the new list leave the group.
@@ -555,9 +605,11 @@ New Password:
 Re-enter new password:
 ```
 
+Anyone who knows this password can join the group with `newgrp`. A shared password does not stay secret for long, so this feature is rarely used: add the users to the group instead. `sudo gpasswd -r GroupA` removes the password.
+
 !!! Note
 
-    In addition to using `gpasswd -a` to add users to a group, you can also use the `usermod -G` or `usermod -aG` mentioned earlier.
+    In addition to using `gpasswd -a` to add users to a group, you can also use the `usermod -aG` command mentioned earlier.
 
 ### `newgrp` command
 
@@ -650,6 +702,12 @@ echo "azerty,1" | sudo passwd --stdin philippe
 
     The password is entered in clear text, `passwd` encrypts it. It also stays in the history of the shell: force the user to change it with `passwd -e`.
 
+The `--stdin` option does not exist on all distributions. The `chpasswd` command does the same thing everywhere, and can define several passwords at once. It reads lines in the `login:password` format:
+
+```bash
+echo "philippe:azerty,1" | sudo chpasswd
+```
+
 ### `chage` command
 
 The `chage` command is to change user password expiry information.
@@ -689,6 +747,40 @@ $ sudo chage -d 0 philippe
 ```
 
 ![Lifetime of an account and of its password, with the chage and passwd options](images/chage-timeline.png)
+
+### When a user leaves
+
+Carine leaves the company. Do not delete her account immediately: someone may need her files.
+
+1. Block the account. `-L` locks the password, and `-e 1` sets an expiration date in the past (January 2, 1970), which also blocks the SSH keys:
+
+    ```bash
+    sudo usermod -L -e 1 carine
+    ```
+
+2. Close the sessions that are still open, because blocking an account does not close them:
+
+    ```bash
+    sudo pkill -KILL -u carine
+    ```
+
+3. Find her files, then back them up or give them to a colleague:
+
+    ```bash
+    sudo find / -user carine
+    ```
+
+4. Later, when nobody needs the account anymore, delete it:
+
+    ```bash
+    sudo userdel -r carine
+    ```
+
+If Carine comes back before the last step, unblock her account:
+
+```bash
+sudo usermod -U -e "" carine
+```
 
 ## Advanced management
 
@@ -808,6 +900,10 @@ ENCRYPT_METHOD SHA512
 
 With `USERGROUPS_ENAB yes`, `useradd` creates a group with the same name as the user, and `userdel` deletes it.
 
+!!! Note
+
+    Do not rely on `PASS_MIN_LEN` for the minimum length of the passwords. On current distributions, PAM checks the passwords, with the settings of `/etc/security/pwquality.conf` (8 characters by default).
+
 ### `/etc/skel` directory
 
 When a user is created, their home directory and environment files are created. You can think of the files in the `/etc/skel/` directory as the file templates you need to create users.
@@ -819,3 +915,27 @@ These files are automatically copied from the `/etc/skel` directory.
 * `.bashrc`
 
 All files and directories placed in this directory will be copied to the user tree when created.
+
+### `pwck` and `grpck` commands
+
+The `pwck` command checks the `/etc/passwd` and `/etc/shadow` files, and `grpck` checks `/etc/group` and `/etc/gshadow`. They are useful after a manual change, or when an account behaves strangely.
+
+```bash
+sudo pwck -r
+sudo grpck -r
+```
+
+With `-r`, these commands only display the problems. Without it, they offer to repair them.
+
+Example, with a group that is missing in `/etc/gshadow`:
+
+```bash
+$ sudo grpck -r
+no matching group file entry in /etc/gshadow
+add group 'bad' in /etc/gshadow? No
+grpck: no changes
+```
+
+!!! Note
+
+    `pwck` may report that the home directory of a system account does not exist. This is not a problem.
