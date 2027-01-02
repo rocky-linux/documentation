@@ -54,6 +54,10 @@ plugins:
   - awesome-pages
   - tags
 
+# Links to pages outside the books point to the documentation website
+hooks:
+  - ../hooks/site_links.py
+
 # Page tree
 # nav:
 #  - learning_ansible/00-toc.md
