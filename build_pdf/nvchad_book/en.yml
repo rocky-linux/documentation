@@ -35,6 +35,6 @@ nav:
   - nvchad/nvchad_ui/nvchad_ui.md
   - nvchad/nvchad_ui/using_nvchad.md
   - nvchad/nvchad_ui/nvimtree.md
-  - nvchad/nvchad/plugins/index.md
+  - nvchad/plugins/index.md
   - nvchad/plugins/md_preview.md
   - nvchad/plugins/projectmgr.md

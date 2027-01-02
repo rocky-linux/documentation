@@ -23,8 +23,7 @@ plugins:
 nav:
   - licence.md
   - learning_rsync/01_rsync_overview.uk.md
-  - learning_rsync/02_rsync_demo01.uk.md
-  - learning_rsync/03_rsync_demo02.uk.md
+  - learning_rsync/02_rsync_demo.uk.md
   - learning_rsync/04_rsync_configure.uk.md
   - learning_rsync/05_rsync_authentication-free_login.uk.md
   - learning_rsync/06_rsync_inotify.uk.md
