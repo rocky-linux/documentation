@@ -38,7 +38,7 @@ All items in this category are ⬇️ - Low priority. It would be good to have t
 
 ## Setup
 
-For this tests you will need to install every module stream on its own, so it's the best to setup a new system which gets snapshoted after the initial setup. After that it can be rolled back for every module install.
+For this test you will need to install every module stream on its own, so it is best to set up a new system which gets snapshotted after the initial setup. After that it can be rolled back for every module install.
 
 It's enough to setup a system with the Minimal Install group.
 
@@ -56,7 +56,7 @@ dnf module install postgresql:13/client
 
 Repeat step 3 as often as module streams and package groups are available.
 
-This could be automated with i.e. Ansible to do all the `install -> rollback -> install -> rollback -> ...` and emiting the output via Ansible.
+This could be automated with e.g. Ansible to do all the `install -> rollback -> install -> rollback -> ...` and emitting the output via Ansible.
 
 ## Expected Results
 

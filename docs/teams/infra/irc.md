@@ -49,7 +49,7 @@ General rules are:
 
 There are cases where it might do more harm than good to deny providing help to a user who is using something that others might consider unsupported. The determination of this is on a case by case basis, and it is impossible to list all exceptions. Here are some exceptions:
 
-* **The question is in releation to software in EPEL**
+* **The question is in relation to software in EPEL**
 
     * If a problem is reproducible or it is an issue out of our control, you should go to `#epel` or [EPEL's Matrix Channel](https://matrix.to/#/#epel:fedoraproject.org).
 

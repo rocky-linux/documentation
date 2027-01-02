@@ -21,7 +21,7 @@ Before installing and configuring Tripwire, we create a sample script that perfo
 
 The script relies heavily on the md5sum program. The md5sum program is used to compute a 128-bit checksum (or "fingerprint") for a specified FILE.
 
-The script functions’ as summarized below:
+The script functions as summarized below:
 
 1. Right after the base system has been installed, it will back up some of the system configuration files in the /etc directory, into a directory called  etc.bak in roots home directory.
 
@@ -155,7 +155,7 @@ Save the text above in a text file and name the file “check.sh”
 
     You should get the output above if all is well.
 
-7. You will deliberately alter the `/etc/kdump.conf` files under the `/etc` directory. Type:
+7. You will deliberately alter the `/etc/kdump.conf` file under the `/etc` directory. Type:
 
     ```bash
     [root@localhost scripts]# echo "# This is just a test" >> /etc/kdump.conf
@@ -411,9 +411,9 @@ Configuring Tripwire involves (if needed) customizing the Tripwire configuration
 
 3. Use any pager or text editor to view/study the files in the directory.
 
-4. We will accept the settings that come with the default configuration. file (twcfg.txt) and the provided default policy file (twpol.txt) for now.
+4. We will accept the settings that come with the default configuration file (twcfg.txt) and the provided default policy file (twpol.txt) for now.
 
-5. Execute the Tripwire configuration utility as root. You will be prompted (twice) for site keyfile passphrase. Select any passphrase that you WILL NOT  forget ( The site key is meant for the twcfg.txt file and the twpol.txt file) Type:
+5. Execute the Tripwire configuration utility as root. You will be prompted (twice) for site keyfile passphrase. Select any passphrase that you WILL NOT forget (the site key is meant for the twcfg.txt file and the twpol.txt file.) Type:
 
     ```bash
     [root@localhost tripwire]# tripwire-setup-keyfiles
@@ -424,7 +424,7 @@ Configuring Tripwire involves (if needed) customizing the Tripwire configuration
     Generating key (this may take several minutes)...Key generation complete.
     ```
 
-    Next you will be prompted for a local key. Again select another password YOU WILL not forget. (The local key signs the Tripwire database files and the reports files)
+    Next you will be prompted for a local key. Again select another password YOU WILL not forget (the local key signs the Tripwire database files and the reports files.)
 
     ```bash
     Enter the local keyfile passphrase:
@@ -434,7 +434,7 @@ Configuring Tripwire involves (if needed) customizing the Tripwire configuration
     
     ```
 
-    After choosing your passphrases the `tripwire-setup-keyfiles` program will then proceed with the actual creation/signing of the encrypted versions of the original plain text files ( i.e  tw.cfg and tw.pol will be created respectively). You will be prompted again for the passphrases you choose earlier. At this point just follow the prompts until the script exits.
+    After choosing your passphrases the `tripwire-setup-keyfiles` program will then proceed with the actual creation/signing of the encrypted versions of the original plain text files (i.e., tw.cfg and tw.pol will be created respectively). You will be prompted again for the passphrases you chose earlier. At this point just follow the prompts until the script exits.
 
     ```bash
     ----------------------------------------------
@@ -453,7 +453,7 @@ Configuring Tripwire involves (if needed) customizing the Tripwire configuration
 
         List the new contents of the /etc/tripwire directory.
 
-6. Per the warning you got while the `tripwire-setup-keyfiles` utility was running, you will now move the plain text versions of the configuration file and policy files away from the local system. You could store them on an external removal medium or encrypt them in place (using a tool like GPG for example) OR completely delete them if you are feeling particularly daring. Type:
+6. Per the warning you got while the `tripwire-setup-keyfiles` utility was running, you will now move the plain text versions of the configuration file and policy files away from the local system. You could store them on an external removable medium or encrypt them in place (using a tool like GPG for example) OR completely delete them if you are feeling particularly daring. Type:
 
     ```bash
     [root@localhost tripwire]# mkdir /root/tripwire_stuff && mv twcfg.txt twpol.txt /root/tripwire_stuff
@@ -461,7 +461,7 @@ Configuring Tripwire involves (if needed) customizing the Tripwire configuration
 
 !!! note
 
-    It may be useful to keep the plain text versions in safe place incase you forget your passphrases. You can then always re-run the `tripwire-setup-keyfiles` based on the configurations and policies you have fine-tuned over time.
+    It may be useful to keep the plain text versions in safe place in case you forget your passphrases. You can then always re-run the `tripwire-setup-keyfiles` based on the configurations and policies you have fine-tuned over time.
 
 ### To initialize the database
 
@@ -657,7 +657,7 @@ This will help to greatly reduce the length of the report file that you have to 
     ..................................
     ```
 
-3. Now you need to edit the Tripwire policy file and comment out or delete the entries in the file that should not be in there. For example, some files are not on your system, and some never will be. One of the files, for example, that the policy file is trying to monitor is the /proc/scsi file. If you do not have any SCSI devices on your system, then there is no sense in monitor this file.
+3. Now you need to edit the Tripwire policy file and comment out or delete the entries in the file that should not be in there. For example, some files are not on your system, and some never will be. One of the files, for example, that the policy file is trying to monitor is the /proc/scsi file. If you do not have any SCSI devices on your system, then there is no sense in monitoring this file.
 
     Another debatable example of what to monitor or not to monitor is the various lock files under the `/var/lock/subsys/` directory. Choosing to monitor these files should be a personal call.
 
@@ -805,7 +805,7 @@ You will begin these exercises by first fine-tuning your configuration file. In 
         SYSLOGREPORTING
         ```
 
-4. Mount the removal media to the /mnt/usbdrive directory. Type:
+4. Mount the removable media to the /mnt/usbdrive directory. Type:
 
     ```bash
     [root@localhost tripwire]# mount /dev/usbdrive   /mnt/usbdrive
