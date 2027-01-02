@@ -105,9 +105,7 @@ MD023: true
 # MD024/no-duplicate-heading : Multiple headings with the same content : https://github.com/DavidAnson/markdownlint/blob/v0.32.1/doc/md024.md
 MD024:
   # Only check sibling headings
-  allow_different_nesting: true
-  # Only check sibling headings
-  siblings_only: false
+  siblings_only: true
 
 # MD025/single-title/single-h1 : Multiple top-level headings in the same document : https://github.com/DavidAnson/markdownlint/blob/v0.32.1/doc/md025.md
 MD025:
@@ -158,7 +156,7 @@ MD033:
   allowed_elements: [
     "sub",
     "sup"
-  ]
+    ]
 
 # MD034/no-bare-urls : Bare URL used : https://github.com/DavidAnson/markdownlint/blob/v0.32.1/doc/md034.md
 MD034: true
@@ -270,3 +268,11 @@ MD054:
   shortcut: true
   # Allow URLs as inline links
   url_inline: true
+
+# MD059/descriptive-link-text : Link text should be descriptive : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md059.md
+MD059: false
+
+# MD060/table-column-style : Table column style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md060.md
+MD060:
+  # Table column style: each table can be aligned, compact or tight
+  style: "any"
