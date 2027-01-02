@@ -28,7 +28,7 @@ nav:
   - web_services/021-web-servers-apache.md
   - web_services/022-web-servers-nginx.md
   - web_services/03-application-servers.md
-  - web_services/04-databases-servers.md
+  - web_services/04-database-servers.md
   - web_services/041-database-servers-mariadb.md
   - web_services/042-database-servers-mysql.md
   - web_services/043-database-servers-replication.md

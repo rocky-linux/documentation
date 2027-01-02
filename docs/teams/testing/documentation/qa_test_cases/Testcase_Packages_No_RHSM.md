@@ -22,7 +22,7 @@ render_macros: true
 
 ## Description
 
-This test will verify that packages that are availble from upstream do not have hard requirements on `subscription-manager` (RHSM).
+This test will verify that packages that are available from upstream do not have hard requirements on `subscription-manager` (RHSM).
 
 * ⬇️ - Low priority. It would be good to have this tested, but if it isn't or if it fails then it is inconsequential. 
 * ❌ - Release blocker. This must be tested and until it is, or if it fails, then the issue must be properly addressed.
@@ -51,7 +51,7 @@ This test will verify that packages that are availble from upstream do not have 
    package_list=($(dnf --refresh repoquery --repofrompath BaseOS,/media/BaseOS --repo BaseOS --repofrompath AppStream,/media/AppStream --repo AppStream --whatrequires subscription-manager 2>/dev/null| grep el8))
    ```
 
-3. Download the packages with explicity `Requires:` for `subscription-manager`
+3. Download the packages with explicit `Requires:` for `subscription-manager`
 
    - Example:
 

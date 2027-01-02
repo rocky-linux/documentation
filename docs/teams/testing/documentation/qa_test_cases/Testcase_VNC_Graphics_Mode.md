@@ -54,7 +54,7 @@ This test case will verify that release-blocking installers function as intended
 ## Expected Results
 
 1. Connection to (with direct mode) or from (in connect mode) to the Anaconda installer using VNC is possible.
-2. Anaconda installer presents a usable graphical intallation environment.
+2. Anaconda installer presents a usable graphical installation environment.
 3. System under test can be installed normally.
 4. After reboot system boots into graphical environment.
 5. After login user is able to operate the graphical environment.

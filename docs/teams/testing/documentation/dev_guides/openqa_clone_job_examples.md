@@ -23,7 +23,7 @@ To complete any of the examples please complete the API `POST` Access steps outl
 
 ### Querying openQA for a specific test or job
 
-First you might want to query the {{ rc.prod }} openQA system for the latest job ID for a specific job or test. The openQA client, hereafter refered to as `openqa-cli` will allow you to quickly do that via the API. Here is an example...
+First you might want to query the {{ rc.prod }} openQA system for the latest job ID for a specific job or test. The openQA client, hereafter referred to as `openqa-cli` will allow you to quickly do that via the API. Here is an example...
 
 ```bash
 $ openqa-cli api --host http://openqa.rockylinux.org jobs/overview groupid=0 distri=rocky version=9.1 test=install_default_upload latest=1 | jq '.'

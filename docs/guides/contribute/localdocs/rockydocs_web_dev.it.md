@@ -1,8 +1,8 @@
 ---
 title: Metodo Docker
 author: Wale Soyinka
-contributors: Steve Spencer, Ganna Zhyrnova
-update: 05-Mar-2022
+contributors: Steven Spencer, Ganna Zhyrnova, Serge
+update: 27-Feb-2022
 ---
 
 # Esecuzione di una copia locale del sito docs.rockylinux.org per lo sviluppo web e/o gli autori di contenuti
