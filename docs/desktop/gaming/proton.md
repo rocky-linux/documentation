@@ -2,6 +2,7 @@
 title: Gaming on Linux with Proton
 author: Joseph Brinkman
 contributors: Steven Spencer, Ganna Zhyrnova
+ai-contributors: Claude (claude-opus-5-6)
 ---
 
 ## Introduction
@@ -10,7 +11,7 @@ Proton is a project by Valve to bring gaming to the Linux desktop within their S
 
 Since Proton's conception in August 2018, 802 reviews have been posted to the [Proton Compatible Steam Group](https://store.steampowered.com/curator/33483305-Proton-Compatible/about/)! This is tremendous progress by Valve and the Proton community, as only 27 games were originally tested and certified at their original release date.
 
-Unlike Wine, Proton typically requires no configuration and is intended for the complete beginner. Just install Steam and enable Proton!
+Unlike Wine, Proton typically requires no configuration and is intended for the complete beginner. Just install Steam!
 
 ## Assumptions
 
@@ -40,19 +41,13 @@ After updating, you must sign into your Steam account. You should sign up for an
 
 ## Enable Proton compatibility
 
-After signing into Steam, click ++"Steam"++ in the top left corner, then select ++"Settings"++.
+Steam enables Proton by default for games that do not have a native Linux build, so you do not need to change a setting first. Older guides mention an "Enable Steam Play for all other titles" switch. [Valve made that behavior the default in June 2025](https://store.steampowered.com/news/app/593110/view/500577186633220571).
 
-![Steam settings](images/Timeline_1_01_10_18_38.jpg)
+Some unverified titles work flawlessly with Proton but need controller mappings or something relatively minor. For this reason, the author recommends testing them yourself!
 
-Select ++"Compatibility"++ from the left menu in Steam settings.
+To use a different Proton version for one game, right-click the game in your library, select ++"Properties"++, then ++"Compatibility"++, and choose a version from the "Select compatibility tool" list. "Default" is the option that Steam recommends for that game.
 
-![Compatibility settings](images/Timeline_1_01_10_58_27.jpg)
-
-Notice in the photo above that "Enable Steam Play for supported titles" shows enabled, and "Enable Steam Play for all other titles" is not. This means that games tested and verified to work on Proton are ready to play, but unverified games will not run. Some unverified titles work flawlessly with Proton but need controller mappings or something relatively minor. For this reason, the author recommends enabling Steam play for unsupported titles and testing them yourself!
-
-Toggle "Enable Steam Play for all other titles". Restart Steam when prompted.
-
-![Steam play for all other titles toggled](images/Timeline_1_01_11_07_44.jpg)
+If a game also has a Linux version, back up your saves before you switch, because the two versions can keep them in different folders. This guide explains [how to choose between a game's Linux version and Proton](https://steamvaults.org/blog/steam-linux-native-vs-proton-build).
 
 !!! warning "Compatibility is not always universal"
 
@@ -86,4 +81,4 @@ Toggle "Enable Steam Play for all other titles". Restart Steam when prompted.
 
 ## Conclusion
 
-After restarting Steam, download your favorite Windows title and try it out! No further configuration is necessary. Happy gaming!
+Download your favorite Windows title and try it out! No further configuration is necessary. Happy gaming!

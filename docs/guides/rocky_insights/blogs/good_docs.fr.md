@@ -6,11 +6,11 @@ contributors: Steven Spencer
 
 ## Introduction
 
-Les traducteurs fournissent des renseignements précieux pour rédiger une documentation claire et concise. Ils savent mieux que quiconque ce qui ne se traduit pas bien et ce qui embrouille le lecteur. Ce document examine certains de ces problèmes et met en évidence les meilleures pratiques en matière de création de documentation.
+Les membres de l'équipe de traduction fournissent des renseignements précieux pour rédiger une documentation claire et concise. Ils savent mieux que quiconque ce qui ne se traduit pas bien et ce qui embrouille le lecteur. Ce document examine certains de ces problèmes et met en évidence les meilleures pratiques en matière de création de documentation.
 
-### Du Point de vue de l'Auteur
+### Du point de vue de l'auteure
 
-La documentation de logiciel aide les utilisateurs à comprendre comment utiliser efficacement un logiciel particulier. Ils doivent comprendre ce qu’ils obtiendront au bout du compte et quels avantages ils en tireront. En même temps, lorsque vous créez de la documentation, vous la créez non seulement pour vous-même, mais également pour votre réseau et d’autres personnes susceptibles de la lire. D’autres personnes peuvent ne pas être originaires de pays anglophones. Cela signifie que l'anglais n'est pas leur langue principale. Pour cette raison, suivez ces règles fondamentales pour rendre votre documentation plus lisible pour _tous_ les utilisateurs.
+La documentation de logiciel aide les utilisateurs à comprendre comment utiliser efficacement un logiciel particulier. Ils doivent comprendre ce qu’ils obtiendront au bout du compte et quels avantages ils en tireront. En même temps, lorsque vous créez de la documentation, vous la créez non seulement pour vous-même, mais également pour votre réseau et d’autres personnes susceptibles de la lire. Certaines personnes peuvent ne pas être originaires de pays anglophones. Cela signifie que l'anglais n'est pas leur langue principale. Pour cette raison, suivez ces règles fondamentales pour rendre votre documentation plus lisible pour _tous_ les utilisateurs.
 
 ## Utilisez un langage clair et simple
 
@@ -72,8 +72,8 @@ Par exemple :
 Step 1 - Go to the section  
 Step 2 - Click the button  
 Step 3 - Complete the form  
-...  
-Étape N – enregistrement des modifications
+...<br/>  
+Step N - Save changes
 
 ## Captures d'écran si nécessaires
 

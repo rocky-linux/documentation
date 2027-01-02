@@ -4,11 +4,11 @@ title: Déploiement avec Ansistrano
 
 # Déploiements Ansible avec Ansistrano
 
-Dans ce chapitre vous allez apprendre le déploiement d'applications en utilisant le rôle [Ansistrano](https://ansistrano.com) d'Ansible.
+Ce chapitre traite du déploiement d'applications en utilisant le rôle [Ansistrano](https://ansistrano.com) d'Ansible.
 
 ****
 
-**Objectifs** : Dans ce chapitre, vous apprendrez comment :
+**Objectifs**<br/> Dans ce chapitre, vous apprendrez comment :
 
 :heavy_check_mark: Implémenter Ansistrano ;  
 :heavy_check_mark: Configurer Ansistrano ;  
@@ -20,7 +20,7 @@ Dans ce chapitre vous allez apprendre le déploiement d'applications en utilisan
 
 **Connaissances** : :star: :star:<br/> **Complexité** : :star: :star: :star:
 
-**Temps de lecture** : 40 minutes
+**Temps de lecture** : 41 minutes
 
 ****
 

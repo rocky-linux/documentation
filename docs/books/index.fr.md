@@ -8,9 +8,9 @@ contributors: '@fromoz, Ganna Zhyrnova'
 
 Vous avez trouvé la section **Livres** de la documentation. C'est là que la documentation de forme plus longue est conservée. Ces documents sont répartis en sections ou en **_chapitres_** afin de vous faciliter le travail, à votre rythme, et de suivre vos progrès. Ces documents ont été créés par des gens comme vous, avec une passion pour certains sujets.
 
-Voulez-vous vous essayer à écrire un complément à cette section ? Dans ce cas, ça serait SUPER ! Rejoignez simplement la conversation sur le canal [Mattermost Documentation channel](https://chat.rockylinux.org/rocky-linux/channels/documentation) et nous vous aiderons.
+Voulez-vous vous essayer à écrire un complément à cette section ? Dans ce cas, ça serait SUPER ! Rejoignez simplement la conversation sur le canal [Mattermost Documentation channel](https://chat.rockylinux.org/rocky-linux/channels/documentation) et nous vous aiderons. <br/> <small> <br/> **🌐 Traductions**: [rockydocs](https://crowdin.com/project/rockydocs/fr) <br/> **🌍 Traducteurs**: [Ganna Zhyrnova](https://crowdin.com/profile/anna_zhy/activity), [Ambaradan](https://crowdin.com/profile/ambaradan/activity), [Enrico Billi](https://crowdin.com/profile/enrico.billi/activity), [Tianci li](https://crowdin.com/profile/jimcat8/activity), [Serge](https://crowdin.com/profile/serge.croise/activity) <br/> **🖋 Participation**: [github.com/rocky-linux](https://github.com/rocky-linux/documentation?tab=readme-ov-file#mattermost) </small>. <br/>
 
-## Télécharger pour une lecture hors-ligne
+## Téléchargement pour une lecture hors-ligne
 
 Nos livres au format PDF peuvent être téléchargés pour une lecture hors-ligne.
 
