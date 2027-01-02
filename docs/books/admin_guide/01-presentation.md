@@ -63,9 +63,9 @@ As part of this management of resources, the operating system must:
 #### UNIX
 
 * **1964 — 1968**:
-  MULTICS (MULTiplexed Information and Computing Service) is developed by MIT, Bell Labs (AT&T), and General Electric.
+  MULTICS (MULTiplexed Information and Computing Service) was developed for MIT, Bell Labs (AT&T) and General Electric.
 
-* **1969 — 1971**: After the withdrawal of Bell Labs from the project (1969), two developers, Ken Thompson and Dennis Ritchie (joined later by Brian Kernighan), judging MULTICS to be too complex, begin development of UNIX (UNiplexed Information and Computing Service). They first write it in assembly language, and eventually develop the B language and then the C language (1972), and rewrite the UNIX kernel in C (1973). UNIX dates from this period, so the reference date (epoch) of UNIX/Linux systems is January 1, 1970.
+* **1969 — 1971**: After the withdrawal of Bell (1969) and then General Electric from the project, two developers, Ken Thompson and Dennis Ritchie (joined later by Brian Kernighan), judging MULTICS to be too complex, began development of UNIX (UNiplexed Information and Computing Service). Although it was created in Assembly language, the creators of UNIX eventually developed the B language and then C (1971) and completely rewrote UNIX. Because it was developed in 1970, the reference (epoch) date for the start of time for UNIX/Linux systems is January 01, 1970.
 
 C remains one of the most popular programming languages today. This low-level language, close to the hardware, makes it possible to adapt the operating system to any machine architecture that has a C compiler.
 
@@ -75,7 +75,7 @@ UNIX remains relevant today (HP-UX, AIX, Solaris, etc.).
 
 #### GNU Project
 
-* **1984**: Richard Matthew Stallman launched the GNU (GNU's Not Unix) Project, which aims to establish a **free** and **open** Unix system, in which the more important tools are: gcc compiler, bash shell, Emacs editor, etc. GNU is a Unix-like operating system. The development of GNU, started in January 1984, is known as the GNU Project. Many of the programs in GNU are released under the auspices of the GNU Project; those we call GNU packages.
+* **1984**: Richard Matthew Stallman launched the GNU (GNU's Not Unix) Project, which aims to establish a **free** and **open** Unix system, in which the more important tools are the GCC compiler, Bash shell, Emacs editor, and so on. GNU is a Unix-like operating system. The development of GNU, started in January 1984, is known as the GNU Project. Many GNU programs are released under the auspices of the GNU Project; these are what we call GNU packages.
 
 * **1990**: GNU's own kernel, the GNU Hurd, was started in 1990 (before Linux was started).
 
@@ -97,7 +97,7 @@ UNIX remains relevant today (HP-UX, AIX, Solaris, etc.).
 
 * **1997**: The GNOME desktop environment project is launched (version 1.0 in 1999). It is based on the GTK component library.
 
-* **2002**: The Arch distribution is created. Its distinctive feature is the rolling release (continuous update).
+* **2002**: The Arch distribution is created. Its distinctive feature is its rolling release (continuous updates).
 
 * **2004**: Ubuntu is created by the Canonical company (Mark Shuttleworth). It is based on Debian but includes free and proprietary software.
 
@@ -126,10 +126,10 @@ Since November 2017, Linux runs on all the supercomputers of the [TOP500](https:
 * The **kernel** is the first software component.
 
     * It is the heart of the Linux system.
-    * It manages the hardware resources of the system.
+    * It manages the system's hardware resources.
     * The other software components must go through it to access the hardware.
 
-* The **shell** is a utility that interprets user commands and ensures their execution.
+* The **shell** is a utility that interprets user commands and ensures they are executed.
 
     * Main shells: Bourne shell, C shell, Korn shell, and Bourne-Again shell (bash).
 
@@ -144,9 +144,9 @@ Since November 2017, Linux runs on all the supercomputers of the [TOP500](https:
 Linux belongs to the family of time-sharing operating systems. It divides processing time between several programs, and switches from one to another without the user noticing. This implies:
 
 * Simultaneous execution of several programs.
-* Distribution of CPU time by the scheduler.
+* The scheduler distributes CPU time.
 * Reduction of problems caused by a failed application.
-* Reduced performance in the event of too many programs running.
+* Reduced performance when too many programs are running.
 
 #### Multi-user
 
@@ -169,7 +169,7 @@ Linux is written in a high-level language, which compilers adapt to different pl
 
 #### Open
 
-Linux is based on recognized standards such as [POSIX](https://en.wikipedia.org/wiki/POSIX), [TCP/IP](https://en.wikipedia.org/wiki/Internet_protocol_suite), [NFS](https://en.wikipedia.org/wiki/Network_File_System), and SMB (implemented by [Samba](https://en.wikipedia.org/wiki/Samba_(software))), which it uses to share data and services with other systems.
+Linux is based on recognized standards such as [POSIX](http://en.wikipedia.org/wiki/POSIX), [TCP/IP](https://en.wikipedia.org/wiki/Internet_protocol_suite), [NFS](https://en.wikipedia.org/wiki/Network_File_System), and [Samba](https://en.wikipedia.org/wiki/Samba_(software)), allowing it to share data and services with other systems.
 
 ### The UNIX/Linux Philosophy
 
@@ -212,17 +212,17 @@ The Free Software movement provides mostly free distributions in the **GNU/Linux
 
 **Free** means free as in freedom, not as in price!
 
-**Open Source**: the source code is available, so you can consult it and modify it under certain conditions.
+**Open Source**: the source code is available so that you can consult and modify it under certain conditions.
 
-Free software is necessarily open source, but the opposite is not true: open-source software does not always offer the freedom of the GPL license.
+Free software is necessarily open source, but not vice versa, since open source software is distinct from the freedom offered by the GPL license.
 
 #### GNU GPL (GNU General Public License)
 
-The **GPL** guarantees the intellectual property of the author of a program, but third parties can modify, redistribute, or resell it, provided that they include the source code. This license comes from the **GNU** (GNU is Not UNIX) project, which was instrumental in creating Linux.
+The **GPL** grants the software author intellectual property rights but allows third parties to modify, redistribute, or resell the software, provided they include the source code with the software. The GPL is a license created by the **GNU** (GNU is Not UNIX) project, which was instrumental in creating Linux.
 
 It implies:
 
-* The freedom to run the program, for any purpose.
+* The freedom to run the program for any purpose.
 * The freedom to study how the program works and adapt it to your needs.
 * The freedom to redistribute copies.
 * The freedom to improve the program, and publish those improvements for the benefit of the community.
@@ -304,7 +304,7 @@ A Linux distribution excels for:
 * **Servers**: HTTP, email, groupware, file sharing, etc.
 * **Security**: Gateway, firewall, router, proxy, etc.
 * **Central computers**: Banks, insurance, industry, etc.
-* **Embedded systems**: Routers, Internet boxes, SmartTVs, etc.
+* **Embedded systems**: Routers, Internet boxes, Smart TVs, etc.
 
 Linux is a suitable choice to host databases or websites, or as a mail server, DNS server, or firewall. In short, Linux can do just about anything, which explains the number of specialized distributions.
 
