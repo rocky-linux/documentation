@@ -1,24 +1,22 @@
+{# "Rocky Linux Admin Guide (English version)": the edition goes on its own line #}
+{%- set title, _, edition = cover_title.partition(' (') -%}
+<style>
+@font-face { font-family: "Red Hat Display"; font-weight: 500; src: url("{{ 'fonts/RedHatDisplay-Medium.ttf' | to_url }}"); }
+@font-face { font-family: "Red Hat Display"; font-weight: 900; src: url("{{ 'fonts/RedHatDisplay-Black.ttf' | to_url }}"); }
+article#doc-cover { background-image: url("{{ 'cover.svg' | to_url }}"); }
+article#doc-back_cover { background-image: url("{{ 'back_cover.svg' | to_url }}"); }
+</style>
 <article id="doc-cover">
-    {% if cover_logo is defined %}
-        <div class="wrapper upper">
-            <div class="logo" style="background-image: url({{ cover_logo | to_url }});"></div>
-        </div>
-    {% else %}
-        <div class="wrapper"></div>
-    {% endif %}
-    <div class="wrapper">
-        <h1>{{ cover_title | e }}</h1>
-        <h2>{{ cover_subtitle | e }}</h2>
-        <h3>Version : {{ version | string | default('custom') }}</h3>
+    <div class="cover-head">
+        {% if edition %}
+        <div class="cover-kicker">{{ edition | replace(')', '') | e }}</div>
+        {% endif %}
+        <div class="cover-title{{ ' long' if title | length > 30 }}">{{ title | e }}</div>
+        <div class="cover-subtitle">{{ cover_subtitle | e }}</div>
     </div>
-    <div class="properties">
-        <address>
-            {% if author is defined %}
-                <p id="author">{{ author | e }}</p>
-            {% endif %}
-            {% if copyright is defined %}
-                <p id="copyright">{{ copyright | e }}</p>
-            {% endif %}
-        </address>
+    <div class="cover-brand">
+        <img src="{{ 'mark_white.svg' | to_url }}" alt="">
+        <span class="cover-team">{{ author | e }}</span>
+        <span class="cover-version">Version {{ version | string | default('custom') | e }}</span>
     </div>
 </article>

@@ -1,10 +1,19 @@
+{%- set target_url = (site_url or repo_url or 'https://docs.rockylinux.org') | string -%}
 <article id="doc-back_cover">
-    <div class="wrapper"></div>
-    {%- set target_url = site_url or repo_url -%}
-    {% if target_url is defined -%}
-    <div class="wrapper">
-        <div>{{ target_url }}</div>
-    {%- endif %}
+    <div class="cover-head">
+        <div class="cover-title">Thank you<br>for reading</div>
+        <div class="cover-subtitle">This book is written by the community.<br>Read it online, report an error, or join us.</div>
+        <table class="cover-links">
+            <tr><td>Documentation</td><td><a href="{{ target_url }}">docs.rockylinux.org</a></td></tr>
+            <tr><td>Contribute</td><td><a href="https://github.com/rocky-linux/documentation">github.com/rocky-linux/documentation</a></td></tr>
+            <tr><td>Forum</td><td><a href="https://forums.rockylinux.org">forums.rockylinux.org</a></td></tr>
+            <tr><td>Chat</td><td><a href="https://chat.rockylinux.org/rocky-linux/channels/documentation">chat.rockylinux.org</a></td></tr>
+        </table>
     </div>
-    <div class="wrapper"></div>
+    <div class="cover-qrcode"><img src="{{ target_url | qrcode(border=0) }}" alt="{{ target_url }}"></div>
+    <div class="cover-brand">
+        <img src="{{ 'mark_white.svg' | to_url }}" alt="">
+        <span class="cover-team">{{ copyright | e }}</span>
+        <span class="cover-version">CC BY-SA 4.0</span>
+    </div>
 </article>

@@ -72,6 +72,131 @@
     }
 }
 
+/* Cover pages: same theme as the videos of the Rocky Linux Academy.
+   Their fonts and backgrounds are declared in cover.html, which knows the path of the files. */
+@page :first {
+    margin: 0;
+}
+
+@page back_cover {
+    margin: 0;
+
+    @bottom-left {
+        content: normal;
+    }
+
+    @bottom-right {
+        content: normal;
+    }
+}
+
+@media print {
+    /* The theme gives a fixed height to the page. With a cover without margins,
+       WeasyPrint would stop after the table of contents. */
+    html,
+    body {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    article#doc-cover,
+    article#doc-back_cover {
+        display: block;
+        position: relative;
+        height: 297mm;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: #06120e 0 0 / 210mm 297mm no-repeat;
+        color: #f0f8f4;
+        font-family: "Red Hat Display", sans-serif;
+        font-weight: 500;
+        text-align: left;
+
+        .cover-head {
+            position: absolute;
+            left: 18mm;
+            right: 18mm;
+            bottom: 62mm;
+        }
+        .cover-kicker {
+            margin-bottom: 4mm;
+            color: #5fe0b4;
+            font-size: 15pt;
+        }
+        .cover-title {
+            font-size: 50pt;
+            font-weight: 900;
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+        }
+        .cover-title:not(.long) {
+            max-width: 145mm;
+        }
+        .cover-title.long {
+            font-size: 40pt;
+        }
+        .cover-subtitle {
+            margin-top: 6mm;
+            color: #a9c2b7;
+            font-size: 16pt;
+            line-height: 1.4;
+        }
+        .cover-brand {
+            position: absolute;
+            left: 18mm;
+            right: 18mm;
+            bottom: 16mm;
+            height: 8mm;
+            color: #a9c2b7;
+            font-size: 10.5pt;
+            line-height: 8mm;
+        }
+        .cover-brand img {
+            float: left;
+            width: 8mm;
+            height: 8mm;
+            margin-right: 4mm;
+        }
+        .cover-version {
+            float: right;
+        }
+    }
+
+    article#doc-back_cover {
+        .cover-links {
+            margin-top: 9mm;
+            border-collapse: collapse;
+            font-size: 12pt;
+        }
+        .cover-links td {
+            padding: 1.6mm 8mm 1.6mm 0;
+            color: #a9c2b7;
+        }
+        .cover-links a {
+            color: #5fe0b4;
+            text-decoration: none;
+        }
+        .cover-qrcode {
+            position: absolute;
+            right: 18mm;
+            bottom: 63mm;
+            box-sizing: border-box;
+            width: 34mm;
+            height: 34mm;
+            padding: 3mm;
+            background: #f0f8f4;
+            border-radius: 3mm;
+        }
+        .cover-qrcode img {
+            display: block;
+            width: 28mm;
+            height: 28mm;
+        }
+    }
+}
+
 @media print {
     doc-back_cover .logo {
         width: 100%;
