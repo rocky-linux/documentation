@@ -27,6 +27,7 @@ nav:
   - admin_guide/03-commands.md
   - admin_guide/04-advanced-commands.md
   - admin_guide/05-vi.md
+  - admin_guide/05b-nano.md
   - admin_guide/06-users.md
   - admin_guide/07-file-systems.md
   - admin_guide/08-process.md
