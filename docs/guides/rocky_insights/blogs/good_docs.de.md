@@ -1,12 +1,12 @@
 ---
-title: Gute Dokumentation — die Sicht eines Übersetzers
+title: Gute Dokumentation – die Sicht einer Übersetzerin
 author: Ganna Zhyrnova
 contributors: Steven Spencer
 ---
 
-## Introduktion
+## Einleitung
 
-Übersetzer bieten wertvolle Einblicke in das Verfassen klarer und prägnanter Dokumentationen. Sie wissen besser als die meisten anderen, was sich nicht gut übersetzen lässt und was einen Leser verwirrt. In diesem Dokument werden einige dieser Probleme untersucht und bewährte Vorgehensweisen für die Dokumentations-Erstellung hervorgehoben.
+Übersetzer bieten wertvolle Einblicke in das Verfassen klarer und prägnanter Dokumentationen. Sie wissen besser als die meisten anderen, was sich nicht gut übersetzen lässt und was einen Leser verwirrt. In diesem Dokument werden einige dieser Probleme untersucht und bewährte Vorgehensweisen für die Dokumentationserstellung hervorgehoben.
 
 ### Über den Autor
 
@@ -16,11 +16,11 @@ Mithilfe der Softwaredokumentation können Benutzer besser verstehen, wie sie ei
 
 Es ist grundsätzlich nicht ersichtlich, wer die Nutzer der Dokumentation sind. Ob der Benutzer sich auf diesem Gebiet auskennt oder nicht, ob er ein erfahrener Entwickler oder ein Anfänger ist. Einfache Sprache bedeutet klare, prägnante Kommunikation, die für die Zielgruppe auf den ersten Blick leicht verständlich ist. Vermeiden Sie Fachjargon, übermäßig technische Begriffe und komplexe Satzstrukturen und verwenden Sie stattdessen eine einfachere, klar strukturierte Sprache. Ziel ist es, sicherzustellen, dass die Botschaft für ein breites Publikum zugänglich und verständlich ist, unabhängig von dessen Hintergrund oder Leseniveau. Dies kann häufig durch Vereinfachung der Syntax von Sätzen oder Befehlen auf eine einfachere Form erreicht werden.
 
-## Vermeiden Sie Redewendungen, Fachjargon, Akronyme und Abkürzungen
+## Redewendungen, Fachjargon, Akronyme und Abkürzungen vermeiden
 
 Redewendungen, Fachjargon, Abkürzungen und Akronyme können für Leser, die damit nicht vertraut sind, verwirrend sein. Dies gilt insbesondere für Nicht-Muttersprachler, neue Mitarbeiter oder Personen, die mit Ihrer spezifischen Branche nicht vertraut sind.
 
-**Redewendungen, Idioms** sind oft kulturspezifisch und können für internationale Leser schwer verständlich sein.  
+**Redewendungen** sind oft kulturspezifisch und können für internationale Leser schwer verständlich sein.  
 **Jargon** umfasst Fachbegriffe, die nur Experten auf einem bestimmten Gebiet verstehen.  
 **Kontraktionen** ersetzen englische Wörter durch Abkürzungen, aber diese gibt es nicht immer in allen Sprachen, was die Übersetzung erschwert.  
 **Akronyme** können mehrdeutig sein, insbesondere wenn sie bei ihrer Verwendung nicht definiert sind.
@@ -49,7 +49,7 @@ Beispiel:
 
 Hinweis: Wenn Sie Akronyme verwenden möchten, definieren Sie diese immer gleich beim ersten Mal: „Customer Relationship Management (CRM)-System“.
 
-Durch die Vermeidung von Redewendungen und unnötigem Fachjargon wird die Bedeutung Ihres Dokuments klarer. Das Ersetzen von Kontraktionen durch die entsprechende Wörter, die sie darstellen, erleichtert die Übersetzung in alle Sprachen. Ihr Dokument ist für den Leser am verständlichsten, wenn Sie Akronyme ersetzen oder definieren.
+Durch die Vermeidung von Redewendungen und unnötigem Fachjargon wird die Bedeutung Ihres Dokuments klarer. Das Ersetzen von Kontraktionen durch die entsprechenden Wörter, die sie darstellen, erleichtert die Übersetzung in alle Sprachen. Ihr Dokument ist für den Leser am verständlichsten, wenn Sie Akronyme ersetzen oder definieren.
 
 ## Tätigkeitsform (Aktiv) verwenden
 
@@ -59,9 +59,9 @@ Beispiel:
 
 The system opens the dialog where you need to complete the form.
 
-Bitte verzichten Sie auf die Verwendung der komplexen Form, da diese für die Leser verwirrend sein kann.
+Bitte verzichten Sie auf die Verwendung der komplizierten (Passiv) Form, da diese für die Leser verwirrend sein kann.
 
-Weitere Informationen zur Verwendung der Aktivform und ihrer Bedeutung finden Sie in [dieser Meinung](active_voice.md) und [dieser externen Quelle](https://developers.google.com/tech-writing/one/active-voice).
+Weitere Informationen zur Verwendung der Aktivform und ihrer Bedeutung finden Sie in [diesem Artikel](active_voice.md) und [dieser externen Quelle](https://developers.google.com/tech-writing/one/active-voice).
 
 ## Spezifische Schritte
 
@@ -72,16 +72,16 @@ Zum Beispiel:
 Step 1 - Go to the section  
 Step 2 - Click the button  
 Step 3 - Complete the form  
-...  
-Step N - save changes
+...<br/>  
+Step N - Save changes
 
-## Screenshots wenn nötig
+## Screenshots, wenn nötig
 
-Verwenden Sie bei Bedarf geeignete Screenshots. Das bedeutet, dass Sie nicht überall Screenshots hinzufügen müssen, sondern nur an den Stellen, an denen zusätzliche Erklärungen erforderlich sind.
+Verwenden Sie bei Bedarf geeignete Screenshots. Das bedeutet, dass Sie nicht zu jedem Schritt Screenshots hinzufügen müssen, sondern nur an den Stellen, an denen zusätzliche Erklärungen erforderlich sind.
 
-## Verwenden Sie Beispiele
+## Beispiele verwenden
 
-Wenn Sie ein Formular ausfüllen müssen, geben Sie Beispiele dafür, wie Benutzer es ausfüllen können. Erwähnen Sie Einschränkungen, falls vorhanden.
+Wenn Anwender ein Formular ausfüllen müssen, geben Sie Beispiele dafür, wie Benutzer es ausfüllen können. Erwähnen Sie Einschränkungen, falls vorhanden.
 
 ## Zusammenfassung
 

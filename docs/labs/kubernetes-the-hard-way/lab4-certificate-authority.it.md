@@ -15,7 +15,7 @@ tags:
 
 In questo laboratorio, si provvederà alla fornitura di un'[infrastruttura PKI](https://en.wikipedia.org/wiki/Public_key_infrastructure) utilizzando OpenSSL per avviare un'autorità di certificazione e generare certificati TLS per i seguenti componenti:
 
-- kube-apiserver
+- kube-api-server
 - kube-controller-manager
 - kube-scheduler
 - kubelet
